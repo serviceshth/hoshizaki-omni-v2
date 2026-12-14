@@ -14,7 +14,7 @@
     <aside class="sidebar" id="sidebar">
       <div class="sb-brand">
         <div class="sb-brand-title">❄️ HOSHIZAKI</div>
-        <div class="sb-brand-sub">Omni Suite V2.4 • TH / EN</div>
+        <div class="sb-brand-sub">Omni Suite V2.10 • TH / EN</div>
       </div>
 
       <nav class="sb-nav">
@@ -56,7 +56,7 @@
       </nav>
 
       <div class="sb-footer">
-        <div>📍 CP Tower North Park 9F</div>
+        <div id="sbHeadOfficeShort">📍 Soi Vibhavadi Rangsit 64 HQ</div>
         <div>🗄️ Master DB: <strong>28,111 S/N</strong></div>
         <button class="btn" style="width:100%;justify-content:center;font-size:11px;" onclick="HTH_APP.openModal('envModal')">⚙️ Sandbox / Live</button>
       </div>
@@ -72,7 +72,8 @@
         </div>
         <div class="topbar-right">
           <button class="btn btn-red blink-alert" id="topAlertSummaryBtn" style="display:none;font-size:11.5px;padding:4px 9px;" onclick="HTH_APP.switchView('dispatch')">🔔 แจ้งเตือนคิวงาน / Alerts</button>
-          <button class="btn" id="roleStatusBtn" onclick="HTH_APP.openModal('roleModal')">👑 ผู้จัดการ / Service Manager</button>
+          <button class="btn" onclick="HTH_APP.renderStaffManagerTable();HTH_APP.openModal('staffModal')">👷 พนักงานช่าง / Staff</button>
+          <button class="btn" id="roleStatusBtn" onclick="HTH_APP.openModal('roleModal')">👑 ผู้จัดการ / Services Unit Manager</button>
           <button class="btn btn-navy" onclick="HTH_APP.switchView('dispatch')">📅 บอร์ดคิวช่าง</button>
         </div>
       </header>
@@ -123,7 +124,7 @@
               <div class="wf-node" onclick="HTH_APP.switchView('quotation')">
                 <div class="wf-node-step">Step 2 • Official QT &amp; Approve</div>
                 <div class="wf-node-title">💰 ใบเสนอราคา &amp; อนุมัติ</div>
-                <div class="wf-node-desc">แบบฟอร์มทางการ CP Tower North Park • Blink เตือน Manager • วางบิล/เครดิต</div>
+                <div class="wf-node-desc">แบบฟอร์มทางการ HQ วิภาวดี 64 • Blink เตือน Manager • วางบิล/เครดิต</div>
               </div>
               <div class="wf-node" onclick="HTH_APP.switchView('dispatch')">
                 <div class="wf-node-step">Step 3 • Tech Dispatch Board</div>
@@ -151,7 +152,7 @@
                   <span class="badge b-amber">Official Layout</span>
                 </div>
                 <p style="margin:0;color:var(--muted);line-height:1.5;">
-                  แบบฟอร์มใบเสนอราคาเหมือนฉบับจริงของ <strong>Hoshizaki (Thailand) Limited (CP Tower North Park ชั้น 9)</strong> ปุ่มบันทึก/ขออนุมัติ/พิมพ์ A4 อยู่ด้านล่างสุด มีระบบ <strong>Blink กระพริบเตือน Manager</strong> ลงลายเซ็นผู้อนุมัติ และเชื่อมโยงไปยังใบวางบิล/เครดิต/คิวงานช่าง
+                  แบบฟอร์มใบเสนอราคาเหมือนฉบับจริงของ <strong>Hoshizaki (Thailand) Limited. (Head Office — ซ.วิภาวดีรังสิต 64)</strong> ปุ่มบันทึก/ขออนุมัติ/พิมพ์ A4 อยู่ด้านล่างสุด มีระบบ <strong>Blink กระพริบเตือน Manager</strong> ลงลายเซ็นผู้อนุมัติ และเชื่อมโยงไปยังใบวางบิล/เครดิต/คิวงานช่าง
                 </p>
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -279,7 +280,7 @@
               <div>
                 <span class="card-title">💰 สร้างใบเสนอราคาทางการ (TH/EN) / Hoshizaki Official Quotation (QT-1 &amp; Linked QT-2)</span>
                 <div style="font-size:11px;color:var(--muted);margin-top:2px;">
-                  NO. 99 CP TOWER NORTH PARK BUILDING 9TH FLOOR, ZONE D1, SOI NGAMWONGWAN 47 INTERSECTION 42, BANGKOK 10210 | TAX ID: 0135558002599
+                  <span id="qtPageHeadOfficeBanner">No. 10/11, Building A 1st floor, Soi Vibhavadi Rangsit 64 (Mahanakorn), Talat Bang Khen Subdistrict, Lak Si District, Bangkok 10210 | Tax no. 0135558002599</span>
                 </div>
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -435,7 +436,7 @@
                 <select id="qtIssueByName" style="margin-top:5px;font-size:11.5px;">
                   <option value="MS.WANWIPHA NAKAN">MS.WANWIPHA NAKAN</option>
                   <option value="SERVICE ADMIN BKK">SERVICE ADMIN BKK</option>
-                  <option value="SERVICE ADMIN PHUKET">SERVICE ADMIN PHUKET</option>
+                  <option value="SERVICE COORDINATOR BKK">SERVICE COORDINATOR BKK</option>
                 </select>
                 <button class="btn" style="width:100%;justify-content:center;margin-top:4px;padding:3px;font-size:10.5px;" onclick="HTH_WORKFLOW.saveSignaturePreset('ISSUER','qtIssueCanvas')">💾 จำลายเซ็นผู้จัดทำ</button>
               </div>
@@ -506,7 +507,7 @@
               <span class="card-title">📡 เรดาร์ติดตามตำแหน่งช่างเรียลไทม์ &amp; ระบบแทรกงานด่วนตามเส้นทาง / Live Tech Radar &amp; Urgent Job Insertion</span>
               <div style="display:flex;gap:5px;flex-wrap:wrap;">
                 <button class="btn btn-primary active" id="radarRegBkkBtn" onclick="HTH_DISPATCH.setRadarRegion('BKK')">🏙️ กทม. &amp; ปริมณฑล (BKK)</button>
-                <button class="btn" id="radarRegSouthBtn" onclick="HTH_DISPATCH.setRadarRegion('SOUTH')">🏝️ ภูเก็ต &amp; ภาคใต้ (South)</button>
+                <button class="btn" id="radarRegOutsourceBtn" onclick="HTH_DISPATCH.setRadarRegion('OUTSOURCE')">🚐 ต่างจังหวัด / Outsource</button>
               </div>
             </div>
 
@@ -525,7 +526,7 @@
                 <div style="display:flex;gap:4px;flex-wrap:wrap;">
                   <button class="btn" style="padding:3px 7px;font-size:11px;" onclick="HTH_DISPATCH.loadPresetUrgentJob('BKK_LADPRAO')">ทดสอบงานด่วน: ลาดพร้าว</button>
                   <button class="btn" style="padding:3px 7px;font-size:11px;" onclick="HTH_DISPATCH.loadPresetUrgentJob('BKK_SUKHUMVIT')">ทดสอบงานด่วน: ทองหล่อ</button>
-                  <button class="btn" style="padding:3px 7px;font-size:11px;" onclick="HTH_DISPATCH.loadPresetUrgentJob('PHUKET_HOSPITAL')">ทดสอบงานด่วน: รพ.ภูเก็ต</button>
+                  <button class="btn" style="padding:3px 7px;font-size:11px;" onclick="HTH_DISPATCH.loadPresetUrgentJob('UPCOUNTRY_OUTSOURCE')">ทดสอบงานด่วน: หัวหิน (Outsource)</button>
                 </div>
               </div>
 
@@ -537,7 +538,7 @@
                   <label class="field-lbl">โซนพื้นที่ / Region:</label>
                   <select id="urgRegion">
                     <option value="BKK">กทม. &amp; ปริมณฑล (BKK)</option>
-                    <option value="SOUTH">ภูเก็ต &amp; ภาคใต้ (South)</option>
+                    <option value="OUTSOURCE">ต่างจังหวัด / Outsource Network</option>
                   </select>
                 </div>
               </div>
@@ -566,10 +567,10 @@
               <div style="display:flex;gap:6px;align-items:center;">
                 <select id="dspFilterTech" style="width:220px;" onchange="HTH_DISPATCH.renderDispatchBoard()">
                   <option value="">แสดงช่างทุกคน / All Technicians</option>
-                  <option value="[T01] ช่างบริการ กทม. 01 / BKK Tech 01">[T01] ช่างบริการ กทม. 01 / BKK Tech 01</option>
-                  <option value="[T02] Mr.Noparin Homhoul (Phuket)">[T02] Mr.Noparin Homhoul (Phuket)</option>
-                  <option value="[T03] ช่างบริการ ภาคกลาง / Central Tech">[T03] ช่างบริการ ภาคกลาง / Central Tech</option>
-                  <option value="[T04] ช่างบริการ ภาคใต้ / South Tech">[T04] ช่างบริการ ภาคใต้ / South Tech</option>
+                  <option value="[T01] ช่างบริการ ส่วนกลาง กทม. 01 / BKK Tech 01">[T01] ช่างบริการ ส่วนกลาง กทม. 01 / BKK Tech 01</option>
+                  <option value="[T02] ช่างบริการ ส่วนกลาง กทม. 02 / BKK Tech 02">[T02] ช่างบริการ ส่วนกลาง กทม. 02 / BKK Tech 02</option>
+                  <option value="[T03] ช่างบริการ ปริมณฑล &amp; ภาคกลาง / Metro Tech 03">[T03] ช่างบริการ ปริมณฑล &amp; ภาคกลาง / Metro Tech 03</option>
+                  <option value="[OUT-01] ทีมช่าง Outsource ต่างจังหวัด / Provincial Outsource">[OUT-01] ทีมช่าง Outsource ต่างจังหวัด / Provincial Outsource</option>
                 </select>
                 <button class="btn" onclick="HTH_DISPATCH.resetDispatchForm()">+ สร้างคิวใหม่</button>
               </div>
@@ -592,10 +593,10 @@
                 <label class="field-lbl">มอบหมายช่าง / Assign Technician:</label>
                 <select id="dspTechSelect">
                   <option value="">-- เลือกช่างผู้รับผิดชอบ --</option>
-                  <option value="[T01] ช่างบริการ กทม. 01 / BKK Tech 01">[T01] ช่างบริการ กทม. 01 / BKK Tech 01</option>
-                  <option value="[T02] Mr.Noparin Homhoul (Phuket)">[T02] Mr.Noparin Homhoul (Phuket)</option>
-                  <option value="[T03] ช่างบริการ ภาคกลาง / Central Tech">[T03] ช่างบริการ ภาคกลาง / Central Tech</option>
-                  <option value="[T04] ช่างบริการ ภาคใต้ / South Tech">[T04] ช่างบริการ ภาคใต้ / South Tech</option>
+                  <option value="[T01] ช่างบริการ ส่วนกลาง กทม. 01 / BKK Tech 01">[T01] ช่างบริการ ส่วนกลาง กทม. 01 / BKK Tech 01</option>
+                  <option value="[T02] ช่างบริการ ส่วนกลาง กทม. 02 / BKK Tech 02">[T02] ช่างบริการ ส่วนกลาง กทม. 02 / BKK Tech 02</option>
+                  <option value="[T03] ช่างบริการ ปริมณฑล &amp; ภาคกลาง / Metro Tech 03">[T03] ช่างบริการ ปริมณฑล &amp; ภาคกลาง / Metro Tech 03</option>
+                  <option value="[OUT-01] ทีมช่าง Outsource ต่างจังหวัด / Provincial Outsource">[OUT-01] ทีมช่าง Outsource ต่างจังหวัด / Provincial Outsource</option>
                 </select>
               </div>
             </div>
@@ -684,10 +685,10 @@
                 <div>
                   <label class="field-lbl">ช่างผู้รับผิดชอบ / Technician:</label>
                   <select id="jrTechSelect">
-                    <option value="[T01] ช่างบริการ กทม. 01 / BKK Tech 01">[T01] ช่างบริการ กทม. 01 / BKK Tech 01</option>
-                    <option value="[T02] Mr.Noparin Homhoul (Phuket)">[T02] Mr.Noparin Homhoul (Phuket)</option>
-                    <option value="[T03] ช่างบริการ ภาคกลาง / Central Tech">[T03] ช่างบริการ ภาคกลาง / Central Tech</option>
-                    <option value="[T04] ช่างบริการ ภาคใต้ / South Tech">[T04] ช่างบริการ ภาคใต้ / South Tech</option>
+                    <option value="[T01] ช่างบริการ ส่วนกลาง กทม. 01 / BKK Tech 01">[T01] ช่างบริการ ส่วนกลาง กทม. 01 / BKK Tech 01</option>
+                    <option value="[T02] ช่างบริการ ส่วนกลาง กทม. 02 / BKK Tech 02">[T02] ช่างบริการ ส่วนกลาง กทม. 02 / BKK Tech 02</option>
+                    <option value="[T03] ช่างบริการ ปริมณฑล &amp; ภาคกลาง / Metro Tech 03">[T03] ช่างบริการ ปริมณฑล &amp; ภาคกลาง / Metro Tech 03</option>
+                    <option value="[OUT-01] ทีมช่าง Outsource ต่างจังหวัด / Provincial Outsource">[OUT-01] ทีมช่าง Outsource ต่างจังหวัด / Provincial Outsource</option>
                   </select>
                 </div>
               </div>
@@ -1047,7 +1048,7 @@
   <div class="modal-bg" id="envModal">
     <div class="modal-box">
       <div class="card-hdr">
-        <span class="card-title">⚙️ ตั้งค่าสภาพแวดล้อม / Environment Settings (Sandbox vs Live)</span>
+        <span class="card-title">⚙️ ตั้งค่าสภาพแวดล้อม &amp; ข้อมูลที่ตั้งบริษัท / Settings &amp; Company Profile</span>
         <button class="btn" onclick="HTH_APP.closeModal('envModal')">✕</button>
       </div>
       <div style="display:grid;gap:8px;">
@@ -1065,6 +1066,32 @@
         <div>
           <label class="field-lbl">GAS Web App URL (LIVE):</label>
           <input type="text" id="liveUrlInput" />
+        </div>
+        <div style="background:#eff6ff;border:1px solid #93c5fd;border-radius:6px;padding:8px 10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+            <span style="font-size:11.5px;font-weight:700;color:var(--navy);">🏢 ข้อมูลบริษัท &amp; ที่ตั้งสำนักงานใหญ่ (แก้ไขได้ตลอดเวลากรณีย้ายที่ตั้ง):</span>
+            <button class="btn" style="padding:2px 7px;font-size:10.5px;" onclick="HTH_APP.resetCompanyProfileDefault()">รีเซ็ตค่าเริ่มต้น</button>
+          </div>
+          <div class="form-grid" style="margin-bottom:5px;">
+            <div><label class="field-lbl">ชื่อบริษัท (EN):</label><input type="text" id="hoCompanyEnInput" /></div>
+            <div><label class="field-lbl">ชื่อบริษัท (TH):</label><input type="text" id="hoCompanyThInput" /></div>
+          </div>
+          <div style="margin-bottom:5px;">
+            <label class="field-lbl">ที่อยู่บรรทัดที่ 1 (Address Line 1):</label>
+            <input type="text" id="hoAddr1Input" />
+          </div>
+          <div style="margin-bottom:5px;">
+            <label class="field-lbl">ที่อยู่บรรทัดที่ 2 (Address Line 2):</label>
+            <input type="text" id="hoAddr2Input" />
+          </div>
+          <div class="form-grid" style="margin-bottom:5px;">
+            <div><label class="field-lbl">เบอร์โทร / แฟกซ์ (Tel / Fax):</label><input type="text" id="hoTelFaxInput" /></div>
+            <div><label class="field-lbl">เลขประจำตัวผู้เสียภาษี (Tax No.):</label><input type="text" id="hoTaxIdInput" /></div>
+          </div>
+          <div class="form-grid">
+            <div><label class="field-lbl">หมายเหตุบัญชีธนาคาร (Bank Remark):</label><input type="text" id="hoBankRemarkInput" /></div>
+            <div><label class="field-lbl">หมายเหตุคลังสินค้า (Warehouse Remark):</label><input type="text" id="hoExWhRemarkInput" /></div>
+          </div>
         </div>
         <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;padding:7px 9px;">
           <div style="font-size:11px;font-weight:700;color:var(--navy);margin-bottom:4px;">🤖 การแจ้งเตือนบอทอัตโนมัติ (Auto LINE OA &amp; Telegram Push):</div>
@@ -1096,6 +1123,51 @@
         <button class="btn" onclick="HTH_APP.closeModal('custTrackModal')">✕</button>
       </div>
       <div id="custTrackModalBody"></div>
+    </div>
+  </div>
+
+    <!-- MODAL: SERVICE STAFF & TECHNICIAN DIRECTORY MANAGER (ADD / EDIT / REMOVE) -->
+  <div class="modal-bg" id="staffModal">
+    <div class="modal-box" style="max-width:1180px;width:96%;">
+      <div class="card-hdr">
+        <div>
+          <span class="card-title">👷 จัดการข้อมูลพนักงานแผนกบริการและทีมช่าง / Service Unit Staff Directory (แก้ไข เพิ่ม-ลด รายชื่อได้ตลอดเวลา)</span>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px;">Service and Japanese Corporate Department / Service unit — อัปเดตชื่อเล่น ตำแหน่ง อีเมล เบอร์โทร และสิทธิ์การออกเอกสาร/ออกหน้างานได้ทันที</div>
+        </div>
+        <button class="btn" onclick="HTH_APP.closeModal('staffModal')">✕</button>
+      </div>
+
+      <div class="tbl-wrap" style="max-height:58vh;overflow:auto;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:10px;">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:36px;text-align:center;">#</th>
+              <th>ชื่อ-นามสกุล / Full Name</th>
+              <th>ชื่อเล่น / Nickname</th>
+              <th>ตำแหน่ง / Position</th>
+              <th>แผนก / Department &amp; Unit</th>
+              <th>อีเมล / Email</th>
+              <th>เบอร์มือถือ / Mobile</th>
+              <th>เบอร์ต่อ / Office Ext.</th>
+              <th>โซน / Zone</th>
+              <th>บทบาทในระบบ / Roles &amp; Active</th>
+              <th>ลบ</th>
+            </tr>
+          </thead>
+          <tbody id="staffManagerBody"></tbody>
+        </table>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="HTH_APP.addStaffRow()">➕ เพิ่มพนักงานใหม่ / Add Staff</button>
+          <button class="btn" onclick="HTH_APP.resetStaffDirectoryDefault()">🔄 รีเซ็ตเป็นรายชื่อมาตรฐาน 8 ท่าน + Outsource</button>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn" onclick="HTH_APP.closeModal('staffModal')">ปิด / Cancel</button>
+          <button class="btn btn-green" onclick="HTH_APP.saveStaffDirectory()">💾 บันทึก &amp; อัปเดตทุกหน้าจอ / Save &amp; Sync</button>
+        </div>
+      </div>
     </div>
   </div>
 

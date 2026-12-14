@@ -1,5 +1,5 @@
 /**
- * HOSHIZAKI (THAILAND) — V2.6 Live Tech Radar, Urgent Dispatch & AI OCR Config
+ * HOSHIZAKI (THAILAND) — V2.10 Official Service Department Staff Roster & Dynamic Config
  */
 (function() {
   const DEFAULT_SANDBOX = "https://script.google.com/macros/s/AKfycbww7hHJcJatn05JZoouSE5XuKZL-GH2khvB-I8il1m2zF6Eqk-za7hbZrKnAVLa_0_i4g/exec";
@@ -10,23 +10,242 @@
     localStorage.setItem("HTH_V2_GAS_SANDBOX", DEFAULT_SANDBOX);
   }
 
+  const DEFAULT_HEAD_OFFICE = {
+    companyEn: "Hoshizaki (Thailand) Limited. (Head Office)",
+    companyTh: "บริษัท โฮชิซากิ (ประเทศไทย) จำกัด (สำนักงานใหญ่)",
+    shortBadge: "Soi Vibhavadi Rangsit 64 HQ",
+    addressLine1: "No. 10/11, Building A 1st floor, Soi Vibhavadi Rangsit 64 (Mahanakorn),",
+    addressLine2: "Talat Bang Khen Subdistrict, Lak Si District, Bangkok 10210",
+    telFax: "TEL : 02-005-9980-83   FAX : 02-516-2646",
+    taxId: "Tax no. 0135558002599",
+    bankRemark: "Please transfer to Krung-Sri Banking Future Park Rangsit Branch Current Account No. 062-0-04476-2",
+    exWarehouseRemark: "The above offer is Ex-warehouse of Hoshizaki Thailand office (in Hankyu Hanshin Express W/H)"
+  };
+
+  const DEFAULT_SERVICE_STAFF = [
+    {
+      staffId: "STF-01",
+      fullName: "Mr.Thanakrit Chanmokonpanit",
+      nickname: "Tae",
+      position: "Services Unit Manager",
+      department: "Service and Japanese Corporate Department / Service unit",
+      email: "thanakrit@hoshizaki.co.th",
+      phone: "096-804-3989",
+      ext: "020059980-83 ext. 31",
+      region: "BKK",
+      isFieldTech: false,
+      isIssuer: false,
+      isChecker: true,
+      isApprover: true,
+      active: true,
+      currentLat: 13.8685,
+      currentLng: 100.5782,
+      currentPlace: "สำนักงานใหญ่ ซ.วิภาวดีรังสิต 64 (มหานคร) หลักสี่",
+      workState: "AVAILABLE",
+      etaFinishMin: 0,
+      vanStockSummary: "Services Unit Manager (ผู้อนุมัติใบเสนอราคาและควบคุมงานบริการ)"
+    },
+    {
+      staffId: "STF-02",
+      fullName: "Mr.Noparin Homhoul",
+      nickname: "Rinny",
+      position: "Deputy Services Unit Manager",
+      department: "Service and Japanese Corporate Department / Service unit",
+      email: "noparin@hoshizaki.co.th",
+      phone: "097-230-5941",
+      ext: "-",
+      region: "BKK",
+      isFieldTech: true,
+      isIssuer: false,
+      isChecker: true,
+      isApprover: true,
+      active: true,
+      currentLat: 13.8670,
+      currentLng: 100.5765,
+      currentPlace: "สำนักงานใหญ่ ซ.วิภาวดีรังสิต 64 (พร้อมสนับสนุนงานเทคนิค/หน้างาน)",
+      workState: "AVAILABLE",
+      etaFinishMin: 0,
+      vanStockSummary: "Deputy Manager • ตรวจสอบเทคนิค & ซัพพอร์ตหน้างานเร่งด่วน"
+    },
+    {
+      staffId: "STF-03",
+      fullName: "Mr.Surin Sarawong",
+      nickname: "Rin",
+      position: "Senior Services Staff",
+      department: "Service and Japanese Corporate Department / Service unit",
+      email: "surin@hoshizaki.co.th",
+      phone: "091-767-2018",
+      ext: "-",
+      region: "BKK",
+      isFieldTech: true,
+      isIssuer: false,
+      isChecker: false,
+      isApprover: false,
+      active: true,
+      currentLat: 13.7462,
+      currentLng: 100.5347,
+      currentPlace: "สยามสแควร์ ซอย 5 (ปทุมวัน กทม.)",
+      workState: "ON_SITE_WORKING",
+      etaFinishMin: 25,
+      vanStockSummary: "Van Stock พร้อม: PMP-301A, VAL-220B, SNS-088, FLT-201A"
+    },
+    {
+      staffId: "STF-04",
+      fullName: "Mr.Nirun Sornrat",
+      nickname: "Pui",
+      position: "Services Staff",
+      department: "Service and Japanese Corporate Department / Service unit",
+      email: "nirun@hoshizaki.co.th",
+      phone: "091-767-2038",
+      ext: "-",
+      region: "BKK",
+      isFieldTech: true,
+      isIssuer: false,
+      isChecker: false,
+      isApprover: false,
+      active: true,
+      currentLat: 13.7335,
+      currentLng: 100.5695,
+      currentPlace: "สุขุมวิท 24 พร้อมพงษ์ (มุ่งหน้าเอ็มสเฟียร์ กทม.)",
+      workState: "EN_ROUTE",
+      etaFinishMin: 35,
+      vanStockSummary: "Van Stock พร้อม: 1508115 Breaker, PCB-105X, VAL-220B, GSK-201W"
+    },
+    {
+      staffId: "STF-05",
+      fullName: "Ms.Wanwipha Nakamrod",
+      nickname: "Oh",
+      position: "Services admin Staff",
+      department: "Service and Japanese Corporate Department / Service unit",
+      email: "wanwipha@hoshizaki.co.th",
+      phone: "093-827-8132",
+      ext: "020059980-83 ext. 30",
+      region: "BKK",
+      isFieldTech: false,
+      isIssuer: true,
+      isChecker: false,
+      isApprover: false,
+      active: true,
+      currentLat: 13.8685,
+      currentLng: 100.5782,
+      currentPlace: "สำนักงานใหญ่ ซ.วิภาวดีรังสิต 64 (Service Admin ส่วนกลาง)",
+      workState: "AVAILABLE",
+      etaFinishMin: 0,
+      vanStockSummary: "Services Admin • ออกใบเสนอราคา ประสานงานอะไหล่และคิวงาน"
+    },
+    {
+      staffId: "STF-06",
+      fullName: "Mr. Surin Tharapai",
+      nickname: "Beer",
+      position: "Services Staff",
+      department: "Service and Japanese Corporate Department / Service unit",
+      email: "surin.t@hoshizaki.co.th",
+      phone: "063-865-5442",
+      ext: "-",
+      region: "BKK",
+      isFieldTech: true,
+      isIssuer: false,
+      isChecker: false,
+      isApprover: false,
+      active: true,
+      currentLat: 13.8548,
+      currentLng: 100.5562,
+      currentPlace: "สำนักงานใหญ่ ซ.วิภาวดีรังสิต 64 (หลักสี่ — ว่างพร้อมรับงานด่วน)",
+      workState: "AVAILABLE",
+      etaFinishMin: 0,
+      vanStockSummary: "เบิกอะไหล่จากคลังสำนักงานใหญ่ / Hankyu W/H ได้ทันที (Ready)"
+    },
+    {
+      staffId: "STF-07",
+      fullName: "Mr.Jeerapan Phrasawang",
+      nickname: "Ceasar(ซีซ่า)",
+      position: "Services Staff",
+      department: "Service and Japanese Corporate Department / Service unit",
+      email: "jeerapan@hoshizaki.co.th",
+      phone: "091-767-2079",
+      ext: "-",
+      region: "BKK",
+      isFieldTech: true,
+      isIssuer: false,
+      isChecker: false,
+      isApprover: false,
+      active: true,
+      currentLat: 13.7912,
+      currentLng: 100.5745,
+      currentPlace: "รัชดาภิเษก / ห้วยขวาง (ว่างพร้อมรับงานโซนกลางเมือง)",
+      workState: "AVAILABLE",
+      etaFinishMin: 0,
+      vanStockSummary: "Van Stock พร้อม: PMP-301A, SNS-088, FLT-201A"
+    },
+    {
+      staffId: "STF-08",
+      fullName: "Mr.Pawat Warongtheradet",
+      nickname: "Prince",
+      position: "Services Staff",
+      department: "Service and Japanese Corporate Department / Service unit",
+      email: "pawat@hoshizaki.co.th",
+      phone: "099-508-1908",
+      ext: "-",
+      region: "BKK",
+      isFieldTech: true,
+      isIssuer: false,
+      isChecker: false,
+      isApprover: false,
+      active: true,
+      currentLat: 13.6682,
+      currentLng: 100.6048,
+      currentPlace: "บางนา-ตราด กม.4 (ว่างพร้อมรับงานโซนตะวันออก/สมุทรปราการ)",
+      workState: "AVAILABLE",
+      etaFinishMin: 0,
+      vanStockSummary: "Van Stock พร้อม: VAL-220B, FAN-110A, GSK-201W"
+    },
+    {
+      staffId: "OUT-01",
+      fullName: "Provincial Outsource Team",
+      nickname: "Outsource ต่างจังหวัด",
+      position: "Outsource Service Partner",
+      department: "Service and Japanese Corporate Department / Outsource Network",
+      email: "info@hoshizaki.co.th",
+      phone: "02-005-9980-83",
+      ext: "-",
+      region: "OUTSOURCE",
+      isFieldTech: true,
+      isIssuer: false,
+      isChecker: false,
+      isApprover: false,
+      active: true,
+      currentLat: 12.9236,
+      currentLng: 100.8825,
+      currentPlace: "เครือข่ายช่าง Outsource ต่างจังหวัด (ประสานงานจากส่วนกลาง กทม.)",
+      workState: "AVAILABLE",
+      etaFinishMin: 0,
+      vanStockSummary: "รับอะไหล่จัดส่งจากส่วนกลาง กทม. (C05934-01 / Spare Parts)"
+    }
+  ];
+
+  let savedProfile = {};
+  try {
+    savedProfile = JSON.parse(localStorage.getItem("HTH_V2_COMPANY_PROFILE") || "{}");
+  } catch (e) {}
+
+  let savedStaff = null;
+  try {
+    const raw = JSON.parse(localStorage.getItem("HTH_V2_SERVICE_STAFF") || "null");
+    if (Array.isArray(raw) && raw.length > 0) savedStaff = raw;
+  } catch (e) {}
+
+  window.HTH_V2_DEFAULT_HEAD_OFFICE = DEFAULT_HEAD_OFFICE;
+  window.HTH_V2_DEFAULT_SERVICE_STAFF = DEFAULT_SERVICE_STAFF;
+
   window.HTH_V2_CONFIG = {
-    APP_VERSION: "v2.7.0-OMNI-BOT-DISPATCH-AND-RADAR",
+    APP_VERSION: "v2.10.0-SERVICE-STAFF-MANAGER",
     ENV_MODE: localStorage.getItem("HTH_V2_ENV_MODE") || "SANDBOX",
     GAS_URLS: {
       SANDBOX: savedSb,
       LIVE: localStorage.getItem("HTH_V2_GAS_LIVE") || DEFAULT_LIVE
     },
-    HEAD_OFFICE: {
-      companyEn: "Hoshizaki (Thailand) Limited",
-      companyTh: "บริษัท โฮชิซากิ (ประเทศไทย) จำกัด",
-      addressLine1: "NO. 99 CP TOWER NORTH PARK BUILDING 9TH FLOOR, ZONE D1, SOI NGAMWONGWAN 47 INTERSECTION 42,",
-      addressLine2: "THUNG SONG HONG SUBDISTRICT, LAK SI DISTRICT, BANGKOK 10210",
-      telFax: "TEL : 02-005-9980-83   FAX : 02-516-2646",
-      taxId: "TAX ID : 0135558002599 (HEAD OFFICE)",
-      bankRemark: "Please transfer to Krung-Sri Banking Future Park Rangsit Branch Current Account No. 062-0-04476-2",
-      exWarehouseRemark: "The above offer is Ex-warehouse of Hoshizaki Thailand office (in Hankyu Hanshin Express W/H)"
-    },
+    HEAD_OFFICE: Object.assign({}, DEFAULT_HEAD_OFFICE, savedProfile),
+    SERVICE_STAFF: savedStaff || JSON.parse(JSON.stringify(DEFAULT_SERVICE_STAFF)),
     COMPANY_CONTACT_BLOCK: [
       "For further inquiries, please contact us at:",
       "- Line Official: @hoshizakithailand",
@@ -36,70 +255,54 @@
       "Or outside of business hours, please leave a message.",
       "Hoshizaki Thailand ขอขอบคุณ"
     ].join("\n"),
-    STAFF_PROFILES: {
-      ISSUERS: ["MS.WANWIPHA NAKAN", "SERVICE ADMIN BKK", "SERVICE ADMIN PHUKET"],
-      CHECKERS: ["MR.THANAKRIT", "SERVICE SUPERVISOR BKK"],
-      MANAGERS: ["MR.THANAKRIT CHANMOKONPANIT", "MR. KENJI TAKAHASHI (SERVICE MANAGER)"],
-      TECHNICIANS: [
-        "[T01] ช่างบริการ กทม. 01 / BKK Tech 01",
-        "[T02] Mr.Noparin Homhoul (Phuket)",
-        "[T03] ช่างบริการ ภาคกลาง / Central Tech",
-        "[T04] ช่างบริการ ภาคใต้ / South Tech"
-      ]
+
+    formatTechDisplayLabel(stf) {
+      const nick = stf.nickname ? ` (${stf.nickname})` : "";
+      return `${stf.fullName}${nick}`;
     },
-    TECH_FLEET_PROFILES: [
-      {
-        techName: "[T01] ช่างบริการ กทม. 01 / BKK Tech 01",
-        shortName: "T01 กทม. 01",
-        region: "BKK",
-        phone: "081-901-1101",
-        currentLat: 13.7462,
-        currentLng: 100.5347,
-        currentPlace: "สยามสแควร์ ซอย 5 (ปทุมวัน กทม.)",
-        workState: "ON_SITE_WORKING",
-        etaFinishMin: 25,
-        vanStockSummary: "Van Stock พร้อม: PMP-301A, VAL-220B, SNS-088, FLT-201A"
-      },
-      {
-        techName: "[T02] Mr.Noparin Homhoul (Phuket)",
-        shortName: "T02 ภูเก็ต",
-        region: "SOUTH",
-        phone: "081-902-2202",
-        currentLat: 7.9012,
-        currentLng: 98.3345,
-        currentPlace: "ถ.พระบารมี กะทู้ (มุ่งหน้าหาดป่าตอง ภูเก็ต)",
-        workState: "EN_ROUTE",
-        etaFinishMin: 45,
-        vanStockSummary: "Van Stock พร้อม: FLT-201A, GSK-201W, VAL-220B, PCB-105X"
-      },
-      {
-        techName: "[T03] ช่างบริการ ภาคกลาง / Central Tech",
-        shortName: "T03 ภาคกลาง",
-        region: "BKK",
-        phone: "081-903-3303",
-        currentLat: 13.8548,
-        currentLng: 100.5562,
-        currentPlace: "ศูนย์บริการหลักสี่ CP Tower North Park (ว่างพร้อมรับงานด่วน)",
-        workState: "AVAILABLE",
-        etaFinishMin: 0,
-        vanStockSummary: "เบิกอะไหล่จากคลังหลักสี่ CP Tower ได้ทันที (Ready)"
-      },
-      {
-        techName: "[T04] ช่างบริการ ภาคใต้ / South Tech",
-        shortName: "T04 ภาคใต้",
-        region: "SOUTH",
-        phone: "081-904-4404",
-        currentLat: 7.8845,
-        currentLng: 98.3912,
-        currentPlace: "อ.เมืองภูเก็ต (เสร็จงานรอบเช้า ว่างพร้อมรับงาน)",
-        workState: "AVAILABLE",
-        etaFinishMin: 0,
-        vanStockSummary: "Van Stock พร้อม: PMP-301A, SNS-088, GSK-201W"
-      }
-    ],
+
+    getActiveStaff() {
+      return (this.SERVICE_STAFF || []).filter(s => s.active !== false);
+    },
+
+    getIssuersList() {
+      const list = this.getActiveStaff().filter(s => s.isIssuer).map(s => s.fullName.toUpperCase());
+      return list.length ? list : ["MS.WANWIPHA NAKAMROD"];
+    },
+
+    getCheckersList() {
+      const list = this.getActiveStaff().filter(s => s.isChecker).map(s => s.fullName.toUpperCase());
+      return list.length ? list : ["MR.THANAKRIT CHANMOKONPANIT", "MR.NOPARIN HOMHOUL"];
+    },
+
+    getApproversList() {
+      const list = this.getActiveStaff().filter(s => s.isApprover).map(s => s.fullName.toUpperCase());
+      return list.length ? list : ["MR.THANAKRIT CHANMOKONPANIT"];
+    },
+
+    getFieldTechFleet() {
+      return this.getActiveStaff()
+        .filter(s => s.isFieldTech)
+        .map(s => ({
+          staffId: s.staffId,
+          techName: this.formatTechDisplayLabel(s),
+          shortName: s.nickname || s.fullName.split(" ")[0],
+          position: s.position,
+          region: s.region || "BKK",
+          phone: s.phone || "-",
+          email: s.email || "-",
+          currentLat: Number(s.currentLat || 13.8685),
+          currentLng: Number(s.currentLng || 100.5782),
+          currentPlace: s.currentPlace || "สำนักงานใหญ่ ซ.วิภาวดีรังสิต 64",
+          workState: s.workState || "AVAILABLE",
+          etaFinishMin: Number(s.etaFinishMin || 0),
+          vanStockSummary: s.vanStockSummary || "พร้อมเบิกอะไหล่จากส่วนกลาง กทม."
+        }));
+    },
+
     ROLES: {
-      ADMIN:      { label: "👑 ผู้จัดการ / Service Manager", views: ["hub", "intake", "quotation", "dispatch", "jobreport", "insp_pm", "service", "sales", "warehouse"], pin: "9999" },
-      SERVICE:    { label: "🛠️ แผนกบริการ / Service Admin & Tech", views: ["hub", "intake", "quotation", "dispatch", "jobreport", "insp_pm", "service"], pin: "1111" },
+      ADMIN:      { label: "👑 ผู้จัดการ / Services Unit Manager", views: ["hub", "intake", "quotation", "dispatch", "jobreport", "insp_pm", "service", "sales", "warehouse"], pin: "9999" },
+      SERVICE:    { label: "🛠️ แผนกบริการส่วนกลาง / Service Admin & Tech", views: ["hub", "intake", "quotation", "dispatch", "jobreport", "insp_pm", "service"], pin: "1111" },
       ACCOUNTING: { label: "🧾 แผนกบัญชี / Accounting (Billing & Tax)", views: ["hub", "quotation", "service"], pin: "4444" },
       SALES:      { label: "💼 ฝ่ายขายและการตลาด / Sales & Marketing", views: ["hub", "service", "sales"], pin: "2222" },
       WAREHOUSE:  { label: "📦 คลังสินค้า / Warehouse & GIT", views: ["hub", "warehouse", "dispatch", "service"], pin: "3333" }

@@ -275,9 +275,15 @@ window.HTH_WORKFLOW = {
     document.getElementById("qtMapUrl").value = "";
     document.getElementById("qtReportNote").value = "VALIDITY : QUOTATION IS VALID FOR 30 DAYS";
     document.getElementById("qtStatus").value = "PENDING_MANAGER_APPROVAL";
-    document.getElementById("qtIssueByName").value = "MS.WANWIPHA NAKAN";
-    document.getElementById("qtCheckedByName").value = "MR.THANAKRIT";
-    document.getElementById("qtManagerName").value = "MR.THANAKRIT CHANMOKONPANIT";
+    if (window.HTH_APP && typeof window.HTH_APP.refreshAllStaffDropdowns === "function") {
+      window.HTH_APP.refreshAllStaffDropdowns();
+    }
+    const issuers = window.HTH_V2_CONFIG.getIssuersList();
+    const checkers = window.HTH_V2_CONFIG.getCheckersList();
+    const approvers = window.HTH_V2_CONFIG.getApproversList();
+    document.getElementById("qtIssueByName").value = issuers[0] || "MS.WANWIPHA NAKAMROD";
+    document.getElementById("qtCheckedByName").value = checkers[0] || "MR.THANAKRIT CHANMOKONPANIT";
+    document.getElementById("qtManagerName").value = approvers[0] || "MR.THANAKRIT CHANMOKONPANIT";
     document.getElementById("qtWhtPercent").value = "0";
     document.getElementById("qtBillingNoteReq").checked = false;
     document.getElementById("qtBillingNoteNo").value = "";
@@ -611,9 +617,23 @@ window.HTH_WORKFLOW = {
     document.getElementById("qtMapUrl").value = q.mapUrl && q.mapUrl !== "-" ? q.mapUrl : "";
     document.getElementById("qtReportNote").value = q.reportNote !== "-" ? q.reportNote : "";
     document.getElementById("qtStatus").value = q.status || "PENDING_MANAGER_APPROVAL";
-    document.getElementById("qtIssueByName").value = q.issueByName || "MS.WANWIPHA NAKAN";
-    document.getElementById("qtCheckedByName").value = q.checkedByName || "MR.THANAKRIT";
-    document.getElementById("qtManagerName").value = q.managerName || "MR.THANAKRIT CHANMOKONPANIT";
+    if (window.HTH_APP && typeof window.HTH_APP.refreshAllStaffDropdowns === "function") {
+      window.HTH_APP.refreshAllStaffDropdowns();
+    }
+    const ensureOpt = (selId, val) => {
+      const sel = document.getElementById(selId);
+      if (!sel || !val) return;
+      if (!Array.from(sel.options).some(o => o.value === val)) {
+        const opt = document.createElement("option");
+        opt.value = val;
+        opt.textContent = val;
+        sel.appendChild(opt);
+      }
+      sel.value = val;
+    };
+    ensureOpt("qtIssueByName", q.issueByName || "MS.WANWIPHA NAKAMROD");
+    ensureOpt("qtCheckedByName", q.checkedByName || "MR.THANAKRIT CHANMOKONPANIT");
+    ensureOpt("qtManagerName", q.managerName || "MR.THANAKRIT CHANMOKONPANIT");
     document.getElementById("qtWhtPercent").value = String(q.whtPercent || 0);
     document.getElementById("qtBillingNoteReq").checked = Boolean(q.billingNoteReq);
     document.getElementById("qtBillingNoteNo").value = q.billingNoteNo !== "-" ? q.billingNoteNo : "";
@@ -690,7 +710,7 @@ window.HTH_WORKFLOW = {
     const reportNote = document.getElementById("qtReportNote").value || "";
 
     const issueBy = document.getElementById("qtIssueByName").value || "MS.WANWIPHA";
-    const checkedBy = document.getElementById("qtCheckedByName").value || "MR.THANAKRIT";
+    const checkedBy = document.getElementById("qtCheckedByName").value || "MR.THANAKRIT CHANMOKONPANIT";
     const mgrName = document.getElementById("qtManagerName").value || "MR.THANAKRIT CHANMOKONPANIT";
     const isApproved = document.getElementById("qtStatus").value === "APPROVED_BY_MANAGER";
 

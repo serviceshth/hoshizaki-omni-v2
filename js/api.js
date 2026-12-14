@@ -21,7 +21,7 @@ window.HTH_API = {
   },
 
   initStore() {
-    const hasSaved = localStorage.getItem("HTH_V2_INITIALIZED_V24");
+    const hasSaved = localStorage.getItem("HTH_V2_INITIALIZED_V210");
     if (!hasSaved && window.HTH_SAMPLE_SEED) {
       this.store.tickets = JSON.parse(JSON.stringify(window.HTH_SAMPLE_SEED.tickets || []));
       this.store.quotations = JSON.parse(JSON.stringify(window.HTH_SAMPLE_SEED.quotations || []));
@@ -29,7 +29,7 @@ window.HTH_API = {
       this.store.jobReports = JSON.parse(JSON.stringify(window.HTH_SAMPLE_SEED.jobReports || []));
       this.store.inspPmReports = JSON.parse(JSON.stringify(window.HTH_SAMPLE_SEED.inspPmReports || []));
       this.saveStore();
-      localStorage.setItem("HTH_V2_INITIALIZED_V24", "1");
+      localStorage.setItem("HTH_V2_INITIALIZED_V210", "1");
     } else {
       this.store.tickets = JSON.parse(localStorage.getItem("HTH_V2_TICKETS") || "[]");
       this.store.quotations = JSON.parse(localStorage.getItem("HTH_V2_QUOTATIONS") || "[]");

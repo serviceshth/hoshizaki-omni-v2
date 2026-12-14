@@ -1,15 +1,15 @@
-# HOSHIZAKI (THAILAND) — Enterprise Omni Suite V2.4 (Official Quotation, Blinking Approval & Tech Dispatch Board)
+# HOSHIZAKI (THAILAND) — Enterprise Omni Suite V2.10 (Official Service Staff Directory & Editable Roster)
 
-ระบบพอร์ทัลปฏิบัติงานแผนกบริการและเชื่อมโยงทุกแผนก **V2.4** สำหรับ **HOSHIZAKI (THAILAND) LIMITED**:
-
-## การอัปเดตหลักใน V2.4
-1. **แบบฟอร์มใบเสนอราคาทางการ (Official Quotation Layout) + ที่อยู่ออฟฟิศปัจจุบัน:**
-   - อัปเดตที่อยู่สำนักงานใหญ่: `NO. 99 CP TOWER NORTH PARK BUILDING 9TH FLOOR, ZONE D1, SOI NGAMWONGWAN 47 INTERSECTION 42, THUNG SONG HONG SUBDISTRICT, LAK SI DISTRICT, BANGKOK 10210` | `TAX ID : 0135558002599 (HEAD OFFICE)`
-   - ปุ่ม **บันทึก / Save QT**, **ส่งขออนุมัติ Manager (Blink Alert)**, **พิมพ์ A4 / แชร์ PDF** และ **ส่งคิวขอคอนเฟิร์มคิวช่าง** จัดวางไว้ที่ **แถบด้านล่างสุดของหน้าจอ** หลังจากกรอกข้อมูลครบถ้วน
-   - มีระบบ **Blink กระพริบเตือน Manager** เพื่อขออนุมัติ พร้อมกล่องลงลายเซ็น 3 ช่อง (`Issue By`, `Checked By`, `Approved By Manager`) ที่เลือกชื่อและจำลายเซ็นได้เหมือนเดิม
-2. **ระบบเชื่อมโยงการชำระเงิน/เครดิต $ightarrow$ บอร์ดคิวงานช่างส่วนกลาง (`📅 3. บอร์ดคิวช่าง / Dispatch Board`):**
-   - เมื่อ Service Admin ยืนยันชำระเงิน (`Paid`) หรืออนุมัติวงเงินเครดิต (`Credit Approved`) สามารถกดส่งคิวขอคอนเฟิร์มคิวช่างเข้าบอร์ดกลางได้ทันที
-   - ผู้จ่ายคิวลงตารางวัน-เวลานัดหมายและแจ้งเตือนช่างแต่ละคน บนบอร์ดกลางแสดงข้อมูลครบทั้ง **Model / S/N, Location (Google Maps), Contact Person & Phone, เวลานัดหมาย และสถานะการจัดส่งอะไหล่ (กี่รายการ)**
-   - ช่างกดคอนเฟิร์มรับทราบคิวงานและยืนยันรับอะไหล่บนบอร์ดกลางได้ พร้อม **ระบบแจ้งเตือนความพร้อมคิวช่างประจำวัน (Daily Tech Readiness Alert)**
-3. **จัดเก็บเป็น Workflow ที่ตรวจสอบ แก้ไข และสำรองข้อมูลได้ตลอดเวลา:**
-   - รองรับการแก้ไขทุกขั้นตอนย้อนหลัง และส่งออกไฟล์สำรองข้อมูล `.json` ได้ทันที
+## รายการอัปเดตหลักใน V2.10 (`v2.10.0-SERVICE-STAFF-MANAGER`)
+1. **อัปเดตรายชื่อพนักงานแผนกบริการและทีมช่างจริงครบ 8 ท่าน (`Service and Japanese Corporate Department / Service unit`):**
+   - `Mr.Thanakrit Chanmokonpanit` (Tae) — Services Unit Manager (`thanakrit@hoshizaki.co.th` | `096-804-3989` | `020059980-83 ext. 31`)
+   - `Mr.Noparin Homhoul` (Rinny) — Deputy Services Unit Manager (`noparin@hoshizaki.co.th` | `097-230-5941`)
+   - `Mr.Surin Sarawong` (Rin) — Senior Services Staff (`surin@hoshizaki.co.th` | `091-767-2018`)
+   - `Mr.Nirun Sornrat` (Pui) — Services Staff (`nirun@hoshizaki.co.th` | `091-767-2038`)
+   - `Ms.Wanwipha Nakamrod` (Oh) — Services admin Staff (`wanwipha@hoshizaki.co.th` | `093-827-8132` | `020059980-83 ext. 30`)
+   - `Mr. Surin Tharapai` (Beer) — Services Staff (`surin.t@hoshizaki.co.th` | `063-865-5442`)
+   - `Mr.Jeerapan Phrasawang` (Ceasar/ซีซ่า) — Services Staff (`jeerapan@hoshizaki.co.th` | `091-767-2079`)
+   - `Mr.Pawat Warongtheradet` (Prince) — Services Staff (`pawat@hoshizaki.co.th` | `099-508-1908`)
+   - พร้อมตัวเลือก `Provincial Outsource Team (Outsource ต่างจังหวัด)` สำหรับงานต่างจังหวัด
+2. **ระบบแก้ไข เพิ่ม-ลด รายชื่อพนักงานได้เองตลอดเวลา (`👷 พนักงานช่าง / Staff`):**
+   - กดปุ่ม **`👷 พนักงานช่าง / Staff`** บนแถบด้านบนเพื่อเพิ่มพนักงานใหม่ แก้ไขตำแหน่ง เบอร์โทร อีเมล หรือลบรายชื่อออกได้ทันที และซิงก์เข้า Google Sheet (`Service_Staff_Directory`) พร้อมอัปเดตตัวเลือกในหน้าใบเสนอราคา บอร์ดคิวช่าง เรดาร์ และใบงานช่างอัตโนมัติ

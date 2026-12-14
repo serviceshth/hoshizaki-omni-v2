@@ -2,7 +2,7 @@
  * HOSHIZAKI (THAILAND) — V2.6 Central Technician Radar, Urgent Job Route Matcher & Auto Check-In/Out
  */
 window.HTH_DISPATCH = {
-  radarRegion: "BKK", // BKK | SOUTH
+  radarRegion: "BKK", // BKK | OUTSOURCE
   urgentPin: null,    // { title, customer, model, sn, locationText, lat, lng, region, contact, phone, symptom }
 
   init() {
@@ -26,13 +26,13 @@ window.HTH_DISPATCH = {
   setRadarRegion(reg) {
     this.radarRegion = reg;
     document.getElementById("radarRegBkkBtn")?.classList.toggle("active", reg === "BKK");
-    document.getElementById("radarRegSouthBtn")?.classList.toggle("active", reg === "SOUTH");
+    document.getElementById("radarRegOutsourceBtn")?.classList.toggle("active", reg === "OUTSOURCE");
     this.renderRadarMap();
     if (this.urgentPin) this.analyzeUrgentJobFit();
   },
 
   getTechLiveStatusList() {
-    const fleet = JSON.parse(JSON.stringify(window.HTH_V2_CONFIG.TECH_FLEET_PROFILES || []));
+    const fleet = window.HTH_V2_CONFIG.getFieldTechFleet ? window.HTH_V2_CONFIG.getFieldTechFleet() : [];
     const queues = window.HTH_API.store.dispatchQueue || [];
 
     return fleet.map(tech => {
@@ -94,8 +94,8 @@ window.HTH_DISPATCH = {
 
   projectToRadarXY(lat, lng, region) {
     // Map lat/lng bounds to SVG viewport (800 x 320)
-    const bounds = region === "SOUTH"
-      ? { minLat: 7.75, maxLat: 8.15, minLng: 98.20, maxLng: 98.50 }
+    const bounds = region === "OUTSOURCE"
+      ? { minLat: 12.20, maxLat: 14.50, minLng: 99.60, maxLng: 101.40 }
       : { minLat: 13.65, maxLat: 13.95, minLng: 100.42, maxLng: 100.72 };
 
     const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -138,7 +138,7 @@ window.HTH_DISPATCH = {
       <line x1="50" y1="160" x2="750" y2="160" stroke="#1e293b" stroke-width="1"/>
       <line x1="400" y1="15" x2="400" y2="305" stroke="#1e293b" stroke-width="1"/>
       <text x="16" y="24" fill="#93c5fd" font-size="11" font-weight="bold" font-family="Tahoma">
-        📡 LIVE FIELD TECH RADAR — ${reg === "SOUTH" ? "PHUKET & SOUTHERN ZONE (ภูเก็ต/ภาคใต้)" : "BANGKOK & CENTRAL METRO ZONE (กทม./ปริมณฑล)"}
+        📡 LIVE FIELD TECH RADAR — ${reg === "OUTSOURCE" ? "PROVINCIAL OUTSOURCE NETWORK (ต่างจังหวัด / Outsource)" : "BANGKOK CENTRAL OPERATIONS (ส่วนกลาง กทม. & ปริมณฑล)"}
       </text>
       <text x="16" y="308" fill="#64748b" font-size="10" font-family="Tahoma">
         🟢 ว่างพร้อมแทรกคิว   🟡 กำลังเดินทาง (เส้นประแสดงเส้นทาง)   🟠 กำลังปฏิบัติงานหน้างาน   🚨 จุดหมายงานด่วนแทรก
@@ -259,17 +259,17 @@ window.HTH_DISPATCH = {
         phone: "089-222-3456",
         symptom: "ด่วน! ตู้แช่แข็งปลาดิบอุณหภูมิสูงขึ้น Error E2"
       },
-      PHUKET_HOSPITAL: {
-        customer: "โรงพยาบาลกรุงเทพ ภูเก็ต / Bangkok Hospital Phuket",
-        model: "FM-300AKE-SB",
-        sn: "N00262A",
-        locationText: "2/1 ถ.หงษ์หยกอุทิศ ต.ตลาดใหญ่ อ.เมือง จ.ภูเก็ต",
-        lat: 7.9025,
-        lng: 98.3789,
-        region: "SOUTH",
-        contact: "คุณสมศักดิ์ (แผนกวิศวกรรม)",
-        phone: "076-254-425",
-        symptom: "ด่วน! เครื่องทำน้ำแข็งเกล็ดห้องแล็บหยุดทำงาน"
+      UPCOUNTRY_OUTSOURCE: {
+        customer: "โรงแรมดุสิตธานี หัวหิน / Dusit Thani Hua Hin (Outsource)",
+        model: "KM-520MAJ",
+        sn: "L01245G",
+        locationText: "1349 ถ.เพชรเกษม อ.ชะอำ / หัวหิน จ.เพชรบุรี",
+        lat: 12.6685,
+        lng: 99.9542,
+        region: "OUTSOURCE",
+        contact: "คุณสมศักดิ์ (หัวหน้าช่างวิศวกรรม)",
+        phone: "032-520-009",
+        symptom: "ด่วน! ประสานทีม Outsource ต่างจังหวัดเข้าตรวจเช็กเครื่องทำน้ำแข็งห้องอาหารหลัก"
       }
     };
     const p = presets[presetKey];
@@ -571,7 +571,7 @@ window.HTH_DISPATCH = {
       locationText: document.getElementById("dspLocation").value.trim() || "-",
       lat: existing?.lat || 13.7650,
       lng: existing?.lng || 100.5420,
-      region: existing?.region || (tech.includes("Phuket") || tech.includes("ใต้") ? "SOUTH" : "BKK"),
+      region: existing?.region || (tech.toLowerCase().includes("outsource") ? "OUTSOURCE" : "BKK"),
       mapUrl: document.getElementById("dspMapUrl").value.trim() || "",
       contactPerson: document.getElementById("dspContactPerson").value.trim() || "-",
       contactPhone: document.getElementById("dspContactPhone").value.trim() || "-",

@@ -128,6 +128,173 @@ window.HTH_APP = {
     this.toast("✅ สลับสิทธิ์เป็น " + role + " เรียบร้อยแล้ว");
   },
 
+  refreshAllStaffDropdowns() {
+    const cfg = window.HTH_V2_CONFIG;
+    if (!cfg || !cfg.getFieldTechFleet) return;
+
+    const fleet = cfg.getFieldTechFleet();
+    const issuers = cfg.getIssuersList();
+    const checkers = cfg.getCheckersList();
+    const approvers = cfg.getApproversList();
+
+    const fillSelect = (id, items, firstBlankLabel) => {
+      const sel = document.getElementById(id);
+      if (!sel) return;
+      const prev = sel.value;
+      let html = firstBlankLabel ? `<option value="">${firstBlankLabel}</option>` : "";
+      html += items.map(v => `<option value="${v}">${v}</option>`).join("");
+      sel.innerHTML = html;
+      if (prev && items.includes(prev)) sel.value = prev;
+    };
+
+    fillSelect("qtIssueByName", issuers, null);
+    fillSelect("qtCheckedByName", checkers, null);
+    fillSelect("qtManagerName", approvers, null);
+
+    const techLabels = fleet.map(t => t.techName);
+    fillSelect("dspFilterTech", techLabels, "แสดงช่างทุกคน / All Technicians");
+    fillSelect("dspTechSelect", techLabels, "-- เลือกช่างผู้รับผิดชอบ --");
+    fillSelect("jrTechSelect", techLabels, null);
+  },
+
+  renderStaffManagerTable() {
+    const tbody = document.getElementById("staffManagerBody");
+    if (!tbody) return;
+    const list = window.HTH_V2_CONFIG.SERVICE_STAFF || [];
+    tbody.innerHTML = list.map((s, idx) => `
+      <tr>
+        <td style="text-align:center;font-weight:700;">${idx + 1}</td>
+        <td><input type="text" value="${s.fullName || ""}" style="min-width:175px;" onchange="HTH_APP.updateStaffField(${idx},'fullName',this.value)" /></td>
+        <td><input type="text" value="${s.nickname || ""}" style="width:95px;" onchange="HTH_APP.updateStaffField(${idx},'nickname',this.value)" /></td>
+        <td><input type="text" value="${s.position || ""}" style="min-width:155px;" onchange="HTH_APP.updateStaffField(${idx},'position',this.value)" /></td>
+        <td><input type="text" value="${s.department || ""}" style="min-width:210px;" onchange="HTH_APP.updateStaffField(${idx},'department',this.value)" /></td>
+        <td><input type="text" value="${s.email || ""}" style="min-width:165px;" onchange="HTH_APP.updateStaffField(${idx},'email',this.value)" /></td>
+        <td><input type="text" value="${s.phone || ""}" style="width:110px;" onchange="HTH_APP.updateStaffField(${idx},'phone',this.value)" /></td>
+        <td><input type="text" value="${s.ext || ""}" style="width:125px;" onchange="HTH_APP.updateStaffField(${idx},'ext',this.value)" /></td>
+        <td>
+          <select style="width:105px;" onchange="HTH_APP.updateStaffField(${idx},'region',this.value)">
+            <option value="BKK" ${(s.region || "BKK") === "BKK" ? "selected" : ""}>BKK (ส่วนกลาง)</option>
+            <option value="OUTSOURCE" ${s.region === "OUTSOURCE" ? "selected" : ""}>OUTSOURCE</option>
+          </select>
+        </td>
+        <td style="white-space:nowrap;font-size:11px;">
+          <label title="ช่างออกหน้างาน / Field Tech"><input type="checkbox" ${s.isFieldTech ? "checked" : ""} onchange="HTH_APP.updateStaffField(${idx},'isFieldTech',this.checked)" /> ช่าง</label>&nbsp;
+          <label title="ผู้จัดทำ QT / Issue By"><input type="checkbox" ${s.isIssuer ? "checked" : ""} onchange="HTH_APP.updateStaffField(${idx},'isIssuer',this.checked)" /> ออกQT</label>&nbsp;
+          <label title="ผู้ตรวจสอบ / Checked By"><input type="checkbox" ${s.isChecker ? "checked" : ""} onchange="HTH_APP.updateStaffField(${idx},'isChecker',this.checked)" /> ตรวจ</label>&nbsp;
+          <label title="ผู้อนุมัติ / Approved By"><input type="checkbox" ${s.isApprover ? "checked" : ""} onchange="HTH_APP.updateStaffField(${idx},'isApprover',this.checked)" /> อนุมัติ</label>&nbsp;
+          <label title="เปิดใช้งาน / Active"><input type="checkbox" ${s.active !== false ? "checked" : ""} onchange="HTH_APP.updateStaffField(${idx},'active',this.checked)" /> Active</label>
+        </td>
+        <td><button class="btn" style="padding:3px 7px;color:#b91c1c;" onclick="HTH_APP.removeStaffRow(${idx})">ลบ</button></td>
+      </tr>
+    `).join("");
+  },
+
+  updateStaffField(idx, field, val) {
+    const list = window.HTH_V2_CONFIG.SERVICE_STAFF;
+    if (!list || !list[idx]) return;
+    list[idx][field] = val;
+  },
+
+  addStaffRow() {
+    const list = window.HTH_V2_CONFIG.SERVICE_STAFF;
+    const nextNum = list.length + 1;
+    list.push({
+      staffId: "STF-" + String(nextNum).padStart(2, "0"),
+      fullName: "Mr.New Staff",
+      nickname: "New",
+      position: "Services Staff",
+      department: "Service and Japanese Corporate Department / Service unit",
+      email: "service@hoshizaki.co.th",
+      phone: "09x-xxx-xxxx",
+      ext: "-",
+      region: "BKK",
+      isFieldTech: true,
+      isIssuer: false,
+      isChecker: false,
+      isApprover: false,
+      active: true,
+      currentLat: 13.8685,
+      currentLng: 100.5782,
+      currentPlace: "สำนักงานใหญ่ ซ.วิภาวดีรังสิต 64 (พร้อมปฏิบัติงาน)",
+      workState: "AVAILABLE",
+      etaFinishMin: 0,
+      vanStockSummary: "พร้อมเบิกอะไหล่จากส่วนกลาง กทม."
+    });
+    this.renderStaffManagerTable();
+    this.toast("➕ เพิ่มแถวพนักงานใหม่แล้ว กรอกชื่อและกด 'บันทึก & อัปเดตทุกหน้าจอ'");
+  },
+
+  removeStaffRow(idx) {
+    const list = window.HTH_V2_CONFIG.SERVICE_STAFF;
+    if (!list || list.length <= 1) {
+      this.toast("⚠️ ต้องมีรายชื่อพนักงานอย่างน้อย 1 คนในระบบ");
+      return;
+    }
+    const removed = list.splice(idx, 1);
+    this.renderStaffManagerTable();
+    this.toast(`🗑️ ลบรายชื่อ ${removed[0]?.fullName || ""} ออกจากรายการแล้ว (กดบันทึกเพื่อยืนยัน)`);
+  },
+
+  resetStaffDirectoryDefault() {
+    window.HTH_V2_CONFIG.SERVICE_STAFF = JSON.parse(JSON.stringify(window.HTH_V2_DEFAULT_SERVICE_STAFF || []));
+    localStorage.setItem("HTH_V2_SERVICE_STAFF", JSON.stringify(window.HTH_V2_CONFIG.SERVICE_STAFF));
+    this.renderStaffManagerTable();
+    this.refreshAllStaffDropdowns();
+    if (window.HTH_DISPATCH) {
+      window.HTH_DISPATCH.renderRadarMap();
+      window.HTH_DISPATCH.renderDispatchBoard();
+    }
+    this.toast("🔄 รีเซ็ตรายชื่อพนักงานแผนกช่างเป็นชุดมาตรฐาน 8 ท่าน + Outsource เรียบร้อย!");
+  },
+
+  saveStaffDirectory() {
+    const list = window.HTH_V2_CONFIG.SERVICE_STAFF || [];
+    localStorage.setItem("HTH_V2_SERVICE_STAFF", JSON.stringify(list));
+    this.refreshAllStaffDropdowns();
+    if (window.HTH_DISPATCH) {
+      window.HTH_DISPATCH.renderRadarMap();
+      window.HTH_DISPATCH.renderDispatchBoard();
+    }
+    window.HTH_API.postGas({ action: "SAVE_STAFF_DIRECTORY", staffList: list }).catch(() => {});
+    this.closeModal("staffModal");
+    this.toast(`✅ บันทึกข้อมูลพนักงานแผนกช่าง (${list.length} รายการ) และอัปเดตทุกหน้าจอเรียบร้อย!`);
+  },
+
+  renderCompanyProfileUi() {
+    const ho = window.HTH_V2_CONFIG.HEAD_OFFICE;
+    const sbEl = document.getElementById("sbHeadOfficeShort");
+    if (sbEl) sbEl.textContent = "📍 " + (ho.shortBadge || "Soi Vibhavadi Rangsit 64 HQ");
+    const qtBannerEl = document.getElementById("qtPageHeadOfficeBanner");
+    if (qtBannerEl) {
+      qtBannerEl.textContent = `${ho.addressLine1} ${ho.addressLine2} | ${ho.taxId}`;
+    }
+
+    // Populate modal fields if present
+    const mapFields = {
+      hoCompanyEnInput: ho.companyEn,
+      hoCompanyThInput: ho.companyTh,
+      hoAddr1Input: ho.addressLine1,
+      hoAddr2Input: ho.addressLine2,
+      hoTelFaxInput: ho.telFax,
+      hoTaxIdInput: ho.taxId,
+      hoBankRemarkInput: ho.bankRemark,
+      hoExWhRemarkInput: ho.exWarehouseRemark
+    };
+    Object.entries(mapFields).forEach(([id, val]) => {
+      const el = document.getElementById(id);
+      if (el) el.value = val || "";
+    });
+  },
+
+  resetCompanyProfileDefault() {
+    const def = window.HTH_V2_DEFAULT_HEAD_OFFICE;
+    if (!def) return;
+    Object.assign(window.HTH_V2_CONFIG.HEAD_OFFICE, def);
+    localStorage.setItem("HTH_V2_COMPANY_PROFILE", JSON.stringify(window.HTH_V2_CONFIG.HEAD_OFFICE));
+    this.renderCompanyProfileUi();
+    this.toast("🔄 รีเซ็ตที่อยู่สำนักงานใหญ่เป็น Soi Vibhavadi Rangsit 64 เรียบร้อย!");
+  },
+
   saveEnvSettings() {
     const mode = document.getElementById("envModeSelect").value;
     const sbUrl = document.getElementById("sandboxUrlInput").value.trim();
@@ -142,9 +309,35 @@ window.HTH_APP = {
     const tgChat = document.getElementById("directTgChatInput")?.value.trim() || "";
     localStorage.setItem("HTH_V2_DIRECT_TG_TOKEN", tgTok);
     localStorage.setItem("HTH_V2_DIRECT_TG_CHAT", tgChat);
+
+    // Save editable Head Office / Company Profile
+    const ho = window.HTH_V2_CONFIG.HEAD_OFFICE;
+    const cEn = document.getElementById("hoCompanyEnInput")?.value.trim();
+    const cTh = document.getElementById("hoCompanyThInput")?.value.trim();
+    const a1 = document.getElementById("hoAddr1Input")?.value.trim();
+    const a2 = document.getElementById("hoAddr2Input")?.value.trim();
+    const tf = document.getElementById("hoTelFaxInput")?.value.trim();
+    const tx = document.getElementById("hoTaxIdInput")?.value.trim();
+    const bk = document.getElementById("hoBankRemarkInput")?.value.trim();
+    const ex = document.getElementById("hoExWhRemarkInput")?.value.trim();
+    if (cEn) ho.companyEn = cEn;
+    if (cTh) ho.companyTh = cTh;
+    if (a1) ho.addressLine1 = a1;
+    if (a2) ho.addressLine2 = a2;
+    if (tf) ho.telFax = tf;
+    if (tx) ho.taxId = tx;
+    if (bk) ho.bankRemark = bk;
+    if (ex) ho.exWarehouseRemark = ex;
+    ho.shortBadge = a1 ? a1.slice(0, 32) : "Head Office";
+    localStorage.setItem("HTH_V2_COMPANY_PROFILE", JSON.stringify(ho));
+    this.renderCompanyProfileUi();
+
+    // Sync Company Profile to Google Sheet if connected
+    window.HTH_API.postGas({ action: "SAVE_COMPANY_PROFILE", profile: ho }).catch(() => {});
+
     this.applyRoleUi();
     this.closeModal("envModal");
-    this.toast("✅ บันทึกการตั้งค่าการเชื่อมต่อ (" + mode + ") เรียบร้อย");
+    this.toast("✅ บันทึกการตั้งค่าการเชื่อมต่อและข้อมูลที่ตั้งบริษัทเรียบร้อย!");
   },
 
   async testGasConnection() {
@@ -360,6 +553,9 @@ window.HTH_APP = {
 window.addEventListener("load", async () => {
   window.HTH_API.initStore();
   window.HTH_APP.applyRoleUi();
+  window.HTH_APP.renderCompanyProfileUi();
+  window.HTH_APP.refreshAllStaffDropdowns();
+  window.HTH_APP.renderStaffManagerTable();
   document.getElementById("envModeSelect").value = window.HTH_V2_CONFIG.ENV_MODE;
   document.getElementById("sandboxUrlInput").value = window.HTH_V2_CONFIG.GAS_URLS.SANDBOX;
   document.getElementById("liveUrlInput").value = window.HTH_V2_CONFIG.GAS_URLS.LIVE;

@@ -488,12 +488,14 @@ window.HTH_JOB = {
       ? job.parts.map((p, i) => `<tr><td style="border:1px solid #cbd5e1;padding:4px;text-align:center;">${i+1}</td><td style="border:1px solid #cbd5e1;padding:4px;">${p.code}</td><td style="border:1px solid #cbd5e1;padding:4px;">${p.name}</td><td style="border:1px solid #cbd5e1;padding:4px;text-align:center;">${p.qty}</td></tr>`).join("")
       : `<tr><td colspan="4" style="border:1px solid #cbd5e1;padding:5px;text-align:center;color:#64748b;">ไม่มีรายการเปลี่ยนอะไหล่ (งดระบุราคา) / No Spare Parts Replaced (Strict No-Price Policy)</td></tr>`;
 
+    const ho = window.HTH_V2_CONFIG.HEAD_OFFICE;
     return `
       <div style="border:2px solid #1B365D;padding:15px;font-family:Tahoma,sans-serif;color:#0f172a;background:#fff;">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #1B365D;padding-bottom:7px;margin-bottom:8px;">
           <div>
-            <h2 style="margin:0;color:#1B365D;font-size:15px;">บริษัท โฮชิซากิ (ประเทศไทย) จำกัด / HOSHIZAKI (THAILAND) LIMITED</h2>
-            <div style="font-size:11px;color:#475569;">ใบรายงานการบริการและซ่อมบำรุง / FIELD SERVICE JOB REPORT</div>
+            <h2 style="margin:0;color:#1B365D;font-size:14.5px;">${ho.companyTh} / ${ho.companyEn}</h2>
+            <div style="font-size:9.5px;color:#334155;">${ho.addressLine1} ${ho.addressLine2} | ${ho.taxId}</div>
+            <div style="font-size:11px;font-weight:bold;color:#0F6CBD;margin-top:2px;">ใบรายงานการบริการและซ่อมบำรุง / FIELD SERVICE JOB REPORT</div>
           </div>
           <div style="text-align:right;font-size:10.5px;">
             <span style="display:inline-block;padding:2px 8px;border-radius:4px;background:${copyColor};color:#fff;font-weight:bold;margin-bottom:3px;">${copyBadgeText}</span><br/>
@@ -698,14 +700,16 @@ window.HTH_JOB = {
       <div style="margin-top:6px;font-size:11px;"><strong>กำหนดนัด PM ครั้งถัดไป / Next Scheduled PM Date:</strong> ${document.getElementById("pmNextDate").value || "-"}</div>
     `;
 
+    const ho = window.HTH_V2_CONFIG.HEAD_OFFICE;
     const area = document.getElementById("a4PrintArea");
     area.style.display = "block";
     area.innerHTML = `
       <div style="border:2px solid #1B365D;padding:18px;font-family:Tahoma,sans-serif;color:#0f172a;">
         <div style="display:flex;justify-content:space-between;border-bottom:2px solid #1B365D;padding-bottom:8px;margin-bottom:10px;">
           <div>
-            <h2 style="margin:0;color:#1B365D;font-size:15px;">บริษัท โฮชิซากิ (ประเทศไทย) จำกัด / HOSHIZAKI (THAILAND) LIMITED</h2>
-            <div style="font-size:11px;color:#475569;">${title}</div>
+            <h2 style="margin:0;color:#1B365D;font-size:14.5px;">${ho.companyTh} / ${ho.companyEn}</h2>
+            <div style="font-size:9.5px;color:#334155;">${ho.addressLine1} ${ho.addressLine2} | ${ho.taxId}</div>
+            <div style="font-size:11px;font-weight:bold;color:#0F6CBD;margin-top:2px;">${title}</div>
           </div>
           <div style="text-align:right;font-size:11px;">
             <div><strong>เลขที่เอกสาร / Doc No.:</strong> ${docId}</div>
