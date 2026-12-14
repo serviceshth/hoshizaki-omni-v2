@@ -1,0 +1,15 @@
+{
+  "name": "HOSHIZAKI (THAILAND) Omni Suite V2",
+  "short_name": "HOSHIZAKI V2",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#1B365D",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%231B365D'/%3E%3Ctext x='96' y='122' font-size='96' text-anchor='middle' fill='%23ffffff'%3E%E2%9D%84%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}

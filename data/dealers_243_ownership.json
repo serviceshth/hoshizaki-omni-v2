@@ -1,0 +1,1460 @@
+[
+  {
+    "Customer_Code": "AR00000003",
+    "Company_Name": "METRO METAL SUPPLY COMPANY LIMITED (HEAD OFFICE)",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000004",
+    "Company_Name": "SUPERIOR FOOD SERVICE CO., LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Janyaluck"
+  },
+  {
+    "Customer_Code": "AR00000005",
+    "Company_Name": "TPN GROUP (THAILAND) LIMITED",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Ketsaraporn"
+  },
+  {
+    "Customer_Code": "AR00000007",
+    "Company_Name": "A.J KITCHEN & SERVICES CO., LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Kulathida"
+  },
+  {
+    "Customer_Code": "AR00000010",
+    "Company_Name": "THANAKORN HOLDING CO., LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Janyaluck"
+  },
+  {
+    "Customer_Code": "AR00000011",
+    "Company_Name": "ALLIED METALS (THAILAND) CO., LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Ketsaraporn"
+  },
+  {
+    "Customer_Code": "AR00000012",
+    "Company_Name": "SOMERVILLE (SIAM) LIMITED",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Kulathida"
+  },
+  {
+    "Customer_Code": "AR00000015",
+    "Company_Name": "PRIME EQUIP CO., LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Furujo / Suleewan"
+  },
+  {
+    "Customer_Code": "AR00000016",
+    "Company_Name": "CK PRODUCTS PLUS CO., LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Ketsaraporn"
+  },
+  {
+    "Customer_Code": "AR00000017",
+    "Company_Name": "TST NOBLE CO., LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Kulathida"
+  },
+  {
+    "Customer_Code": "AR00000018",
+    "Company_Name": "KITCHEN HI-TECH CO.,LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000021",
+    "Company_Name": "RIJIRA CO., LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Ketsaraporn"
+  },
+  {
+    "Customer_Code": "AR00000022",
+    "Company_Name": "SMILE EQUIPMENT CO.,LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000025",
+    "Company_Name": "KRUAKROBKRAN CO., LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Janyaluck"
+  },
+  {
+    "Customer_Code": "AR00000027",
+    "Company_Name": "NT ICEPRO CO., LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Kulathida"
+  },
+  {
+    "Customer_Code": "AR00000028",
+    "Company_Name": "MARUZEN (THAILAND) CO., LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Furujo / Suleewan"
+  },
+  {
+    "Customer_Code": "AR00000031",
+    "Company_Name": "PEABERRY THAI COMPANY LIMITED",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Ketsaraporn"
+  },
+  {
+    "Customer_Code": "AR00000034",
+    "Company_Name": "SAHA STAINLESS STEEL CO., LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Kulathida"
+  },
+  {
+    "Customer_Code": "AR00000035",
+    "Company_Name": "GREAT EARTH INTERNATIONAL CO., LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Ketsaraporn"
+  },
+  {
+    "Customer_Code": "AR00000040",
+    "Company_Name": "ISAO CO., LTD.",
+    "Account_Type": "DIRECT-SALES",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000041",
+    "Company_Name": "GENERAL SUPPLY FOOD CENTER CO., LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Kulathida"
+  },
+  {
+    "Customer_Code": "AR00000043",
+    "Company_Name": "DETERGENTBIO LIMITED PARTNERSHIP",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000044",
+    "Company_Name": "EXTRA BIG SALES CO., LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Janyaluck"
+  },
+  {
+    "Customer_Code": "AR00000045",
+    "Company_Name": "VJ SUPPLIES EURONATIONS CO., LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Ketsaraporn"
+  },
+  {
+    "Customer_Code": "AR00000047",
+    "Company_Name": "JAPAN AIRLINES CO., LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000048",
+    "Company_Name": "A.D.D SERVICE CO., LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000049",
+    "Company_Name": "HOSHIZAKI VIETNAM CORPORATION",
+    "Account_Type": "OTHER",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000051",
+    "Company_Name": "FUJIMAK (THAILAND) CO., LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Furujo / Suleewan"
+  },
+  {
+    "Customer_Code": "AR00000054",
+    "Company_Name": "FOOD EQUIPMENT SOLUTION ASIA CO.,LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000055",
+    "Company_Name": "S.T.KITCHEN",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "Ketsaraporn"
+  },
+  {
+    "Customer_Code": "AR00000057",
+    "Company_Name": "GOLDEN RICH SERVICE & SUPPLY LTD., PART.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000061",
+    "Company_Name": "MENA-THAI COOPERATION CO., LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000062",
+    "Company_Name": "BE KITCHEN CO., LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Ketsaraporn"
+  },
+  {
+    "Customer_Code": "AR00000063",
+    "Company_Name": "KITCHEN-TECH MANUFACTURING CO., LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Ketsaraporn"
+  },
+  {
+    "Customer_Code": "AR00000066",
+    "Company_Name": "CENTRAL RESTAURANTS GROUP CO.,LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000068",
+    "Company_Name": "MASATO (THAILAND) CO., LTD.",
+    "Account_Type": "DIRECT-SALES",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000095",
+    "Company_Name": "S.B. CHEMICAL SUPPLY SERVICE CO., LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Janyaluck"
+  },
+  {
+    "Customer_Code": "AR00000100",
+    "Company_Name": "KASEMSUK TUBING ICE FACTORY CO., LTD.",
+    "Account_Type": "DIRECT-SALES",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000105",
+    "Company_Name": "INTERCOF CORPORATION COMPANY LIMITED.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Janyaluck"
+  },
+  {
+    "Customer_Code": "AR00000110",
+    "Company_Name": "OGAWA FLAVORS & FRAGRANCES (THAILAND) CO.,LTD.",
+    "Account_Type": "DIRECT-SALES",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000133",
+    "Company_Name": "WISE PROMOTION (THAILAND) CO.,LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Kulathida"
+  },
+  {
+    "Customer_Code": "AR00000134",
+    "Company_Name": "THAI YAMAZAKI CO.,LTD.",
+    "Account_Type": "DIRECT-SALES",
+    "Sales_PIC": "Furujo / Suleewan"
+  },
+  {
+    "Customer_Code": "AR00000135",
+    "Company_Name": "ARCO STAINLESS (THAILAND) CO.,LTD.",
+    "Account_Type": "DIRECT-SALES",
+    "Sales_PIC": "Kulathida"
+  },
+  {
+    "Customer_Code": "AR00000149",
+    "Company_Name": "FMAK (THAILAND) CO.,LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Furujo / Suleewan"
+  },
+  {
+    "Customer_Code": "AR00000150",
+    "Company_Name": "MARK 3 CO.,LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "Ketsaraporn"
+  },
+  {
+    "Customer_Code": "AR00000155",
+    "Company_Name": "DREFOUND COMPANY LIMITED",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000163",
+    "Company_Name": "BAIKOHKEN (THAILAND) CO.,LTD.",
+    "Account_Type": "PROJECT",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000166",
+    "Company_Name": "THAI AICOH CO.,LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000168",
+    "Company_Name": "RINTARO (THAILAND) CO.,LTD.",
+    "Account_Type": "DIRECT-SALES",
+    "Sales_PIC": "Furujo / Suleewan"
+  },
+  {
+    "Customer_Code": "AR00000169",
+    "Company_Name": "BLUEKOFF.CO.,LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000171",
+    "Company_Name": "THE IVORY TECH CO.,LTD.(HEAD OFFICE)",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "Kulathida"
+  },
+  {
+    "Customer_Code": "AR00000176",
+    "Company_Name": "HOSHIZAKI MALAYSIA SDN BHD (201201022447)",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000178",
+    "Company_Name": "SOMERVILLE SERVICE (SIAM) LIMITED",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000188",
+    "Company_Name": "YAMAMORI TRADING CO.,LTD. (HEAD OFFICE)",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000194",
+    "Company_Name": "MARUKOME (THAILAND) CO.,LTD",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000196",
+    "Company_Name": "FUKUICHI CO.,LTD.",
+    "Account_Type": "DIRECT-SALES",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000198",
+    "Company_Name": "EMERALD BAY RESORT CO.,LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000200",
+    "Company_Name": "THAI STEWARD SERVICES CO., LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Janyaluck"
+  },
+  {
+    "Customer_Code": "AR00000203",
+    "Company_Name": "METRICS (THAILAND) CO.,LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000204",
+    "Company_Name": "VANA NAVA CO.,LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000210",
+    "Company_Name": "ASAHI BIOCYCLE CO.,LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000214",
+    "Company_Name": "HOSHIZAKI CORPORATION",
+    "Account_Type": "OTHER",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000218",
+    "Company_Name": "CENTRAL RESTAURANTS GROUP CO., LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000219",
+    "Company_Name": "ENTECH ELECTRONICS CO.,LTD",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Ketsaraporn"
+  },
+  {
+    "Customer_Code": "AR00000228",
+    "Company_Name": "BROTHER PRO KITCHEN & SERVICE CO., LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Ketsaraporn"
+  },
+  {
+    "Customer_Code": "AR00000229",
+    "Company_Name": "HAMILCAR CO., LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000232",
+    "Company_Name": "GINZADO (THAILAND) CO., LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000235",
+    "Company_Name": "BEEMANITY CO.,LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000249",
+    "Company_Name": "QOL ENTERPRISES COMPANY LIMITED",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000251",
+    "Company_Name": "BAIKOHKEN (THAILAND) CO.,LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000252",
+    "Company_Name": "JOE'S VINTAGE",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000262",
+    "Company_Name": "SANYO S.M.I. (THAILAND) CO.,LTD.",
+    "Account_Type": "DIRECT-SALES",
+    "Sales_PIC": "Furujo / Suleewan"
+  },
+  {
+    "Customer_Code": "AR00000267",
+    "Company_Name": "HOSHIZAKI  EUROPE LIMITED",
+    "Account_Type": "OTHER",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000272",
+    "Company_Name": "SOMBOONPATTANA STAINLESS (1999) CO.,LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Kulathida"
+  },
+  {
+    "Customer_Code": "AR00000276",
+    "Company_Name": "CENTRAL RESTAURANTS GROUP CO., LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000290",
+    "Company_Name": "NIPPN (THAILAND) CO.,LTD.",
+    "Account_Type": "DIRECT-SALES",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000295",
+    "Company_Name": "HOSHIZAKI (SUZHOU) CO.,LTD.",
+    "Account_Type": "OTHER",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000307",
+    "Company_Name": "KARO COFFEE ROASTER CO.,LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000313",
+    "Company_Name": "FUKUSHIMA GALILEI (THAILAND) CO.,LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "Furujo / Suleewan"
+  },
+  {
+    "Customer_Code": "AR00000322",
+    "Company_Name": "THAI DIRECT TERRACOTTA CO.,LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000323",
+    "Company_Name": "J.T.V. METAL INDUSTRY (THAILAND) CO.,LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Janyaluck"
+  },
+  {
+    "Customer_Code": "AR00000329",
+    "Company_Name": "AMMY HOTEL SUPPLY CO.,LTD",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000334",
+    "Company_Name": "FFT FOOD SERVICE EQUIPMENT CO.,LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Janyaluck"
+  },
+  {
+    "Customer_Code": "AR00000337",
+    "Company_Name": "CHILL ELECTRICAL MARINE LIMITED PARTNERSHIP.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Ketsaraporn"
+  },
+  {
+    "Customer_Code": "AR00000340",
+    "Company_Name": "KAD KOKOA CO.,LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000343",
+    "Company_Name": "SUPTAWEE KARNCHANG CO.,LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Ketsaraporn"
+  },
+  {
+    "Customer_Code": "AR00000346",
+    "Company_Name": "SIAM YUKEN CO.,LTD.",
+    "Account_Type": "DIRECT-SALES",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000347",
+    "Company_Name": "REENIGNE CO.,LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000354",
+    "Company_Name": "UCC K2 CO., LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Janyaluck"
+  },
+  {
+    "Customer_Code": "AR00000356",
+    "Company_Name": "KHEM KHON WAN MUN CO.,LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Ketsaraporn"
+  },
+  {
+    "Customer_Code": "AR00000361",
+    "Company_Name": "T-ONE BUILDING CO.,LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000366",
+    "Company_Name": "KIT AND COOK CO.,LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Janyaluck"
+  },
+  {
+    "Customer_Code": "AR00000367",
+    "Company_Name": "MIYASHITA SHOTEN CO., LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000370",
+    "Company_Name": "BB&B ORIHARA CO.,LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000376",
+    "Company_Name": "EMBASSY OF THE FEDERAL REPUBLIC OF GERMANY",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000378",
+    "Company_Name": "SUSHI ZO (THAILAND) CO.,LTD.",
+    "Account_Type": "DIRECT-SALES",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000386",
+    "Company_Name": "N S L INDUSTRY COMPANY LIMITED",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000398",
+    "Company_Name": "MUNCHIES TIME CO.,LTD.",
+    "Account_Type": "DIRECT-SALES",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000401",
+    "Company_Name": "FB STAINLESS 2012 CO.,LTD",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Ketsaraporn"
+  },
+  {
+    "Customer_Code": "AR00000402",
+    "Company_Name": "MISS PORNSIRI PANKHAMPA",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000404",
+    "Company_Name": "STREAM WASH (THAILAND) CO.,LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000410",
+    "Company_Name": "SEMERUZE CO.,LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000411",
+    "Company_Name": "MR.PHADUNGSAK HARITAWORN",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000414",
+    "Company_Name": "PP&D SERVICE CO.,LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000427",
+    "Company_Name": "KITCHEN ONE CO.,LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Janyaluck"
+  },
+  {
+    "Customer_Code": "AR00000434",
+    "Company_Name": "RIN FOOD SERVICE COMPANY LIMITED",
+    "Account_Type": "DIRECT-SALES",
+    "Sales_PIC": "Furujo / Suleewan"
+  },
+  {
+    "Customer_Code": "AR00000437",
+    "Company_Name": "LUCKLAND (THAILAND) CO.,LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Furujo / Suleewan"
+  },
+  {
+    "Customer_Code": "AR00000439",
+    "Company_Name": "MARUKYU ITO CO.,LTD.",
+    "Account_Type": "DIRECT-SALES",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000441",
+    "Company_Name": "NITTHAI PROVIDER CO.,LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000447",
+    "Company_Name": "28 ML SPECIALTY COFFEE & TEA BAR CO.,LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000448",
+    "Company_Name": "PRO AUTO LEASE CO.,LTD. (BRANCH 00001)",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000452",
+    "Company_Name": "PHUKET SWIMMING POOL EQUIPMENT CO.,LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "Kulathida"
+  },
+  {
+    "Customer_Code": "AR00000454",
+    "Company_Name": "THE ROYAL GEMS CITY COMPANY LIMITED",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000456",
+    "Company_Name": "PROFIT VENTURES COMPANY LIMITED",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000458",
+    "Company_Name": "SIAMESE TASTE CO.,LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000474",
+    "Company_Name": "GINZADO (THAILAND) CO.,LTD.",
+    "Account_Type": "DIRECT-SALES",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000475",
+    "Company_Name": "SUNPARK BANGKOK CO.,LTD.",
+    "Account_Type": "DIRECT-SALES",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000476",
+    "Company_Name": "RANGSIT UNIVERSITY",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000482",
+    "Company_Name": "THERMEDEZ CO.,LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Janyaluck"
+  },
+  {
+    "Customer_Code": "AR00000484",
+    "Company_Name": "KENSINGTON BEVERAGE CO.,LTD. (BRANCH 00001)",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000493",
+    "Company_Name": "TOYOTA BOSHOKU SIAM METAL CO.,LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000497",
+    "Company_Name": "HOSHIZAKI PHILIPPINES CORPORATION",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000506",
+    "Company_Name": "KITCHENAGER CO.,LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000533",
+    "Company_Name": "AOI PARAGON CO.,LTD",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000535",
+    "Company_Name": "ERAWAN PHUKET CO.,LTD. (BRANCH 00001)",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000536",
+    "Company_Name": "DANEBURY (THAILAND) CO.,LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000541",
+    "Company_Name": "SARAYA INTERNATIONAL(THAILAND) CO.,LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000556",
+    "Company_Name": "MAESTRO CONTROLS LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "Ketsaraporn"
+  },
+  {
+    "Customer_Code": "AR00000561",
+    "Company_Name": "MATCHAMOOD CO.,LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000562",
+    "Company_Name": "AOBA CO.,LTD",
+    "Account_Type": "DIRECT-SALES",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000564",
+    "Company_Name": "ELECTRIC KITCHEN SERVICE",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000567",
+    "Company_Name": "AMAIRO CO.,LTD.",
+    "Account_Type": "DIRECT-SALES",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000568",
+    "Company_Name": "TECHNOLOGY TEST SYSTEM CO.,LTD. (HEAD OFFICE)",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000585",
+    "Company_Name": "GOLD CROWN TRADING CO.,LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000589",
+    "Company_Name": "OPEN-DINING BROADEN (THAILAND) CO.,LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000592",
+    "Company_Name": "OPEN-DINING BROADEN (THAILAND) CO.,LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000593",
+    "Company_Name": "L FOOD SOLUTIONS COMPANY LIMITED",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000602",
+    "Company_Name": "HOSHIZAKI SOUTHEAST ASIA HOLDINGS PTE. LTD.",
+    "Account_Type": "OTHER",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000605",
+    "Company_Name": "RHVAC SYSTEM ENGINEERING CO.,LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000608",
+    "Company_Name": "SUVARNACHAD CO.,LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000611",
+    "Company_Name": "MEEJAI STUDIO COMPANY LIMITED.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000615",
+    "Company_Name": "KRI SUPPLY & SERVICE CO.,LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000616",
+    "Company_Name": "J.K.D. CONSULTANT CO.,LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Ketsaraporn"
+  },
+  {
+    "Customer_Code": "AR00000617",
+    "Company_Name": "CENTRAL RESTAURANTS GROUP CO.,LTD (HYBRID CLOUD)",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000624",
+    "Company_Name": "SANDT CREATIONS CO.,LTD.",
+    "Account_Type": "DIRECT-SALES",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000626",
+    "Company_Name": "ASSIST WORK (THAILAND) CO.,LTD.",
+    "Account_Type": "DIRECT-SALES",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000629",
+    "Company_Name": "Y.A.ENGINEERING GROUP CO.,LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000630",
+    "Company_Name": "RIDE ON INTERNATIONAL (THAILAND) CO.,LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000631",
+    "Company_Name": "S&P GLOBAL HOUSE CO.,LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000640",
+    "Company_Name": "FILTER VISION PUBLIC COMPANY LIMITED.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000642",
+    "Company_Name": "KLUAYNAMTHAI M-TEC CO.,LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Kulathida"
+  },
+  {
+    "Customer_Code": "AR00000644",
+    "Company_Name": "IWASE COSFA (THAILAND) CO.,LTD.",
+    "Account_Type": "DIRECT-SALES",
+    "Sales_PIC": "Furujo / Suleewan"
+  },
+  {
+    "Customer_Code": "AR00000645",
+    "Company_Name": "THAINICHI INTERTRADE CO.,LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "Furujo / Suleewan"
+  },
+  {
+    "Customer_Code": "AR00000650",
+    "Company_Name": "MR.CHAIYUTH MEKSEREEKUL",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000651",
+    "Company_Name": "MISS KULATHIDA CHAROENYING",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000653",
+    "Company_Name": "MAHACHAROEN ENGINEERING CO.,LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000654",
+    "Company_Name": "GINZADO (THAILAND) CO.,LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000655",
+    "Company_Name": "INNOVATION INTERCOOL LIMITED PARTNERSHIP.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000657",
+    "Company_Name": "KITCHEN SMITH CO.,LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000659",
+    "Company_Name": "NAMBA GROUP CO.,LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000660",
+    "Company_Name": "YUMEHIROBA (THAILAND) CO.,LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000662",
+    "Company_Name": "CUTE LITTLE RABBIT COMPANY LIMITED.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000663",
+    "Company_Name": "KITCHEN TIME INDUSTRY INTERNATIONAL CO.,LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000664",
+    "Company_Name": "THE THAI SILK COMPANY LIMITED.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000666",
+    "Company_Name": "AMERICA METAL INDUSTRY (THAILAND) CO.,LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000667",
+    "Company_Name": "SUPDEE ENGINEERING & SUPPLY CO.,LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000668",
+    "Company_Name": "MR.ADRIAN JAMES MCCARROLL (HEAD OFFICE)",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000669",
+    "Company_Name": "SUVARNACHAD CO.,LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000670",
+    "Company_Name": "TOHO INDUSTRY (THAILAND) CO.,LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000672",
+    "Company_Name": "LOFT BANGKOK HOTEL CO.,LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000673",
+    "Company_Name": "SUSHI SAITO (THAILAND) CO.,LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000674",
+    "Company_Name": "MR.RANGSIN KRITALUG",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000675",
+    "Company_Name": "OPEN-DINING EXTEND (THAILAND) CO.,LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000676",
+    "Company_Name": "OSANKYODAI COMPANY LIMITED.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000677",
+    "Company_Name": "SIAM OHGITANI CO.,LTD.",
+    "Account_Type": "DIRECT-SALES",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000678",
+    "Company_Name": "WIN WATER CO.,LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000680",
+    "Company_Name": "OPEN-DINING (THAILAND) CO.,LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000681",
+    "Company_Name": "SAKAE FURUSATO CO.,LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000682",
+    "Company_Name": "MR.CHAWAKORN LERTRUNGSI",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000683",
+    "Company_Name": "UNLIMITMAC CO.,LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000684",
+    "Company_Name": "P.M.MARKETING (THAILAND) CO.,LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000685",
+    "Company_Name": "PONGTIPA CO.,LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000686",
+    "Company_Name": "AB FOOD & BEVERAGES (THAILAND) LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000687",
+    "Company_Name": "BLUEKOFF CAFE CO.,LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000688",
+    "Company_Name": "KIT & FOOD SERVICE COMPANY LIMITED.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000689",
+    "Company_Name": "N.DEVELOPMENT COMPANY LIMITED.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000690",
+    "Company_Name": "KAD KOKOA CHOCOLATE CAFE COMPANY LIMITED.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000691",
+    "Company_Name": "HSFC (THAILAND) CO.,LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000692",
+    "Company_Name": "ASAHI KASEI ADVANCE (THAILAND) CO.,LTD.",
+    "Account_Type": "DIRECT-SALES",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000693",
+    "Company_Name": "MAKASAN STAINLESS STEEL CO.,LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000694",
+    "Company_Name": "CNH OPERATION CO.,LTD. (HEAD OFFICE)",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000695",
+    "Company_Name": "MULTIPLY BY EIGHT COMPANY LIMITED.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000696",
+    "Company_Name": "BUNTANAPHAN ELECTRIC CO.,LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000697",
+    "Company_Name": "GW TEA HOUSE CO.,LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000698",
+    "Company_Name": "KISSDESIGN & CONSTRUCTION COMPANY LIMITED.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000699",
+    "Company_Name": "MR.NATTHAPONG SROIMONGKOLDECH",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000700",
+    "Company_Name": "SHABU CHAIN CO.,LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000701",
+    "Company_Name": "SOMERVILLE (COLD) CO.,LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000703",
+    "Company_Name": "MISS.WILAIPORN PIMRACH",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000704",
+    "Company_Name": "KISSUI (THAILAND) CO.,LTD.",
+    "Account_Type": "DIRECT-SALES",
+    "Sales_PIC": "Furujo / Suleewan"
+  },
+  {
+    "Customer_Code": "AR00000705",
+    "Company_Name": "OPEN-DINING SPREAD (THAILAND) CO.,LTD.",
+    "Account_Type": "HISTORICAL-FY2025",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000707",
+    "Company_Name": "TCC HOTEL ASSET MANAGEMENT CO.,LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000711",
+    "Company_Name": "MISS PALIN SUKKIJ",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000712",
+    "Company_Name": "KURASU CO., LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000713",
+    "Company_Name": "MISS NOPPAWAN UTTAYAMAKUL",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000714",
+    "Company_Name": "TST ICE CO., LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Kulathida"
+  },
+  {
+    "Customer_Code": "AR00000715",
+    "Company_Name": "SCX CORPORATION CO., LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000716",
+    "Company_Name": "M OOTOYA (THAILAND) CO.,LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000720",
+    "Company_Name": "JALUX ASIA CO.,LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000722",
+    "Company_Name": "COOLING SOLUTION CO.,LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Furujo / Suleewan"
+  },
+  {
+    "Customer_Code": "AR00000723",
+    "Company_Name": "LANNA HOTEL LIMITED PARTNERSHIP.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000724",
+    "Company_Name": "COCINA (THAILAND) CO.,LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Kulathida"
+  },
+  {
+    "Customer_Code": "AR00000725",
+    "Company_Name": "EVER LEE WAY CO., LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000726",
+    "Company_Name": "MARUTAYA REAL ESTATE (THAILAND) COMPANY LIMITED.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000727",
+    "Company_Name": "THE BEACH AT ANANTASILA CO.,LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000728",
+    "Company_Name": "OPEN-DINING SPREAD (THAILAND) CO.,LTD.",
+    "Account_Type": "DIRECT-SALES",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000729",
+    "Company_Name": "TOMOFUKU INTERNATIONAL CO.,LTD.",
+    "Account_Type": "DIRECT-SALES",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000730",
+    "Company_Name": "MAHANAKORN RICE CO.,LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000731",
+    "Company_Name": "OSPO KITCHEN MANUFACTURING CO.,LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Kulathida"
+  },
+  {
+    "Customer_Code": "AR00000732",
+    "Company_Name": "HOSHIZAKI CHINA CORPORATION",
+    "Account_Type": "OTHER",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000733",
+    "Company_Name": "HUEAN KHONG PO CO.,LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000734",
+    "Company_Name": "CHIN-JUMREANG COMPANY LIMITED.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000735",
+    "Company_Name": "VJP. SERVICE & INSTALLATION COMPANY LIMITED.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Janyaluck"
+  },
+  {
+    "Customer_Code": "AR00000736",
+    "Company_Name": "L FOOD SOLUTIONS COMPANY LIMITED.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000737",
+    "Company_Name": "OSPO KITCHEN SERVICES CO.,LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Kulathida"
+  },
+  {
+    "Customer_Code": "AR00000738",
+    "Company_Name": "STELLA ESTATE CO., LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000739",
+    "Company_Name": "KITAOHJI (THAILAND) CO., LTD.",
+    "Account_Type": "DIRECT-SALES",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000740",
+    "Company_Name": "IN RETURN CO., LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000741",
+    "Company_Name": "BEING BEYOND BORDERS CO., LTD.",
+    "Account_Type": "DIRECT-SALES",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000742",
+    "Company_Name": "NAMRUNGREANG (1992) CO., LTD.",
+    "Account_Type": "DIRECT-SALES",
+    "Sales_PIC": "Furujo / Suleewan"
+  },
+  {
+    "Customer_Code": "AR00000743",
+    "Company_Name": "DINING 9 CO., LTD.",
+    "Account_Type": "DIRECT-SALES",
+    "Sales_PIC": "Furujo / Suleewan"
+  },
+  {
+    "Customer_Code": "AR00000744",
+    "Company_Name": "MK RESTAURANT GROUP PUBLIC COMPANY LIMITED",
+    "Account_Type": "DIRECT-SALES",
+    "Sales_PIC": "Furujo / Suleewan"
+  },
+  {
+    "Customer_Code": "AR00000745",
+    "Company_Name": "WPP ENGINEERING AND SERVICE CO., LTD.",
+    "Account_Type": "DEALER",
+    "Sales_PIC": "Janyaluck"
+  },
+  {
+    "Customer_Code": "AR00000746",
+    "Company_Name": "SCX CORPORATION CO., LTD",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000747",
+    "Company_Name": "PPF TRADING CO., LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000748",
+    "Company_Name": "MISS PUTTAMATH TAECHAMAHAPHAN",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000749",
+    "Company_Name": "THE HOTEL SUKHUMVIT 50 CO., LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000750",
+    "Company_Name": "LE KHWAM LUCK PLUS CO., LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000751",
+    "Company_Name": "AF CREATION CO., LTD.",
+    "Account_Type": "DIRECT-SALES",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000753",
+    "Company_Name": "MRS. ORAPHAN MONPHICHIT PAVARAVADHANA",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000754",
+    "Company_Name": "TRYMILE (THAILAND) CO., LTD.",
+    "Account_Type": "DIRECT-SERVICE",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000755",
+    "Company_Name": "MR. KOTARO NAKAMOTO",
+    "Account_Type": "DIRECT-SALES",
+    "Sales_PIC": "-"
+  },
+  {
+    "Customer_Code": "AR00000757",
+    "Company_Name": "MR.NATTAPHONG SATUCHON",
+    "Account_Type": "DIRECT-SALES",
+    "Sales_PIC": "-"
+  }
+]

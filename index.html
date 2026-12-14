@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HOSHIZAKI (THAILAND) — Enterprise Omni Suite V2 (Clean-Slate)</title>
+  <meta name="theme-color" content="#1B365D" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./css/theme.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar Rail (215px fixed — eliminates horizontal overflow on 1366px screens) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sb-brand">
+        <div class="sb-brand-title">❄️ HOSHIZAKI</div>
+        <div class="sb-brand-sub">Omni Suite V2 • Clean-Slate</div>
+      </div>
+
+      <nav class="sb-nav">
+        <div class="sb-group-lbl">ภาพรวมองค์กร</div>
+        <button class="sb-btn active" data-view="hub" onclick="HTH_APP.switchView('hub')">
+          <span>🏠 หน้าหลักรวม 4 แผนก</span>
+        </button>
+
+        <div class="sb-group-lbl">ปฏิบัติงานภาคสนาม</div>
+        <button class="sb-btn" data-view="wizard" onclick="HTH_APP.switchView('wizard')">
+          <span>📝 เปิดใบงานช่าง (4 ขั้น)</span>
+          <span class="badge b-green" style="font-size:9px;">NEW</span>
+        </button>
+        <button class="sb-btn" data-view="service" onclick="HTH_APP.switchView('service')">
+          <span>🔍 ค้นหา S/N 360°</span>
+        </button>
+
+        <div class="sb-group-lbl">ประสานงานขาย &amp; คลัง</div>
+        <button class="sb-btn" data-view="sales" onclick="HTH_APP.switchView('sales')">
+          <span>💼 แผนกขาย &amp; ดีลเลอร์</span>
+        </button>
+        <button class="sb-btn" data-view="warehouse" onclick="HTH_APP.switchView('warehouse')">
+          <span>📦 คลัง &amp; จัดซื้อ GIT</span>
+        </button>
+      </nav>
+
+      <div class="sb-footer">
+        <div>🔒 Strict No-Price: <strong>ON</strong></div>
+        <div>🗄️ Master DB: <strong>28,111 S/N</strong></div>
+        <button class="btn" style="width:100%;justify-content:center;font-size:11px;" onclick="HTH_APP.openModal('envModal')">⚙️ ตั้งค่า Sandbox / Live</button>
+      </div>
+    </aside>
+
+    <!-- Fluid Main Workspace -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" onclick="HTH_APP.toggleSidebar()">☰</button>
+          <span class="page-heading" id="pageHeading">หน้าหลักรวม 4 แผนก (Unified 4-Department Operations Hub)</span>
+          <span class="env-badge env-sandbox" id="envBadge">🟡 V2 SANDBOX MODE</span>
+        </div>
+        <div class="topbar-right">
+          <button class="btn" id="roleStatusBtn" onclick="HTH_APP.openModal('roleModal')">👑 Executive / Admin</button>
+          <button class="btn btn-primary" onclick="HTH_APP.switchView('wizard')">+ เปิดใบงานใหม่</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <!-- =============================================================== -->
+        <!-- VIEW 1: UNIFIED 4-DEPARTMENT HUB                                -->
+        <!-- =============================================================== -->
+        <section id="view-hub" class="view-panel active">
+          <div class="kpi-grid-4">
+            <div class="kpi-card">
+              <div class="kpi-lbl">ฐานข้อมูลเครื่องในระบบ (14 คอลัมน์)</div>
+              <div class="kpi-val" style="color:var(--primary);">28,111</div>
+              <div class="kpi-sub">แยก S/N ซ้ำข้ามรุ่น 458 คู่ครบถ้วน</div>
+            </div>
+            <div class="kpi-card green">
+              <div class="kpi-lbl">ส่งมอบติดตั้งแล้ว (Sold / Delivered)</div>
+              <div class="kpi-val" style="color:var(--green);">26,774</div>
+              <div class="kpi-sub">95.24% ของฐานข้อมูลทั้งหมด</div>
+            </div>
+            <div class="kpi-card red">
+              <div class="kpi-lbl">รายการติด Hold / รอตรวจสภาพ QC</div>
+              <div class="kpi-val" style="color:var(--red);">616</div>
+              <div class="kpi-sub">แจ้งเตือนอัตโนมัติเมื่อสแกน S/N</div>
+            </div>
+            <div class="kpi-card amber">
+              <div class="kpi-lbl">สินค้ารอระบุ S/N (Incoming GIT)</div>
+              <div class="kpi-val" style="color:var(--amber);">1,355</div>
+              <div class="kpi-sub">ครอบคลุม 33 PO / 165 ล็อตย่อย</div>
+            </div>
+          </div>
+
+          <!-- 8-Step Operational Pipeline -->
+          <div class="card">
+            <div class="card-hdr">
+              <span class="card-title">🧭 เส้นทางปฏิบัติงาน 8 ขั้นตอน (8-Step Operational Pipeline)</span>
+              <span class="badge b-blue">100% Viewport Fit</span>
+            </div>
+            <div class="pipe-8">
+              <div class="pipe-box" onclick="HTH_APP.switchView('warehouse')"><div class="pipe-t">1. PO ต่างประเทศ</div><div class="pipe-n">33</div><div class="pipe-s">165 ล็อตย่อย</div></div>
+              <div class="pipe-box" onclick="HTH_APP.switchView('warehouse')"><div class="pipe-t">2. สินค้าเข้า GIT</div><div class="pipe-n">1,355</div><div class="pipe-s">รอสแกน S/N</div></div>
+              <div class="pipe-box" onclick="HTH_APP.switchView('warehouse')"><div class="pipe-t">3. ตรวจ QC / Hold</div><div class="pipe-n" style="color:var(--red);">616</div><div class="pipe-s">ตรวจสภาพเครื่อง</div></div>
+              <div class="pipe-box" onclick="HTH_APP.switchView('warehouse')"><div class="pipe-t">4. แค็ตตาล็อกรุ่น</div><div class="pipe-n" style="color:var(--green);">582</div><div class="pipe-s">3-Tier Stock</div></div>
+              <div class="pipe-box" onclick="HTH_APP.switchView('sales')"><div class="pipe-t">5. ดีลเลอร์ &amp; PIC</div><div class="pipe-n">243</div><div class="pipe-s">Ownership Guard</div></div>
+              <div class="pipe-box" onclick="HTH_APP.switchView('service')"><div class="pipe-t">6. ค้นหา S/N 360°</div><div class="pipe-n">14 Col</div><div class="pipe-s">ประวัติรับคืน</div></div>
+              <div class="pipe-box" onclick="HTH_APP.switchView('wizard')"><div class="pipe-t">7. ฟอร์มช่าง 4 ขั้น</div><div class="pipe-n" style="color:var(--primary);">3 โหมด</div><div class="pipe-s">Service/PM/Insp</div></div>
+              <div class="pipe-box" onclick="HTH_APP.switchView('sales')" style="background:#ecfdf5;border-color:#86efac;"><div class="pipe-t">8. ต่อประกัน 60 วัน</div><div class="pipe-n" style="color:#15803d;">18</div><div class="pipe-s">แจ้งเตือนเซลล์</div></div>
+            </div>
+          </div>
+
+          <!-- 2x2 Department Cards -->
+          <div class="grid-2">
+            <div class="dept-card">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <strong style="font-size:14px;color:var(--navy);">🛠️ 1. แผนกบริการ &amp; ช่างเทคนิค (Service Unit)</strong>
+                  <span class="badge b-blue">4-Step Wizard</span>
+                </div>
+                <p style="margin:0;color:var(--muted);line-height:1.5;">
+                  เปิดใบงาน <strong>Service / PM (Before-After) / Inspection Report</strong> แบบแบ่ง 4 ขั้นตอนไม่รกหน้าจอ พร้อมตัวตรวจสเปก PSI/Amp/Volt, เช็กลิสต์สายดิน 4 จุด, ค้นหาอะไหล่ 596 รายการ และเซ็นชื่อพิมพ์ A4
+                </p>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn btn-navy" onclick="HTH_APP.switchView('wizard')">📝 เปิดฟอร์มใบงาน 4 ขั้นตอน</button>
+                <button class="btn" onclick="HTH_APP.switchView('service')">🔍 ค้นหา S/N 360°</button>
+              </div>
+            </div>
+
+            <div class="dept-card">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <strong style="font-size:14px;color:var(--navy);">💼 2. แผนกขาย &amp; ประสานงานดีลเลอร์ (Sales &amp; JPC)</strong>
+                  <span class="badge b-green">243 คู่ค้า</span>
+                </div>
+                <p style="margin:0;color:var(--muted);line-height:1.5;">
+                  ติดตามรายการเครื่องใกล้หมดประกันภายใน 60 วันแยกตาม <strong>Sales_PIC</strong> ตรวจสอบสถานะ PO ต่างประเทศครบ 165 ล็อตย่อย และจัดการสิทธิ์ห้องแชต LINE ดีลเลอร์
+                </p>
+              </div>
+              <div>
+                <button class="btn btn-primary" onclick="HTH_APP.switchView('sales')">เปิดหน้างานแผนกขาย</button>
+              </div>
+            </div>
+
+            <div class="dept-card">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <strong style="font-size:14px;color:var(--navy);">📦 3. แผนกคลังสินค้า &amp; จัดซื้อ (Warehouse &amp; GIT)</strong>
+                  <span class="badge b-amber">1,355 รอ S/N</span>
+                </div>
+                <p style="margin:0;color:var(--muted);line-height:1.5;">
+                  ตรวจสอบรายการสินค้ารอระบุ S/N (GIT), ปลดล็อกเครื่องติดสถานะ <strong>Hold / Damage QC (616 รายการ)</strong> และดูสถานะความพร้อมส่ง 3 ระดับของสินค้า 582 รุ่น
+                </p>
+              </div>
+              <div>
+                <button class="btn btn-amber" onclick="HTH_APP.switchView('warehouse')">เปิดหน้างานคลัง &amp; GIT</button>
+              </div>
+            </div>
+
+            <div class="dept-card">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <strong style="font-size:14px;color:var(--navy);">👑 4. ผู้บริหาร &amp; ระบบสำรองข้อมูล (Executive &amp; Guard)</strong>
+                  <span class="badge b-green">Sandbox Isolated</span>
+                </div>
+                <p style="margin:0;color:var(--muted);line-height:1.5;">
+                  แยกสภาพแวดล้อมออกจากระบบ V1 เดิมอย่างสมบูรณ์ คุมกฎ <strong>Strict No-Price Policy</strong> ทุกหน้าจอ และรองรับการสลับเชื่อมต่อ Google Sheet ตัวจริงได้ทันทีที่พร้อม
+                </p>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button class="btn" onclick="HTH_APP.openModal('envModal')">⚙️ ตั้งค่าการเชื่อมต่อ V2</button>
+                <button class="btn" onclick="HTH_APP.openModal('roleModal')">🔐 สลับสิทธิ์แผนก</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- VIEW 2: 4-STEP FIELD SERVICE / PM / INSPECTION WIZARD           -->
+        <!-- =============================================================== -->
+        <section id="view-wizard" class="view-panel">
+          <div class="card">
+            <div class="card-hdr">
+              <span class="card-title" id="wizModeBanner">SERVICE REPORT / ใบแจ้งซ่อมและบริการ</span>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-green" onclick="HTH_WIZARD.saveJobToBackend()">💾 บันทึกลง Google Sheet</button>
+                <button class="btn btn-navy" onclick="HTH_WIZARD.printA4Report()">🖨️ พิมพ์ใบงาน A4</button>
+              </div>
+            </div>
+
+            <!-- Report Mode Switcher -->
+            <div class="wizard-modes">
+              <button class="mode-pill active" onclick="HTH_WIZARD.setReportMode('SERVICE', this)">🛠️ Service Report (ซ่อม/บริการ)</button>
+              <button class="mode-pill" onclick="HTH_WIZARD.setReportMode('PM', this)">✨ PM / Big Cleaning Report</button>
+              <button class="mode-pill" onclick="HTH_WIZARD.setReportMode('INSPECTION', this)">📋 Inspection Report (ตรวจเช็ก)</button>
+            </div>
+
+            <!-- 4-Step Progress Bar -->
+            <div class="wizard-steps">
+              <div class="w-step active" onclick="HTH_WIZARD.goStep(1)">1️⃣ ข้อมูลเครื่อง &amp; ลูกค้า</div>
+              <div class="w-step" onclick="HTH_WIZARD.goStep(2)">2️⃣ ค่าตรวจวัด &amp; สายดิน 4 จุด</div>
+              <div class="w-step" onclick="HTH_WIZARD.goStep(3)">3️⃣ อะไหล่ &amp; รูปถ่ายหน้างาน</div>
+              <div class="w-step" onclick="HTH_WIZARD.goStep(4)">4️⃣ สรุปผล &amp; ลายเซ็นดิจิทัล</div>
+            </div>
+
+            <!-- STEP 1 -->
+            <div class="wizard-pane active" id="wiz-step-1">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+                <input type="text" id="wizSnInput" placeholder="พิมพ์หรือสแกน Serial No. เช่น R01962A, L01245G, N00262A..." style="flex:1;min-width:220px;" onkeydown="if(event.key==='Enter') HTH_WIZARD.lookupSerialForWizard()" />
+                <button class="btn btn-primary" onclick="HTH_WIZARD.lookupSerialForWizard()">🔍 ดึงประวัติ S/N</button>
+                <button class="btn" onclick="HTH_WIZARD.lookupSerialForWizard('R01962A')">ทดสอบ R01962A</button>
+                <button class="btn" onclick="HTH_WIZARD.lookupSerialForWizard('N00262A')">ทดสอบ N00262A (Hold)</button>
+              </div>
+              <div id="wizSnAlert" style="margin-bottom:10px;"></div>
+
+              <div class="form-grid">
+                <div><label class="field-lbl">เลขที่ใบงาน (Job No.):</label><input type="text" id="wizJobId" /></div>
+                <div><label class="field-lbl">วันที่ปฏิบัติงาน (Date):</label><input type="date" id="wizDate" /></div>
+                <div><label class="field-lbl">รุ่นเครื่อง (Model):</label><input type="text" id="wizModelInput" placeholder="เช่น IM-100CNE, KM-520MAJ" oninput="HTH_WIZARD.validateTelemetry()" /></div>
+                <div><label class="field-lbl">สถานะรับประกัน (Warranty):</label><input type="text" id="wizWarrantyInput" readonly /></div>
+                <div><label class="field-lbl">ตัวแทนจำหน่าย (Dealer):</label><input type="text" id="wizDealerInput" /></div>
+                <div><label class="field-lbl">ชื่อร้าน / ลูกค้า (Customer):</label><input type="text" id="wizCustomerInput" /></div>
+                <div>
+                  <label class="field-lbl">ช่างผู้รับผิดชอบ (Technician):</label>
+                  <select id="wizTechSelect">
+                    <option value="[T01] ช่างบริการ กทม. 01">[T01] ช่างบริการ กทม. 01</option>
+                    <option value="[T02] Mr.Noparin Homhoul (Phuket)">[T02] Mr.Noparin Homhoul (Phuket)</option>
+                    <option value="[T03] ช่างบริการ ภาคกลาง">[T03] ช่างบริการ ภาคกลาง</option>
+                    <option value="[T04] ช่างบริการ ภาคใต้">[T04] ช่างบริการ ภาคใต้</option>
+                  </select>
+                </div>
+                <div><label class="field-lbl">เอกสารอ้างอิง (QT / DO / PO):</label><input type="text" id="wizDocRefInput" readonly /></div>
+              </div>
+              <div style="display:flex;justify-content:flex-end;margin-top:12px;">
+                <button class="btn btn-primary" onclick="HTH_WIZARD.goStep(2)">ถัดไป: ค่าตรวจวัด &amp; สายดิน ➔</button>
+              </div>
+            </div>
+
+            <!-- STEP 2 -->
+            <div class="wizard-pane" id="wiz-step-2">
+              <div class="form-grid" style="margin-bottom:10px;">
+                <div><label class="field-lbl">อาการเสียที่ได้รับแจ้ง (Symptom):</label><textarea id="wizSymptom" rows="2" placeholder="เช่น น้ำแข็งไม่ตก, ขึ้นโค้ด E2, น้ำล้นถาด..."></textarea></div>
+                <div><label class="field-lbl">ผลการตรวจเช็ก (Detected Cause):</label><textarea id="wizCause" rows="2" placeholder="ระบุสาเหตุที่ตรวจพบหน้างาน..."></textarea></div>
+              </div>
+              <div style="margin-bottom:10px;">
+                <label class="field-lbl">การแก้ไขปัญหา (Troubleshooting / PM Actions):</label>
+                <textarea id="wizTroubleshooting" rows="2" placeholder="ระบุขั้นตอนการซ่อมหรือการล้างบำรุงรักษา..."></textarea>
+              </div>
+
+              <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:10px;margin-bottom:10px;">
+                <div style="font-weight:700;color:var(--navy);margin-bottom:6px;">📊 บันทึกค่าตรวจวัดหน้างาน (Telemetry Validator)</div>
+                <div class="form-grid-4">
+                  <div><label class="field-lbl">High PSI:</label><input type="number" id="telHighPsi" placeholder="135-265" oninput="HTH_WIZARD.validateTelemetry()" /></div>
+                  <div><label class="field-lbl">Low PSI:</label><input type="number" id="telLowPsi" placeholder="12-42" oninput="HTH_WIZARD.validateTelemetry()" /></div>
+                  <div><label class="field-lbl">กระแสไฟ (Amp):</label><input type="number" step="0.1" id="telAmp" placeholder="เช่น 4.2" /></div>
+                  <div><label class="field-lbl">แรงดันไฟ (Volt) / Cycle (นาที):</label>
+                    <div style="display:flex;gap:4px;">
+                      <input type="number" id="telVolt" placeholder="220V" oninput="HTH_WIZARD.validateTelemetry()" />
+                      <input type="number" id="telCycle" placeholder="นาที" oninput="HTH_WIZARD.validateTelemetry()" />
+                    </div>
+                  </div>
+                </div>
+                <div id="telemetryStatusBox" style="margin-top:6px;"></div>
+              </div>
+
+              <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:10px;">
+                <div style="font-weight:700;color:#92400e;margin-bottom:6px;">⚡ บังคับตรวจเช็กความปลอดภัยระบบไฟฟ้า &amp; สายดิน 4 จุด (Mandatory 4-Point Grounding Check)</div>
+                <div class="form-grid">
+                  <label><input type="checkbox" id="chkG1" /> 1. ตรวจวัดแรงดันไฟฟ้า L–N (220–240V ±10%)</label>
+                  <label><input type="checkbox" id="chkG2" /> 2. ตรวจวัดค่าศักย์ไฟฟ้า N–G (&lt; 2V AC)</label>
+                  <label><input type="checkbox" id="chkG3" /> 3. ตรวจสอบสายดิน (Ground Wire) ต่อเข้าตัวถังเครื่อง</label>
+                  <label><input type="checkbox" id="chkG4" /> 4. ตรวจสอบเบรกเกอร์แยกเฉพาะและไม่มีไฟรั่วโครงตู้</label>
+                </div>
+                <div style="margin-top:6px;padding-top:6px;border-top:1px dashed #fcd34d;color:#b91c1c;font-weight:700;">
+                  <label><input type="checkbox" id="chkNoGround" /> ⚠️ พบหน้างาน "ไม่มีสายดิน (No Ground)" — ฝังคำเตือนความปลอดภัยลงใบแจ้งบริการ A4 อัตโนมัติ</label>
+                </div>
+              </div>
+
+              <div style="display:flex;justify-content:space-between;margin-top:12px;">
+                <button class="btn" onclick="HTH_WIZARD.goStep(1)">⬅ ย้อนกลับ</button>
+                <button class="btn btn-primary" onclick="HTH_WIZARD.goStep(3)">ถัดไป: รายการอะไหล่ &amp; รูปถ่าย ➔</button>
+              </div>
+            </div>
+
+            <!-- STEP 3 -->
+            <div class="wizard-pane" id="wiz-step-3">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+                <select id="wizPartPrefix" style="width:190px;" onchange="HTH_WIZARD.searchPartsForWizard()">
+                  <option value="">ทุกหมวดอะไหล่ (596 รายการ)</option>
+                  <option value="PMP">PMP - ปั๊มน้ำ (Pump)</option>
+                  <option value="PCB">PCB - แผงวงจร (Board)</option>
+                  <option value="VAL">VAL - วาล์ว (Valve)</option>
+                  <option value="FAN">FAN - พัดลม (Fan)</option>
+                  <option value="CMP">CMP - คอมเพรสเซอร์</option>
+                  <option value="SNS">SNS - เซนเซอร์/ลูกลอย</option>
+                  <option value="MTR">MTR - มอเตอร์</option>
+                  <option value="FLT">FLT - ฟิลเตอร์</option>
+                  <option value="DRN">DRN - ท่อน้ำทิ้ง</option>
+                  <option value="GSK">GSK - ยางขอบประตู/ซีล</option>
+                </select>
+                <input type="text" id="wizPartQuery" placeholder="พิมพ์รหัสอะไหล่ หรือชื่ออะไหล่..." style="flex:1;" oninput="HTH_WIZARD.searchPartsForWizard()" />
+              </div>
+
+              <div class="tbl-wrap" style="max-height:170px;overflow-y:auto;border:1px solid var(--border);border-radius:8px;margin-bottom:10px;">
+                <table>
+                  <thead><tr><th>รหัสอะไหล่</th><th>หมวด</th><th>ชื่ออะไหล่ (Strict No-Price)</th><th>เลือก</th></tr></thead>
+                  <tbody id="wizPartSearchBody"></tbody>
+                </table>
+              </div>
+
+              <div style="font-weight:700;color:var(--navy);margin-bottom:4px;">📋 รายการอะไหล่ที่เลือกใช้ในใบงานนี้:</div>
+              <div class="tbl-wrap" style="margin-bottom:10px;">
+                <table>
+                  <thead><tr><th>#</th><th>รหัส</th><th>รายละเอียด</th><th>จำนวน</th><th>ลบ</th></tr></thead>
+                  <tbody id="wizSelectedPartsBody"></tbody>
+                </table>
+              </div>
+
+              <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:8px;">
+                <span style="font-weight:700;margin-right:6px;">📷 แท็กหมวดรูปถ่ายมาตรฐาน:</span>
+                <button class="btn" onclick="HTH_WIZARD.addPhotoTag('เนมเพลต S/N')">+ เนมเพลต</button>
+                <button class="btn" onclick="HTH_WIZARD.addPhotoTag('จุดต่อน้ำ/ไฟ')">+ จุดต่อน้ำ/ไฟ</button>
+                <button class="btn" onclick="HTH_WIZARD.addPhotoTag('ก่อนซ่อม / ก่อนล้าง PM')">+ ก่อนทำ</button>
+                <button class="btn" onclick="HTH_WIZARD.addPhotoTag('หลังซ่อม / หลังล้าง PM')">+ หลังทำ</button>
+                <div id="wizPhotoTagList" style="margin-top:6px;"></div>
+              </div>
+
+              <div style="display:flex;justify-content:space-between;margin-top:12px;">
+                <button class="btn" onclick="HTH_WIZARD.goStep(2)">⬅ ย้อนกลับ</button>
+                <button class="btn btn-primary" onclick="HTH_WIZARD.goStep(4)">ถัดไป: ลายเซ็น &amp; พิมพ์ A4 ➔</button>
+              </div>
+            </div>
+
+            <!-- STEP 4 -->
+            <div class="wizard-pane" id="wiz-step-4">
+              <div class="form-grid" style="margin-bottom:10px;">
+                <div>
+                  <label class="field-lbl">สถานะใบงาน (Job Status):</label>
+                  <select id="wizJobStatus">
+                    <option value="COMPLETED">COMPLETED (ดำเนินการเสร็จสมบูรณ์)</option>
+                    <option value="IN_PROGRESS">IN_PROGRESS (รอดำเนินการต่อ / รออะไหล่)</option>
+                    <option value="OPEN">OPEN (เปิดใบงานใหม่)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-lbl">คำแนะนำสำหรับลูกค้า (Recommendations):</label>
+                  <input type="text" id="wizRecommend" placeholder="เช่น ล้างแผงคอยล์ร้อนและเปลี่ยนไส้กรองทุก 3-6 เดือน" />
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                    <span class="field-lbl">✍️ ลายเซ็นลูกค้า (Customer Signature)</span>
+                    <button class="btn" style="padding:2px 7px;font-size:11px;" onclick="HTH_WIZARD.clearSignature('sigCustCanvas')">ล้างลายเซ็น</button>
+                  </div>
+                  <canvas id="sigCustCanvas" class="sig-pad" width="420" height="110"></canvas>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                    <span class="field-lbl">✍️ ลายเซ็นช่างบริการ (Technician Signature)</span>
+                    <button class="btn" style="padding:2px 7px;font-size:11px;" onclick="HTH_WIZARD.clearSignature('sigTechCanvas')">ล้างลายเซ็น</button>
+                  </div>
+                  <canvas id="sigTechCanvas" class="sig-pad" width="420" height="110"></canvas>
+                </div>
+              </div>
+
+              <div style="display:flex;justify-content:space-between;margin-top:12px;flex-wrap:wrap;gap:6px;">
+                <button class="btn" onclick="HTH_WIZARD.goStep(3)">⬅ ย้อนกลับ</button>
+                <div style="display:flex;gap:6px;">
+                  <button class="btn btn-green" onclick="HTH_WIZARD.saveJobToBackend()">💾 บันทึกลง Google Sheet</button>
+                  <button class="btn btn-navy" onclick="HTH_WIZARD.printA4Report()">🖨️ พิมพ์ใบงาน A4</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- VIEW 3: S/N 360 LOOKUP                                          -->
+        <!-- =============================================================== -->
+        <section id="view-service" class="view-panel">
+          <div class="card">
+            <div class="card-hdr">
+              <span class="card-title">🔍 ค้นหาประวัติเครื่อง S/N 360° (ครบ 14 คอลัมน์ + แจ้งเตือน Hold/Damage)</span>
+              <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                <button class="btn" onclick="HTH_APP.runServiceSnSearch('R01962A')">R01962A (รับคืน)</button>
+                <button class="btn" onclick="HTH_APP.runServiceSnSearch('L01245G')">L01245G (ซ้ำ 2 รุ่น)</button>
+                <button class="btn" onclick="HTH_APP.runServiceSnSearch('N00262A')">N00262A (Hold)</button>
+              </div>
+            </div>
+            <div style="display:flex;gap:6px;margin-bottom:10px;">
+              <input type="text" id="svcSnInput" placeholder="พิมพ์หมายเลข S/N..." style="flex:1;" onkeydown="if(event.key==='Enter') HTH_APP.runServiceSnSearch()" />
+              <button class="btn btn-primary" onclick="HTH_APP.runServiceSnSearch()">ค้นหา S/N</button>
+            </div>
+            <div id="svcSnResult"></div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- VIEW 4: SALES & DEALER COORDINATION                             -->
+        <!-- =============================================================== -->
+        <section id="view-sales" class="view-panel">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-hdr">
+                <span class="card-title">🏢 ทะเบียนคู่ค้า &amp; Sales PIC (243 บริษัท)</span>
+                <input type="text" id="salesDealerSearch" placeholder="ค้นหาบริษัท / PIC..." style="width:180px;" oninput="HTH_APP.renderSalesAndWarehouseTables()" />
+              </div>
+              <div class="tbl-wrap" style="max-height:380px;overflow-y:auto;">
+                <table>
+                  <thead><tr><th>รหัส</th><th>ชื่อบริษัท</th><th>ประเภท</th><th>Sales PIC</th></tr></thead>
+                  <tbody id="salesDealersBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-hdr">
+                <span class="card-title">🚢 ติดตาม PO ต่างประเทศ (33 PO / 165 ล็อตย่อย)</span>
+                <input type="text" id="salesPoSearch" placeholder="ค้นหา PO / รุ่น..." style="width:180px;" oninput="HTH_APP.renderSalesAndWarehouseTables()" />
+              </div>
+              <div class="tbl-wrap" style="max-height:380px;overflow-y:auto;">
+                <table>
+                  <thead><tr><th>เลขที่ PO</th><th>รุ่นเครื่อง</th><th>จำนวน</th><th>ETA</th><th>สถานะ</th></tr></thead>
+                  <tbody id="salesPoBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- VIEW 5: WAREHOUSE & GIT                                         -->
+        <!-- =============================================================== -->
+        <section id="view-warehouse" class="view-panel">
+          <div class="card">
+            <div class="card-hdr">
+              <span class="card-title">❄️ แค็ตตาล็อก 582 รุ่น (3-Tier Stock — งดแสดงราคา)</span>
+              <input type="text" id="whCatalogSearch" placeholder="ค้นหารุ่นเครื่อง..." style="width:200px;" oninput="HTH_APP.renderSalesAndWarehouseTables()" />
+            </div>
+            <div class="tbl-wrap" style="max-height:240px;overflow-y:auto;">
+              <table>
+                <thead><tr><th>รุ่นเครื่อง</th><th>หมวดหมู่</th><th>ระบบไฟ</th><th>ความพร้อมส่ง 3 ระดับ</th></tr></thead>
+                <tbody id="whCatalogBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-hdr"><span class="card-title">📥 สินค้ารอระบุ S/N (GIT - 1,355 รายการ)</span></div>
+              <div class="tbl-wrap" style="max-height:260px;overflow-y:auto;">
+                <table>
+                  <thead><tr><th>รุ่นเครื่อง</th><th>Factory PO</th><th>คลัง</th><th>โควตาลูกค้า</th><th>สถานะ</th></tr></thead>
+                  <tbody id="whPendingBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-hdr"><span class="card-title">⚠️ เครื่องติด Hold / ตรวจสภาพ QC (616 รายการ)</span></div>
+              <div class="tbl-wrap" style="max-height:260px;overflow-y:auto;">
+                <table>
+                  <thead><tr><th>รุ่นเครื่อง</th><th>S/N</th><th>บันทึกสภาพ / QC</th></tr></thead>
+                  <tbody id="whHoldBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: ROLE PIN -->
+  <div class="modal-bg" id="roleModal">
+    <div class="modal-box">
+      <div class="card-hdr">
+        <span class="card-title">🔐 สลับสิทธิ์แผนก (Department Access Guard)</span>
+        <button class="btn" onclick="HTH_APP.closeModal('roleModal')">✕</button>
+      </div>
+      <div style="display:grid;gap:8px;">
+        <div>
+          <label class="field-lbl">เลือกแผนก:</label>
+          <select id="roleSelect">
+            <option value="ADMIN">👑 Executive / Admin (PIN: 9999)</option>
+            <option value="SERVICE">🛠️ Service &amp; Technician (PIN: 1111)</option>
+            <option value="SALES">💼 Sales &amp; Dealer (PIN: 2222)</option>
+            <option value="WAREHOUSE">📦 Warehouse &amp; GIT (PIN: 3333)</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-lbl">รหัส PIN 4 หลัก:</label>
+          <input type="password" id="rolePin" maxlength="8" placeholder="กรอก PIN..." onkeydown="if(event.key==='Enter') HTH_APP.verifyRolePin()" />
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:6px;">
+          <button class="btn" onclick="HTH_APP.closeModal('roleModal')">ยกเลิก</button>
+          <button class="btn btn-primary" onclick="HTH_APP.verifyRolePin()">ยืนยันสิทธิ์</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SANDBOX / LIVE CONNECTION -->
+  <div class="modal-bg" id="envModal">
+    <div class="modal-box">
+      <div class="card-hdr">
+        <span class="card-title">⚙️ ตั้งค่าสภาพแวดล้อม V2 (Sandbox vs Live Cutover)</span>
+        <button class="btn" onclick="HTH_APP.closeModal('envModal')">✕</button>
+      </div>
+      <div style="display:grid;gap:8px;">
+        <div>
+          <label class="field-lbl">โหมดการทำงานปัจจุบัน:</label>
+          <select id="envModeSelect">
+            <option value="SANDBOX">🟡 SANDBOX (ชุดทดลองแยกต่างหาก ไม่กระทบ V1)</option>
+            <option value="LIVE">🟢 LIVE (เชื่อมต่อ Google Sheet ฐานข้อมูลจริง)</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-lbl">GAS Web App URL (ชุดทดลอง SANDBOX):</label>
+          <input type="text" id="sandboxUrlInput" />
+        </div>
+        <div>
+          <label class="field-lbl">GAS Web App URL (ชุดจริง LIVE):</label>
+          <input type="text" id="liveUrlInput" />
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:6px;">
+          <button class="btn" onclick="HTH_APP.closeModal('envModal')">ปิด</button>
+          <button class="btn btn-primary" onclick="HTH_APP.saveEnvSettings()">บันทึกการตั้งค่า</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="a4PrintArea" style="display:none;"></div>
+  <div class="toast" id="toastBox"></div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/wizard-service.js"></script>
+  <script src="./js/dept-hub.js"></script>
+</body>
+</html>
