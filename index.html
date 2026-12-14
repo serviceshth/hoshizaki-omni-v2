@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HOSHIZAKI (THAILAND) — Enterprise Omni Suite V2.2 (Service Workflow &amp; Job Report)</title>
+  <title>HOSHIZAKI (THAILAND) — Enterprise Omni Suite V2.3 (Bilingual TH/EN)</title>
   <meta name="theme-color" content="#1B365D" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="stylesheet" href="./css/theme.css" />
@@ -14,47 +14,47 @@
     <aside class="sidebar" id="sidebar">
       <div class="sb-brand">
         <div class="sb-brand-title">❄️ HOSHIZAKI</div>
-        <div class="sb-brand-sub">Omni Suite V2.2 • Service Ops</div>
+        <div class="sb-brand-sub">Omni Suite V2.3 • TH / EN</div>
       </div>
 
       <nav class="sb-nav">
-        <div class="sb-group-lbl">ภาพรวมองค์กร</div>
+        <div class="sb-group-lbl">ภาพรวม / Overview</div>
         <button class="sb-btn active" data-view="hub" onclick="HTH_APP.switchView('hub')">
-          <span>🏠 หน้าหลักรวม 4 แผนก</span>
+          <span>🏠 หน้าหลักรวม / Operations Hub</span>
         </button>
 
-        <div class="sb-group-lbl">ขั้นตอนงานบริการ (Service)</div>
+        <div class="sb-group-lbl">เอกสารบริการ / Service Docs</div>
         <button class="sb-btn" data-view="intake" onclick="HTH_APP.switchView('intake')">
-          <span>📞 1. รับเรื่อง &amp; คัดแยกเคส</span>
+          <span>📞 1. รับเรื่อง / Intake &amp; Triage</span>
         </button>
         <button class="sb-btn" data-view="quotation" onclick="HTH_APP.switchView('quotation')">
-          <span>💰 2. สร้างใบเสนอราคา QT-1/2</span>
-          <span class="badge b-amber" style="font-size:9px;">QT</span>
+          <span>💰 2. ใบเสนอราคา / QT-1 &amp; QT-2</span>
+          <span class="badge b-amber" style="font-size:9px;">TH/EN</span>
         </button>
         <button class="sb-btn" data-view="jobreport" onclick="HTH_APP.switchView('jobreport')">
-          <span>📋 3. Job Report (รูปแบบเดิม)</span>
-          <span class="badge b-green" style="font-size:9px;">PDF</span>
+          <span>📋 3. ใบงานช่าง / Job Report</span>
+          <span class="badge b-green" style="font-size:9px;">TH/EN</span>
         </button>
         <button class="sb-btn" data-view="insp_pm" onclick="HTH_APP.switchView('insp_pm')">
-          <span>📑 4. Inspection &amp; PM Report</span>
+          <span>📑 4. ตรวจเช็ก &amp; PM / Insp &amp; PM</span>
         </button>
 
-        <div class="sb-group-lbl">ข้อมูลเชื่อมโยงทุกแผนก</div>
+        <div class="sb-group-lbl">เชื่อมโยงทุกแผนก / Cross-Dept</div>
         <button class="sb-btn" data-view="service" onclick="HTH_APP.switchView('service')">
-          <span>🔍 ค้นหา S/N 360° (ทุกแผนก)</span>
+          <span>🔍 ค้นหา 360° / S/N Lookup</span>
         </button>
         <button class="sb-btn" data-view="sales" onclick="HTH_APP.switchView('sales')">
-          <span>💼 แผนกขาย &amp; ดีลเลอร์</span>
+          <span>💼 ฝ่ายขาย / Sales &amp; Dealers</span>
         </button>
         <button class="sb-btn" data-view="warehouse" onclick="HTH_APP.switchView('warehouse')">
-          <span>📦 คลัง &amp; จัดซื้อ GIT</span>
+          <span>📦 คลังสินค้า / Warehouse &amp; GIT</span>
         </button>
       </nav>
 
       <div class="sb-footer">
+        <div>🌐 Documents: <strong>Bilingual TH/EN</strong></div>
         <div>🗄️ Master DB: <strong>28,111 S/N</strong></div>
-        <div>🔗 Dual-Copy PDF + QT-2 Link</div>
-        <button class="btn" style="width:100%;justify-content:center;font-size:11px;" onclick="HTH_APP.openModal('envModal')">⚙️ ตั้งค่า Sandbox / Live</button>
+        <button class="btn" style="width:100%;justify-content:center;font-size:11px;" onclick="HTH_APP.openModal('envModal')">⚙️ Sandbox / Live</button>
       </div>
     </aside>
 
@@ -63,12 +63,12 @@
       <header class="topbar">
         <div class="topbar-left">
           <button class="mobile-menu-btn" onclick="HTH_APP.toggleSidebar()">☰</button>
-          <span class="page-heading" id="pageHeading">หน้าหลักรวม 4 แผนก &amp; ผังขั้นตอนงานบริการ (Unified Operations Hub)</span>
+          <span class="page-heading" id="pageHeading">หน้าหลักรวม 4 แผนก &amp; ผังขั้นตอนงานบริการ / Unified Operations Hub</span>
           <span class="env-badge env-sandbox" id="envBadge">🟡 V2 SANDBOX MODE</span>
         </div>
         <div class="topbar-right">
-          <button class="btn" id="roleStatusBtn" onclick="HTH_APP.openModal('roleModal')">👑 Executive / Service Manager</button>
-          <button class="btn btn-navy" onclick="HTH_APP.switchView('jobreport')">+ กรอก Job Report</button>
+          <button class="btn" id="roleStatusBtn" onclick="HTH_APP.openModal('roleModal')">👑 ผู้จัดการ / Executive &amp; Service Manager</button>
+          <button class="btn btn-navy" onclick="HTH_APP.switchView('jobreport')">+ กรอก / New Job Report</button>
         </div>
       </header>
 
@@ -79,22 +79,22 @@
         <section id="view-hub" class="view-panel active">
           <div class="kpi-grid-4">
             <div class="kpi-card">
-              <div class="kpi-lbl">ฐานข้อมูลเครื่องในระบบ (14 คอลัมน์)</div>
+              <div class="kpi-lbl">ฐานข้อมูลเครื่องจักร / Master Serials (14 Col)</div>
               <div class="kpi-val" style="color:var(--primary);">28,111</div>
               <div class="kpi-sub">เชื่อมโยง Service • บัญชี • Sales &amp; Marketing</div>
             </div>
             <div class="kpi-card green">
-              <div class="kpi-lbl">ส่งมอบติดตั้งแล้ว (Sold / Delivered)</div>
+              <div class="kpi-lbl">ส่งมอบติดตั้งแล้ว / Sold &amp; Delivered</div>
               <div class="kpi-val" style="color:var(--green);">26,774</div>
               <div class="kpi-sub">95.24% ของฐานข้อมูลทั้งหมด</div>
             </div>
             <div class="kpi-card red">
-              <div class="kpi-lbl">รายการติด Hold / รอตรวจสภาพ QC</div>
+              <div class="kpi-lbl">รายการติด Hold &amp; QC / Hold Inspection</div>
               <div class="kpi-val" style="color:var(--red);">616</div>
               <div class="kpi-sub">แจ้งเตือนอัตโนมัติเมื่อสแกน S/N</div>
             </div>
             <div class="kpi-card amber">
-              <div class="kpi-lbl">สินค้ารอระบุ S/N (Incoming GIT)</div>
+              <div class="kpi-lbl">สินค้ารอระบุ S/N / Incoming GIT</div>
               <div class="kpi-val" style="color:var(--amber);">1,355</div>
               <div class="kpi-sub">ครอบคลุม 33 PO / 165 ล็อตย่อย</div>
             </div>
@@ -103,34 +103,34 @@
           <!-- 5-Stage End-to-End Service Workflow Bar -->
           <div class="card">
             <div class="card-hdr">
-              <span class="card-title">🧭 ผังขั้นตอนปฏิบัติงานแผนกบริการ (End-to-End Service Department Workflow)</span>
-              <span class="badge b-blue">คลิกแต่ละขั้นตอนเพื่อเปิดหน้างานทันที</span>
+              <span class="card-title">🧭 ผังขั้นตอนปฏิบัติงานแผนกบริการ / End-to-End Service Department Workflow (Bilingual TH/EN)</span>
+              <span class="badge b-blue">ทุกเอกสารรองรับ 2 ภาษา TH/EN ครบชุด</span>
             </div>
             <div class="wf-bar-5">
               <div class="wf-node" onclick="HTH_APP.switchView('intake')">
                 <div class="wf-node-step">Step 1 • Inbound Triage</div>
-                <div class="wf-node-title">📞 รับเรื่อง &amp; คัดแยกเคส</div>
-                <div class="wf-node-desc">แนะนำแก้ไขเบื้องต้น / เก็บ 5 ข้อมูลติดต่อ / ส่งต่อตัวแทนจำหน่าย</div>
+                <div class="wf-node-title">📞 รับเรื่อง / Intake &amp; Handover</div>
+                <div class="wf-node-desc">แนะนำแก้ไขเบื้องต้น / เก็บ 5 ข้อมูลติดต่อ / ส่งต่อดีลเลอร์ (TH/EN)</div>
               </div>
               <div class="wf-node" onclick="HTH_APP.switchView('quotation')">
                 <div class="wf-node-step">Step 2 • QT-1 &amp; Approval</div>
-                <div class="wf-node-title">💰 ใบเสนอราคารอบที่ 1</div>
-                <div class="wf-node-desc">อะไหล่ / PM / ค่าตรวจเช็ก • Manager อนุมัติ • แจ้งบัญชีวางบิล/ใบกำกับฯ</div>
+                <div class="wf-node-title">💰 ใบเสนอราคารอบ 1 / QT-1</div>
+                <div class="wf-node-desc">อะไหล่ / PM / Service Fee • Manager อนุมัติ • แจ้งบัญชีวางบิล/ใบกำกับฯ</div>
               </div>
               <div class="wf-node" onclick="HTH_APP.switchView('jobreport')">
-                <div class="wf-node-step">Step 3 • On-Site Classic Form</div>
-                <div class="wf-node-title">📋 Job Report (รูปแบบเดิม)</div>
-                <div class="wf-node-desc">ช่างกรอกหน้างาน • ลูกค้าเซ็น • พิมพ์ต้นฉบับ+สำเนา PDF • แชร์ LINE/Email/TG</div>
+                <div class="wf-node-step">Step 3 • Classic Single-Page</div>
+                <div class="wf-node-title">📋 ใบงานช่าง / Job Report</div>
+                <div class="wf-node-desc">กรอกหน้างาน • เซ็นชื่อ • พิมพ์ต้นฉบับ+สำเนา (TH/EN PDF) • แชร์ LINE/Email/TG</div>
               </div>
               <div class="wf-node" onclick="HTH_APP.switchView('quotation')">
                 <div class="wf-node-step">Step 4 • Linked QT-2</div>
-                <div class="wf-node-title">🔗 ใบเสนอราคารอบที่ 2</div>
+                <div class="wf-node-title">🔗 ใบเสนอราคารอบ 2 / QT-2</div>
                 <div class="wf-node-desc">ลิงก์จาก Job Report เดิม • อะไหล่ 1,2,3 + ส่วนลดอิสระ + Hotwork / Big Cleaning</div>
               </div>
               <div class="wf-node" onclick="HTH_APP.switchView('insp_pm')">
                 <div class="wf-node-step">Step 5 • Inspection / PM</div>
                 <div class="wf-node-title">📑 Inspection &amp; PM Report</div>
-                <div class="wf-node-desc">ดึงข้อมูลจาก Job Report มาสร้าง Inspection Report หรือ PM Report ตามลำดับ</div>
+                <div class="wf-node-desc">ดึงข้อมูลจาก Job Report มาสร้าง Inspection หรือ PM Report (TH/EN PDF)</div>
               </div>
             </div>
           </div>
@@ -139,63 +139,63 @@
             <div class="dept-card">
               <div>
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                  <strong style="font-size:14px;color:var(--navy);">📋 1. ปฏิบัติงานช่าง &amp; เอกสารหน้างาน (Service Team)</strong>
-                  <span class="badge b-green">Classic Single-Page</span>
+                  <strong style="font-size:13.5px;color:var(--navy);">📋 1. ปฏิบัติงานช่าง &amp; เอกสารหน้างาน / Field Service &amp; Job Report</strong>
+                  <span class="badge b-green">Bilingual TH/EN</span>
                 </div>
                 <p style="margin:0;color:var(--muted);line-height:1.5;">
-                  กรอก <strong>Job Report รูปแบบเดิม</strong> ในหน้าเดียว พร้อมลายเซ็นลูกค้าและช่าง พิมพ์ <strong>ต้นฉบับ + สำเนาลูกค้า (.pdf)</strong> แชร์เข้า LINE/Email/Telegram และกดส่งต่อข้อมูลไปสร้าง <strong>QT-2, Inspection Report หรือ PM Report</strong> ได้ในคลิกเดียว
+                  กรอก <strong>Job Report รูปแบบเดิม (2 ภาษา TH/EN)</strong> ในหน้าเดียว พร้อมลายเซ็นลูกค้าและช่าง พิมพ์ <strong>ต้นฉบับ + สำเนาลูกค้า (.pdf)</strong> แชร์เข้า LINE/Email/Telegram และส่งต่อไปสร้าง <strong>QT-2, Inspection Report หรือ PM Report</strong> ได้ทันที
                 </p>
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button class="btn btn-navy" onclick="HTH_APP.switchView('jobreport')">📋 เปิดหน้า Job Report</button>
-                <button class="btn btn-primary" onclick="HTH_APP.switchView('insp_pm')">📑 สร้าง Inspection / PM</button>
+                <button class="btn btn-navy" onclick="HTH_APP.switchView('jobreport')">📋 เปิด / Open Job Report</button>
+                <button class="btn btn-primary" onclick="HTH_APP.switchView('insp_pm')">📑 สร้าง / Create Insp &amp; PM</button>
               </div>
             </div>
 
             <div class="dept-card">
               <div>
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                  <strong style="font-size:14px;color:var(--navy);">💰 2. Service Admin &amp; เชื่อมโยงฝ่ายบัญชี (QT &amp; Accounting)</strong>
-                  <span class="badge b-amber">QT-1 / QT-2</span>
+                  <strong style="font-size:13.5px;color:var(--navy);">💰 2. Service Admin &amp; เชื่อมโยงฝ่ายบัญชี / QT &amp; Accounting Sync</strong>
+                  <span class="badge b-amber">QT-1 / QT-2 (TH/EN)</span>
                 </div>
                 <p style="margin:0;color:var(--muted);line-height:1.5;">
-                  รับเรื่องลูกค้า เก็บข้อมูลติดต่อ 5 รายการ ออกใบเสนอราคาอะไหล่/PM/ค่าตรวจเช็ก หรือ <strong>QT-2 (ส่วนลดอิสระรายบรรทัด + Hotwork/Big Cleaning)</strong> ขออนุมัติ Manager และส่งสถานะ <strong>ขอใบวางบิล / ออกใบกำกับภาษี</strong> ไปยังฝ่ายบัญชี
+                  รับเรื่องลูกค้า เก็บข้อมูลติดต่อ 5 รายการ ออกใบเสนอราคา 2 ภาษา TH/EN (อะไหล่ / PM / Service Fee / Hotwork / Big Cleaning พร้อมส่วนลดอิสระรายบรรทัด) ขออนุมัติ Manager และส่งสถานะ <strong>ใบวางบิล / ใบกำกับภาษี</strong> ไปยังฝ่ายบัญชี
                 </p>
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button class="btn btn-primary" onclick="HTH_APP.switchView('intake')">📞 รับเรื่อง &amp; ส่งต่อดีลเลอร์</button>
-                <button class="btn btn-amber" onclick="HTH_APP.switchView('quotation')">💰 สร้างใบเสนอราคา</button>
+                <button class="btn btn-primary" onclick="HTH_APP.switchView('intake')">📞 รับเรื่อง / Inbound Intake</button>
+                <button class="btn btn-amber" onclick="HTH_APP.switchView('quotation')">💰 สร้างใบเสนอราคา / Quotation</button>
               </div>
             </div>
 
             <div class="dept-card">
               <div>
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                  <strong style="font-size:14px;color:var(--navy);">💼 3. ฝ่ายขายและการตลาด (Sales &amp; Marketing 360°)</strong>
-                  <span class="badge b-blue">243 คู่ค้า</span>
+                  <strong style="font-size:13.5px;color:var(--navy);">💼 3. ฝ่ายขายและการตลาด / Sales &amp; Marketing 360°</strong>
+                  <span class="badge b-blue">243 Dealers</span>
                 </div>
                 <p style="margin:0;color:var(--muted);line-height:1.5;">
                   ค้นหาข้อมูลด้วย <strong>Serial Number และ Model</strong> เพื่อดูประวัติการซ่อม ใบเสนอราคา สถานะบัญชี และรายการเครื่องใกล้หมดประกัน 60 วัน สำหรับนำไปเสนอขายและทำแคมเปญการตลาด
                 </p>
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button class="btn btn-primary" onclick="HTH_APP.switchView('service')">🔍 ค้นหา S/N 360°</button>
-                <button class="btn" onclick="HTH_APP.switchView('sales')">🏢 ทะเบียนดีลเลอร์ &amp; PO</button>
+                <button class="btn btn-primary" onclick="HTH_APP.switchView('service')">🔍 ค้นหา / S/N 360° Lookup</button>
+                <button class="btn" onclick="HTH_APP.switchView('sales')">🏢 ดีลเลอร์ &amp; PO / Dealers &amp; PO</button>
               </div>
             </div>
 
             <div class="dept-card">
               <div>
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                  <strong style="font-size:14px;color:var(--navy);">📦 4. แผนกคลังสินค้า &amp; จัดซื้อ (Warehouse &amp; GIT)</strong>
-                  <span class="badge b-amber">1,355 รอ S/N</span>
+                  <strong style="font-size:13.5px;color:var(--navy);">📦 4. แผนกคลังสินค้า &amp; จัดซื้อ / Warehouse &amp; GIT</strong>
+                  <span class="badge b-amber">1,355 Pending S/N</span>
                 </div>
                 <p style="margin:0;color:var(--muted);line-height:1.5;">
                   ตรวจสอบสถานะความพร้อมส่ง 3 ระดับของสินค้า 582 รุ่น รายการสินค้ารอระบุ S/N (GIT 1,355 รายการ) และเครื่องติดสถานะ Hold / QC 616 รายการ
                 </p>
               </div>
               <div>
-                <button class="btn btn-amber" onclick="HTH_APP.switchView('warehouse')">เปิดหน้างานคลัง &amp; GIT</button>
+                <button class="btn btn-amber" onclick="HTH_APP.switchView('warehouse')">เปิดหน้างานคลัง / Open Warehouse</button>
               </div>
             </div>
           </div>
@@ -207,83 +207,82 @@
         <section id="view-intake" class="view-panel">
           <div class="card">
             <div class="card-hdr">
-              <span class="card-title">📞 1. รับเรื่องลูกค้า &amp; คัดแยกเส้นทางบริการ (Inbound Intake &amp; Guided Triage)</span>
-              <span class="badge b-blue">โทร 02-005-9980 • LINE @hoshizakithailand • info@hoshizaki.co.th</span>
+              <span class="card-title">📞 1. รับเรื่องลูกค้า &amp; คัดแยกเส้นทางบริการ / Inbound Intake &amp; Dealer Handover (TH/EN)</span>
+              <span class="badge b-blue">Tel: 02-005-9980 • LINE: @hoshizakithailand • Email: info@hoshizaki.co.th</span>
             </div>
 
             <div class="form-grid-3" style="margin-bottom:10px;">
-              <div><label class="field-lbl">เลขที่เคส (Ticket ID):</label><input type="text" id="tkId" readonly /></div>
+              <div><label class="field-lbl">เลขที่เคส / Ticket ID:</label><input type="text" id="tkId" readonly /></div>
               <div>
-                <label class="field-lbl">ช่องทางที่ลูกค้าติดต่อ:</label>
+                <label class="field-lbl">ช่องทางที่ติดต่อ / Contact Channel:</label>
                 <select id="tkChannel">
                   <option value="LINE OA (@hoshizakithailand)">LINE OA (@hoshizakithailand)</option>
-                  <option value="โทรศัพท์ (02-005-9980)">โทรศัพท์ (02-005-9980)</option>
-                  <option value="อีเมล (info@hoshizaki.co.th)">อีเมล (info@hoshizaki.co.th)</option>
-                  <option value="ตัวแทนจำหน่ายแจ้งเรื่อง">ตัวแทนจำหน่ายแจ้งเรื่อง</option>
+                  <option value="โทรศัพท์ / Telephone (02-005-9980)">โทรศัพท์ / Telephone (02-005-9980)</option>
+                  <option value="อีเมล / Email (info@hoshizaki.co.th)">อีเมล / Email (info@hoshizaki.co.th)</option>
+                  <option value="ตัวแทนจำหน่ายแจ้งเรื่อง / Authorized Dealer">ตัวแทนจำหน่ายแจ้งเรื่อง / Authorized Dealer</option>
                 </select>
               </div>
               <div>
-                <label class="field-lbl">ประเภทความต้องการ:</label>
+                <label class="field-lbl">ประเภทความต้องการ / Request Type:</label>
                 <select id="tkServiceType">
-                  <option value="แจ้งซ่อม / ขอช่างเข้าตรวจสอบ">แจ้งซ่อม / ขอช่างเข้าตรวจสอบ</option>
-                  <option value="สั่งซื้ออะไหล่ (Spare Parts)">สั่งซื้ออะไหล่ (Spare Parts)</option>
-                  <option value="งานบำรุงรักษา / Big Cleaning (PM)">งานบำรุงรักษา / Big Cleaning (PM)</option>
-                  <option value="ดีลเลอร์ขอทีมช่าง HTH เข้าตรวจเช็ก (Service Fee)">ดีลเลอร์ขอทีมช่าง HTH เข้าตรวจเช็ก (Service Fee)</option>
+                  <option value="แจ้งซ่อม / ขอช่างเข้าตรวจสอบ (On-Site Service Request)">แจ้งซ่อม / ขอช่างเข้าตรวจสอบ (On-Site Service Request)</option>
+                  <option value="สั่งซื้ออะไหล่ (Spare Parts Order)">สั่งซื้ออะไหล่ (Spare Parts Order)</option>
+                  <option value="งานบำรุงรักษา / Big Cleaning (PM & Cleaning)">งานบำรุงรักษา / Big Cleaning (PM &amp; Cleaning)</option>
+                  <option value="ดีลเลอร์ขอทีมช่าง HTH เข้าตรวจเช็ก (Service Fee for Check Machine)">ดีลเลอร์ขอทีมช่าง HTH เข้าตรวจเช็ก (Service Fee for Check Machine)</option>
                 </select>
               </div>
             </div>
 
             <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
-              <input type="text" id="tkSnInput" placeholder="ระบุ S/N เครื่องเพื่อดึงรุ่นและตัวแทนจำหน่ายอัตโนมัติ (เช่น R01962A, L01245G)..." style="flex:1;min-width:240px;" onkeydown="if(event.key==='Enter') HTH_WORKFLOW.lookupSerialForIntake()" />
-              <button class="btn btn-primary" onclick="HTH_WORKFLOW.lookupSerialForIntake()">🔍 ตรวจสอบ S/N &amp; ดีลเลอร์</button>
+              <input type="text" id="tkSnInput" placeholder="ระบุ S/N เครื่องเพื่อดึงรุ่นและตัวแทนจำหน่าย / Enter Serial No. (e.g. R01962A, L01245G)..." style="flex:1;min-width:240px;" onkeydown="if(event.key==='Enter') HTH_WORKFLOW.lookupSerialForIntake()" />
+              <button class="btn btn-primary" onclick="HTH_WORKFLOW.lookupSerialForIntake()">🔍 ตรวจสอบ / Lookup S/N</button>
             </div>
 
             <div class="form-grid-3" style="margin-bottom:10px;">
-              <div><label class="field-lbl">รุ่นเครื่อง (Model):</label><input type="text" id="tkModel" placeholder="เช่น IM-100CNE" /></div>
-              <div><label class="field-lbl">ตัวแทนจำหน่ายผู้ดูแล (Dealer):</label><input type="text" id="tkDealer" placeholder="ระบบดึงอัตโนมัติจาก S/N" /></div>
-              <div><label class="field-lbl">ชื่อร้าน / บริษัทลูกค้า:</label><input type="text" id="tkCompany" placeholder="ชื่อร้านค้าหรือบริษัท" /></div>
+              <div><label class="field-lbl">รุ่นเครื่อง / Model:</label><input type="text" id="tkModel" placeholder="e.g. IM-100CNE" /></div>
+              <div><label class="field-lbl">ตัวแทนจำหน่ายผู้ดูแล / Authorized Dealer:</label><input type="text" id="tkDealer" placeholder="Auto-filled from S/N" /></div>
+              <div><label class="field-lbl">ชื่อร้าน / บริษัทลูกค้า / Customer Company:</label><input type="text" id="tkCompany" placeholder="Company / Shop Name" /></div>
             </div>
 
             <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:10px;margin-bottom:10px;">
-              <div style="font-weight:700;color:var(--navy);margin-bottom:6px;">📝 ข้อมูลติดต่อและออกใบเสนอราคา 5 รายการ (กรณีแก้ไขเบื้องต้นไม่ได้ / ต้องการช่างเข้าตรวจ)</div>
+              <div style="font-weight:700;color:var(--navy);margin-bottom:6px;">📝 ข้อมูลติดต่อและออกใบเสนอราคา 5 รายการ / 5 Mandatory Customer &amp; Billing Details</div>
               <div class="form-grid-3" style="margin-bottom:8px;">
-                <div><label class="field-lbl">1. ชื่อผู้ติดต่อ (Contact Name):</label><input type="text" id="tkContactName" placeholder="ชื่อ-นามสกุลผู้ติดต่อ" /></div>
-                <div><label class="field-lbl">2. เบอร์ติดต่อ (Phone):</label><input type="text" id="tkPhone" placeholder="08x-xxx-xxxx" /></div>
-                <div><label class="field-lbl">3. อีเมล (Email):</label><input type="email" id="tkEmail" placeholder="customer@email.com" /></div>
+                <div><label class="field-lbl">1. ชื่อผู้ติดต่อ / Contact Name:</label><input type="text" id="tkContactName" placeholder="Full Name" /></div>
+                <div><label class="field-lbl">2. เบอร์ติดต่อ / Phone Number:</label><input type="text" id="tkPhone" placeholder="08x-xxx-xxxx" /></div>
+                <div><label class="field-lbl">3. อีเมล / Email Address:</label><input type="email" id="tkEmail" placeholder="customer@email.com" /></div>
               </div>
               <div class="form-grid">
-                <div><label class="field-lbl">4. Location สถานที่อาคาร/ร้านบน Google Maps:</label><input type="text" id="tkMapUrl" placeholder="วางลิงก์ Google Maps หรือชื่ออาคาร/สาขา..." /></div>
-                <div><label class="field-lbl">5. ข้อมูลในการออกใบเสนอราคา / ใบกำกับภาษี:</label><input type="text" id="tkBillingInfo" placeholder="ชื่อบริษัท, เลขผู้เสียภาษี 13 หลัก, ที่อยู่..." /></div>
+                <div><label class="field-lbl">4. พิกัดสถานที่อาคาร/ร้าน / Google Maps Location:</label><input type="text" id="tkMapUrl" placeholder="Google Maps URL or Building / Branch Name..." /></div>
+                <div><label class="field-lbl">5. ข้อมูลออกใบเสนอราคาและใบกำกับภาษี / Billing &amp; Tax Info:</label><input type="text" id="tkBillingInfo" placeholder="Company Name, Tax ID (13 digits), Address..." /></div>
               </div>
             </div>
 
             <div class="form-grid" style="margin-bottom:10px;">
-              <div><label class="field-lbl">อาการเสีย / รายละเอียดที่ลูกค้าแจ้ง:</label><textarea id="tkSymptom" rows="2" placeholder="ระบุอาการเครื่องหรือรายการอะไหล่ที่สอบถาม..."></textarea></div>
-              <div><label class="field-lbl">ผลการแนะนำแก้ไขเบื้องต้น (Remote Triage Note):</label><textarea id="tkTriageNote" rows="2" placeholder="เช่น แนะนำล้างฟิลเตอร์/เช็กวาล์วน้ำ/รีเซ็ตเบรกเกอร์..."></textarea></div>
+              <div><label class="field-lbl">อาการเสีย / รายละเอียดที่ลูกค้าแจ้ง / Reported Symptom:</label><textarea id="tkSymptom" rows="2" placeholder="Describe issue or requested parts..."></textarea></div>
+              <div><label class="field-lbl">ผลการแนะนำแก้ไขเบื้องต้น / Remote Triage Note:</label><textarea id="tkTriageNote" rows="2" placeholder="Remote troubleshooting steps advised..."></textarea></div>
             </div>
 
-            <!-- Action Routing Buttons -->
             <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
-              <button class="btn btn-green" onclick="HTH_WORKFLOW.saveInboundTicket('CLOSED_REMOTE')">✅ แนะนำแก้ไขได้ — จบเคส &amp; บันทึกประวัติ</button>
-              <button class="btn btn-primary" onclick="HTH_WORKFLOW.saveInboundTicket('DEALER_HANDOVER')">🤝 ส่งต่อตัวแทนจำหน่าย + คัดลอกข้อความแจ้งลูกค้า</button>
-              <button class="btn btn-amber" onclick="HTH_WORKFLOW.saveInboundTicket('TO_QT1')">💰 ออกใบเสนอราคารอบที่ 1 (QT-1)</button>
-              <button class="btn btn-navy" onclick="HTH_WORKFLOW.saveInboundTicket('TO_JOB_REPORT')">📋 เปิด Job Report ส่งทีมช่าง</button>
+              <button class="btn btn-green" onclick="HTH_WORKFLOW.saveInboundTicket('CLOSED_REMOTE')">✅ แนะนำแก้ไขได้ / Close Remote Case</button>
+              <button class="btn btn-primary" onclick="HTH_WORKFLOW.saveInboundTicket('DEALER_HANDOVER')">🤝 ส่งต่อดีลเลอร์ + คัดลอกข้อความ / Dealer Handover (TH/EN)</button>
+              <button class="btn btn-amber" onclick="HTH_WORKFLOW.saveInboundTicket('TO_QT1')">💰 ออกใบเสนอราคารอบ 1 / Create QT-1</button>
+              <button class="btn btn-navy" onclick="HTH_WORKFLOW.saveInboundTicket('TO_JOB_REPORT')">📋 เปิดใบงานช่าง / Open Job Report</button>
             </div>
 
             <div>
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-                <label class="field-lbl">📨 ข้อความมาตรฐานสำหรับส่งต่อดีลเลอร์ &amp; แจ้งช่องทางติดต่อ Hoshizaki Thailand ให้ลูกค้า:</label>
-                <button class="btn" style="padding:2px 8px;font-size:11px;" onclick="HTH_WORKFLOW.previewAndCopyHandover()">📋 สร้าง &amp; คัดลอกข้อความ</button>
+                <label class="field-lbl">📨 ข้อความมาตรฐาน 2 ภาษา (TH/EN) สำหรับส่งต่อดีลเลอร์ &amp; แจ้งช่องทางติดต่อ Hoshizaki Thailand:</label>
+                <button class="btn" style="padding:2px 8px;font-size:11px;" onclick="HTH_WORKFLOW.previewAndCopyHandover()">📋 สร้าง &amp; คัดลอก / Generate &amp; Copy</button>
               </div>
-              <textarea id="tkHandoverPreview" rows="5" readonly style="background:#f8fafc;font-size:11.5px;"></textarea>
+              <textarea id="tkHandoverPreview" rows="6" readonly style="background:#f8fafc;font-size:11.5px;"></textarea>
             </div>
           </div>
 
           <div class="card">
-            <div class="card-hdr"><span class="card-title">🗂️ ประวัติการรับเรื่อง &amp; คัดแยกเคสล่าสุด (Inbound Service Log)</span></div>
+            <div class="card-hdr"><span class="card-title">🗂️ ประวัติการรับเรื่อง &amp; คัดแยกเคส / Inbound Service Log</span></div>
             <div class="tbl-wrap">
               <table>
-                <thead><tr><th>Ticket ID</th><th>S/N &amp; รุ่นเครื่อง</th><th>ผู้ติดต่อ &amp; ดีลเลอร์</th><th>ประเภทงาน</th><th>ผลการคัดแยก</th><th>ดำเนินการต่อ</th></tr></thead>
+                <thead><tr><th>เลขที่เคส / Ticket ID</th><th>S/N &amp; รุ่น / Model</th><th>ผู้ติดต่อ &amp; ดีลเลอร์ / Contact &amp; Dealer</th><th>ประเภทงาน / Type</th><th>สถานะ / Outcome</th><th>ดำเนินการต่อ / Next Action</th></tr></thead>
                 <tbody id="tkHistoryBody"></tbody>
               </table>
             </div>
@@ -296,78 +295,76 @@
         <section id="view-quotation" class="view-panel">
           <div class="card">
             <div class="card-hdr">
-              <span class="card-title">💰 สร้างใบเสนอราคาบริการ &amp; อะไหล่ (Quotation Round 1 &amp; Linked Round 2)</span>
+              <span class="card-title">💰 สร้างใบเสนอราคา 2 ภาษา (TH/EN) / Service &amp; Parts Quotation (QT-1 &amp; Linked QT-2)</span>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button class="btn" onclick="HTH_WORKFLOW.resetQuotationForm('QT-1')">+ ใบใหม่ QT-1</button>
-                <button class="btn btn-purple" onclick="HTH_WORKFLOW.resetQuotationForm('QT-2')">+ ใบใหม่ QT-2</button>
-                <button class="btn btn-green" onclick="HTH_WORKFLOW.approveQuotationByManager()">👑 Service Manager อนุมัติ</button>
-                <button class="btn btn-primary" onclick="HTH_WORKFLOW.saveQuotation()">💾 บันทึกใบเสนอราคา</button>
-                <button class="btn btn-navy" onclick="HTH_WORKFLOW.printQuotationA4()">🖨️ พิมพ์ / บันทึก PDF</button>
+                <button class="btn" onclick="HTH_WORKFLOW.resetQuotationForm('QT-1')">+ ใบใหม่ / New QT-1</button>
+                <button class="btn btn-purple" onclick="HTH_WORKFLOW.resetQuotationForm('QT-2')">+ ใบใหม่ / New QT-2</button>
+                <button class="btn btn-green" onclick="HTH_WORKFLOW.approveQuotationByManager()">👑 Manager อนุมัติ / Approve</button>
+                <button class="btn btn-primary" onclick="HTH_WORKFLOW.saveQuotation()">💾 บันทึก / Save QT</button>
+                <button class="btn btn-navy" onclick="HTH_WORKFLOW.printQuotationA4()">🖨️ พิมพ์ A4 (TH/EN) / Print PDF</button>
               </div>
             </div>
 
             <div class="form-grid-4" style="margin-bottom:8px;">
               <div>
-                <label class="field-lbl">รอบใบเสนอราคา:</label>
+                <label class="field-lbl">รอบใบเสนอราคา / Quotation Round:</label>
                 <select id="qtRound">
-                  <option value="QT-1">QT-1 (รอบที่ 1: อะไหล่ / PM / ค่าตรวจเช็ก)</option>
+                  <option value="QT-1">QT-1 (รอบที่ 1: อะไหล่ / PM / Service Fee)</option>
                   <option value="QT-2">QT-2 (รอบที่ 2: ลิงก์จาก Job Report + งานเพิ่ม)</option>
                 </select>
               </div>
-              <div><label class="field-lbl">เลขที่ใบเสนอราคา (QT No.):</label><input type="text" id="qtNumber" /></div>
-              <div><label class="field-lbl">วันที่ออกเอกสาร:</label><input type="date" id="qtDate" /></div>
-              <div><label class="field-lbl">อ้างอิง Ticket / Job Report เดิม:</label><input type="text" id="qtRefDoc" placeholder="เช่น JOB-20261214-xxx" /></div>
+              <div><label class="field-lbl">เลขที่ใบเสนอราคา / Quotation No.:</label><input type="text" id="qtNumber" /></div>
+              <div><label class="field-lbl">วันที่ออกเอกสาร / Date:</label><input type="date" id="qtDate" /></div>
+              <div><label class="field-lbl">อ้างอิงเอกสารเดิม / Ref. Ticket or Job No.:</label><input type="text" id="qtRefDoc" placeholder="e.g. JOB-20261214-xxx" /></div>
             </div>
 
             <div class="form-grid-4" style="margin-bottom:8px;">
-              <div><label class="field-lbl">Serial Number (S/N):</label><input type="text" id="qtSn" placeholder="ระบุ S/N" /></div>
-              <div><label class="field-lbl">รุ่นเครื่อง (Model):</label><input type="text" id="qtModel" placeholder="ระบุ Model" /></div>
-              <div><label class="field-lbl">ตัวแทนจำหน่าย (Dealer):</label><input type="text" id="qtDealer" placeholder="ชื่อตัวแทนจำหน่าย" /></div>
+              <div><label class="field-lbl">หมายเลขเครื่อง / Serial Number:</label><input type="text" id="qtSn" placeholder="Serial No." /></div>
+              <div><label class="field-lbl">รุ่นเครื่อง / Model:</label><input type="text" id="qtModel" placeholder="Model" /></div>
+              <div><label class="field-lbl">ตัวแทนจำหน่าย / Authorized Dealer:</label><input type="text" id="qtDealer" placeholder="Dealer Name" /></div>
               <div>
-                <label class="field-lbl">เกณฑ์ส่วนลดอ้างอิง (Dealer / Volume Tier):</label>
+                <label class="field-lbl">เกณฑ์ส่วนลดอ้างอิง / Discount Tier:</label>
                 <select id="qtDealerTier">
-                  <option value="Standard Dealer / End-User">Standard Dealer / End-User</option>
-                  <option value="Authorized Partner Dealer (ส่วนลดตัวแทน)">Authorized Partner Dealer (ส่วนลดตัวแทน)</option>
-                  <option value="Volume / Key Account Order">Volume / Key Account Order</option>
+                  <option value="Standard Dealer / End-User (ราคามาตรฐาน)">Standard Dealer / End-User (ราคามาตรฐาน)</option>
+                  <option value="Authorized Partner Dealer (ส่วนลดตัวแทนจำหน่าย)">Authorized Partner Dealer (ส่วนลดตัวแทนจำหน่าย)</option>
+                  <option value="Volume / Key Account Order (ส่วนลดตามยอดสั่งซื้อ)">Volume / Key Account Order (ส่วนลดตามยอดสั่งซื้อ)</option>
                 </select>
               </div>
             </div>
 
             <div class="form-grid-3" style="margin-bottom:8px;">
-              <div><label class="field-lbl">ชื่อลูกค้า / บริษัทผู้รับใบเสนอราคา:</label><input type="text" id="qtCustomer" /></div>
-              <div><label class="field-lbl">ผู้ติดต่อ &amp; เบอร์โทร/อีเมล:</label><input type="text" id="qtContact" /></div>
-              <div><label class="field-lbl">ข้อมูลออกใบวางบิล / ใบกำกับภาษี:</label><input type="text" id="qtBilling" /></div>
+              <div><label class="field-lbl">ชื่อลูกค้า / บริษัท / Customer Name:</label><input type="text" id="qtCustomer" /></div>
+              <div><label class="field-lbl">ผู้ติดต่อ &amp; โทร/อีเมล / Contact Info:</label><input type="text" id="qtContact" /></div>
+              <div><label class="field-lbl">ที่อยู่ออกใบวางบิล / ใบกำกับภาษี / Billing Info:</label><input type="text" id="qtBilling" /></div>
             </div>
 
             <div style="margin-bottom:10px;">
-              <label class="field-lbl">รายละเอียดรายงาน / ขอบเขตงานเพิ่มเติม (ดึงจาก Job Report หรือระบุเพิ่ม):</label>
+              <label class="field-lbl">รายละเอียดรายงาน / ขอบเขตงานเพิ่มเติม / Linked Report &amp; Additional Work Scope:</label>
               <textarea id="qtReportNote" rows="2" placeholder="ระบุรายงานผลการตรวจเช็ก รายการอะไหล่ที่ต้องเปลี่ยน หรือขอบเขตงานระบบทำความเย็น / Hotwork / Big Cleaning..."></textarea>
             </div>
 
-            <!-- Add Items & Preset Work Bar -->
             <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:8px;margin-bottom:8px;">
               <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-                <input type="text" id="qtPartSearchInput" placeholder="ค้นหารหัสอะไหล่ / ชื่ออะไหล่เพื่อเพิ่มรายการ..." style="flex:1;min-width:210px;" oninput="HTH_WORKFLOW.searchPartsForQt()" />
-                <button class="btn btn-primary" onclick="HTH_WORKFLOW.addPresetWorkLine('BLANK')">+ เพิ่มรายการอะไหล่ 1,2,3</button>
+                <input type="text" id="qtPartSearchInput" placeholder="ค้นหารหัสอะไหล่ / Search Spare Parts..." style="flex:1;min-width:210px;" oninput="HTH_WORKFLOW.searchPartsForQt()" />
+                <button class="btn btn-primary" onclick="HTH_WORKFLOW.addPresetWorkLine('BLANK')">+ เพิ่มรายการ / Add Part 1,2,3</button>
                 <button class="btn btn-amber" onclick="HTH_WORKFLOW.addPresetWorkLine('HOTWORK')">+ งานระบบทำความเย็น / Hotwork</button>
-                <button class="btn btn-green" onclick="HTH_WORKFLOW.addPresetWorkLine('BIGCLEAN')">+ งานล้าง Big Cleaning</button>
-                <button class="btn" onclick="HTH_WORKFLOW.addPresetWorkLine('CHECKFEE')">+ ค่าบริการตรวจเช็กเครื่อง</button>
+                <button class="btn btn-green" onclick="HTH_WORKFLOW.addPresetWorkLine('BIGCLEAN')">+ งานล้าง / Big Cleaning</button>
+                <button class="btn" onclick="HTH_WORKFLOW.addPresetWorkLine('CHECKFEE')">+ ค่าตรวจเช็ก / Check Fee</button>
               </div>
               <div id="qtPartQuickResults" style="margin-top:4px;"></div>
             </div>
 
-            <!-- Line Items Table with Independent Line-Item Discount -->
             <div class="tbl-wrap" style="margin-bottom:10px;">
               <table>
                 <thead>
                   <tr>
                     <th style="width:40px;text-align:center;">#</th>
-                    <th style="width:120px;">รหัสสินค้า/งาน</th>
-                    <th>รายละเอียดรายการ (อะไหล่ / Hotwork / Big Cleaning)</th>
-                    <th style="width:70px;">จำนวน</th>
-                    <th style="width:105px;text-align:right;">ราคา/หน่วย (฿)</th>
-                    <th style="width:135px;">ส่วนลดอิสระ (% / ฿)</th>
-                    <th style="width:115px;text-align:right;">ยอดสุทธิ (฿)</th>
+                    <th style="width:120px;">รหัส / Code</th>
+                    <th>รายละเอียดรายการ (TH/EN) / Description</th>
+                    <th style="width:70px;">จำนวน / Qty</th>
+                    <th style="width:105px;text-align:right;">ราคา/หน่วย / Price</th>
+                    <th style="width:135px;">ส่วนลดอิสระ / Discount</th>
+                    <th style="width:115px;text-align:right;">ยอดสุทธิ / Net (฿)</th>
                     <th style="width:45px;">ลบ</th>
                   </tr>
                 </thead>
@@ -375,48 +372,47 @@
               </table>
             </div>
 
-            <!-- Manager Approval + Accounting Handover + Summary -->
             <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start;">
               <div style="flex:1;min-width:290px;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:10px;">
-                <div style="font-weight:700;color:#92400e;margin-bottom:6px;">🔐 สถานะอนุมัติ &amp; เชื่อมโยงฝ่ายบัญชี (Approval &amp; Accounting Sync)</div>
+                <div style="font-weight:700;color:#92400e;margin-bottom:6px;">🔐 สถานะอนุมัติ &amp; เชื่อมโยงฝ่ายบัญชี / Manager Approval &amp; Accounting Sync</div>
                 <div class="form-grid" style="margin-bottom:8px;">
                   <div>
-                    <label class="field-lbl">สถานะใบเสนอราคา:</label>
+                    <label class="field-lbl">สถานะใบเสนอราคา / Quotation Status:</label>
                     <select id="qtStatus">
-                      <option value="PENDING_MANAGER_APPROVAL">รออนุมัติจาก Service Manager</option>
-                      <option value="APPROVED_BY_MANAGER">อนุมัติแล้ว (Approved by Service Manager)</option>
-                      <option value="SENT_TO_CUSTOMER">ส่งให้ลูกค้า / ดีลเลอร์แล้ว</option>
+                      <option value="PENDING_MANAGER_APPROVAL">รออนุมัติ / Pending Manager Approval</option>
+                      <option value="APPROVED_BY_MANAGER">อนุมัติแล้ว / Approved by Service Manager</option>
+                      <option value="SENT_TO_CUSTOMER">ส่งลูกค้าแล้ว / Sent to Customer &amp; Dealer</option>
                     </select>
                   </div>
-                  <div><label class="field-lbl">ผู้อนุมัติ (Service Manager):</label><input type="text" id="qtManagerName" placeholder="กดปุ่ม Service Manager อนุมัติ" /></div>
+                  <div><label class="field-lbl">ผู้อนุมัติ / Approved By (Manager):</label><input type="text" id="qtManagerName" placeholder="Click Manager Approve button" /></div>
                 </div>
                 <div class="form-grid">
                   <div>
-                    <label style="font-weight:700;font-size:11.5px;"><input type="checkbox" id="qtBillingNoteReq" /> 📄 ลูกค้าขอใบวางบิล (แจ้งฝ่ายบัญชี)</label>
-                    <input type="text" id="qtBillingNoteNo" placeholder="เลขที่ใบวางบิล (เช่น BN-2026-xxx)" style="margin-top:4px;" />
+                    <label style="font-weight:700;font-size:11.5px;"><input type="checkbox" id="qtBillingNoteReq" /> 📄 ขอใบวางบิล / Billing Note Requested</label>
+                    <input type="text" id="qtBillingNoteNo" placeholder="เลขที่ใบวางบิล / Billing Note No. (BN-...)" style="margin-top:4px;" />
                   </div>
                   <div>
-                    <label style="font-weight:700;font-size:11.5px;color:#15803d;"><input type="checkbox" id="qtPaymentConfirmed" /> 🧾 ชำระเงินแล้ว (แจ้งบัญชีออกใบกำกับภาษี)</label>
-                    <input type="text" id="qtTaxInvoiceNo" placeholder="เลขที่ใบเสร็จ/ใบกำกับภาษี (INV-...)" style="margin-top:4px;" />
+                    <label style="font-weight:700;font-size:11.5px;color:#15803d;"><input type="checkbox" id="qtPaymentConfirmed" /> 🧾 ชำระเงินแล้ว / Paid (Issue Tax Invoice)</label>
+                    <input type="text" id="qtTaxInvoiceNo" placeholder="เลขที่ใบกำกับภาษี / Tax Invoice No. (INV-...)" style="margin-top:4px;" />
                   </div>
                 </div>
               </div>
 
               <div class="qt-summary-box">
-                <div class="qt-sum-row"><span>รวมเป็นเงินก่อนส่วนลด:</span><strong id="qtGrossSum">0.00 ฿</strong></div>
-                <div class="qt-sum-row"><span>หักส่วนลดรวมทุกรายการ:</span><strong id="qtDiscSum" style="color:var(--red);">-0.00 ฿</strong></div>
-                <div class="qt-sum-row"><span>ยอดเงินหลังหักส่วนลด:</span><strong id="qtBeforeVat">0.00 ฿</strong></div>
-                <div class="qt-sum-row"><span>ภาษีมูลค่าเพิ่ม 7% (VAT):</span><strong id="qtVatAmt">0.00 ฿</strong></div>
-                <div class="qt-sum-row grand"><span>ยอดสุทธิรวมทั้งสิ้น:</span><span id="qtGrandTotal">0.00 ฿</span></div>
+                <div class="qt-sum-row"><span>รวมก่อนส่วนลด / Gross Subtotal:</span><strong id="qtGrossSum">0.00 ฿</strong></div>
+                <div class="qt-sum-row"><span>หักส่วนลดรวม / Total Discount:</span><strong id="qtDiscSum" style="color:var(--red);">-0.00 ฿</strong></div>
+                <div class="qt-sum-row"><span>ยอดก่อนภาษี / Net Before VAT:</span><strong id="qtBeforeVat">0.00 ฿</strong></div>
+                <div class="qt-sum-row"><span>ภาษีมูลค่าเพิ่ม 7% / VAT 7%:</span><strong id="qtVatAmt">0.00 ฿</strong></div>
+                <div class="qt-sum-row grand"><span>ยอดสุทธิรวม / Grand Total:</span><span id="qtGrandTotal">0.00 ฿</span></div>
               </div>
             </div>
           </div>
 
           <div class="card">
-            <div class="card-hdr"><span class="card-title">📑 ทะเบียนใบเสนอราคา &amp; สถานะบัญชี (Quotation &amp; Accounting Register)</span></div>
+            <div class="card-hdr"><span class="card-title">📑 ทะเบียนใบเสนอราคา &amp; สถานะบัญชี / Quotation &amp; Accounting Register</span></div>
             <div class="tbl-wrap">
               <table>
-                <thead><tr><th>เลขที่ QT &amp; อ้างอิง</th><th>S/N • รุ่น • ลูกค้า</th><th style="text-align:right;">ยอดสุทธิ</th><th>สถานะอนุมัติ</th><th>สถานะบัญชี (วางบิล/ใบกำกับฯ)</th><th>จัดการ</th></tr></thead>
+                <thead><tr><th>เลขที่ QT &amp; อ้างอิง / QT &amp; Ref</th><th>S/N • รุ่น • ลูกค้า / Machine &amp; Customer</th><th style="text-align:right;">ยอดสุทธิ / Total</th><th>สถานะอนุมัติ / Approval</th><th>สถานะบัญชี / Accounting</th><th>จัดการ / Action</th></tr></thead>
                 <tbody id="qtHistoryBody"></tbody>
               </table>
             </div>
@@ -429,121 +425,119 @@
         <section id="view-jobreport" class="view-panel">
           <div class="card">
             <div class="card-hdr">
-              <span class="card-title">📋 3. ใบรายงานการบริการ (Job Report รูปแบบเดิม — กรอกหน้าเดียวจบ)</span>
+              <span class="card-title">📋 3. ใบรายงานการบริการ (2 ภาษา TH/EN) / Field Service Job Report (Classic Single-Page)</span>
               <div style="display:flex;gap:5px;flex-wrap:wrap;">
-                <button class="btn" onclick="HTH_JOB.resetJobReportForm()">+ ใบงานใหม่</button>
-                <button class="btn btn-green" onclick="HTH_JOB.saveJobReport('SAVE_ONLY')">💾 บันทึก &amp; ส่งเข้า Service Admin</button>
-                <button class="btn btn-navy" onclick="HTH_JOB.printDualCopyJobReport()">🖨️ พิมพ์ต้นฉบับ + สำเนาลูกค้า (.pdf)</button>
+                <button class="btn" onclick="HTH_JOB.resetJobReportForm()">+ ใบใหม่ / New</button>
+                <button class="btn btn-green" onclick="HTH_JOB.saveJobReport('SAVE_ONLY')">💾 บันทึก / Save to Admin</button>
+                <button class="btn btn-navy" onclick="HTH_JOB.printDualCopyJobReport()">🖨️ พิมพ์ต้นฉบับ+สำเนา (TH/EN PDF)</button>
               </div>
             </div>
 
-            <!-- Share & Next-Step Workflow Chaining Toolbar -->
             <div style="background:#eff6ff;border:1px solid #93c5fd;border-radius:8px;padding:8px 10px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
               <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
-                <strong style="font-size:11.5px;color:var(--navy);">📤 แชร์ให้ลูกค้า/ส่วนกลาง:</strong>
+                <strong style="font-size:11.5px;color:var(--navy);">📤 แชร์ / Share (TH/EN):</strong>
                 <button class="btn" style="padding:4px 8px;font-size:11.5px;" onclick="HTH_JOB.shareJobSummary('LINE')">💬 LINE</button>
                 <button class="btn" style="padding:4px 8px;font-size:11.5px;" onclick="HTH_JOB.shareJobSummary('EMAIL')">✉️ Email</button>
                 <button class="btn" style="padding:4px 8px;font-size:11.5px;" onclick="HTH_JOB.shareJobSummary('TELEGRAM')">✈️ Telegram</button>
               </div>
               <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
-                <strong style="font-size:11.5px;color:var(--navy);">🔗 ส่งต่อจาก Job Report นี้:</strong>
-                <button class="btn btn-purple" style="padding:4px 9px;font-size:11.5px;" onclick="HTH_JOB.saveJobReport('LINK_QT2')">➡️ ออกใบเสนอราคารอบ 2 (QT-2)</button>
-                <button class="btn btn-primary" style="padding:4px 9px;font-size:11.5px;" onclick="HTH_JOB.saveJobReport('TO_INSPECTION')">📋 สร้าง Inspection Report</button>
-                <button class="btn btn-green" style="padding:4px 9px;font-size:11.5px;" onclick="HTH_JOB.saveJobReport('TO_PM')">✨ สร้าง PM Report</button>
+                <strong style="font-size:11.5px;color:var(--navy);">🔗 ส่งต่อ / Forward Doc:</strong>
+                <button class="btn btn-purple" style="padding:4px 9px;font-size:11.5px;" onclick="HTH_JOB.saveJobReport('LINK_QT2')">➡️ ออก QT-2 / Create QT-2</button>
+                <button class="btn btn-primary" style="padding:4px 9px;font-size:11.5px;" onclick="HTH_JOB.saveJobReport('TO_INSPECTION')">📋 Inspection Report</button>
+                <button class="btn btn-green" style="padding:4px 9px;font-size:11.5px;" onclick="HTH_JOB.saveJobReport('TO_PM')">✨ PM Report</button>
               </div>
             </div>
 
-            <!-- Classic Single-Sheet Form -->
             <div class="classic-sheet">
-              <div class="sheet-sec-hdr"><span>ส่วนที่ 1: ข้อมูลใบงาน เครื่องจักร และลูกค้า (Job, Machine &amp; Customer Info)</span><span>HOSHIZAKI (THAILAND)</span></div>
+              <div class="sheet-sec-hdr"><span>ส่วนที่ 1: ข้อมูลใบงาน เครื่องจักร และลูกค้า / Section 1: Job, Machine &amp; Customer Information</span><span>HOSHIZAKI (THAILAND)</span></div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
-                <input type="text" id="jrSnInput" placeholder="สแกนหรือพิมพ์ Serial No. (เช่น R01962A, L01245G, N00262A)..." style="flex:1;min-width:220px;" onkeydown="if(event.key==='Enter') HTH_JOB.lookupSerial()" />
-                <button class="btn btn-primary" onclick="HTH_JOB.lookupSerial()">🔍 ดึงประวัติ S/N</button>
-                <button class="btn" onclick="HTH_JOB.lookupSerial('R01962A')">ทดสอบ R01962A</button>
+                <input type="text" id="jrSnInput" placeholder="สแกนหรือพิมพ์ Serial No. / Scan or enter S/N (e.g. R01962A, L01245G, N00262A)..." style="flex:1;min-width:220px;" onkeydown="if(event.key==='Enter') HTH_JOB.lookupSerial()" />
+                <button class="btn btn-primary" onclick="HTH_JOB.lookupSerial()">🔍 ดึงประวัติ / Lookup S/N</button>
+                <button class="btn" onclick="HTH_JOB.lookupSerial('R01962A')">Test R01962A</button>
               </div>
               <div id="jrSnAlert" style="margin-bottom:8px;"></div>
 
               <div class="form-grid-4" style="margin-bottom:8px;">
-                <div><label class="field-lbl">เลขที่ใบงาน (Job No.):</label><input type="text" id="jrId" /></div>
-                <div><label class="field-lbl">วันที่เข้าบริการ (Date):</label><input type="date" id="jrDate" /></div>
-                <div><label class="field-lbl">อ้างอิง Ticket / QT-1:</label><input type="text" id="jrRefTicketQt" placeholder="TK-... / QT1-..." /></div>
+                <div><label class="field-lbl">เลขที่ใบงาน / Job No.:</label><input type="text" id="jrId" /></div>
+                <div><label class="field-lbl">วันที่เข้าบริการ / Service Date:</label><input type="date" id="jrDate" /></div>
+                <div><label class="field-lbl">อ้างอิง Ticket / QT-1 / Ref. Doc:</label><input type="text" id="jrRefTicketQt" placeholder="TK-... / QT1-..." /></div>
                 <div>
-                  <label class="field-lbl">ช่างผู้รับผิดชอบ (Technician):</label>
+                  <label class="field-lbl">ช่างผู้รับผิดชอบ / Technician:</label>
                   <select id="jrTechSelect">
-                    <option value="[T01] ช่างบริการ กทม. 01">[T01] ช่างบริการ กทม. 01</option>
+                    <option value="[T01] ช่างบริการ กทม. 01 / BKK Tech 01">[T01] ช่างบริการ กทม. 01 / BKK Tech 01</option>
                     <option value="[T02] Mr.Noparin Homhoul (Phuket)">[T02] Mr.Noparin Homhoul (Phuket)</option>
-                    <option value="[T03] ช่างบริการ ภาคกลาง">[T03] ช่างบริการ ภาคกลาง</option>
-                    <option value="[T04] ช่างบริการ ภาคใต้">[T04] ช่างบริการ ภาคใต้</option>
+                    <option value="[T03] ช่างบริการ ภาคกลาง / Central Tech">[T03] ช่างบริการ ภาคกลาง / Central Tech</option>
+                    <option value="[T04] ช่างบริการ ภาคใต้ / South Tech">[T04] ช่างบริการ ภาคใต้ / South Tech</option>
                   </select>
                 </div>
               </div>
 
               <div class="form-grid-4" style="margin-bottom:8px;">
-                <div><label class="field-lbl">รุ่นเครื่อง (Model):</label><input type="text" id="jrModel" oninput="HTH_JOB.validateTelemetry()" /></div>
-                <div><label class="field-lbl">สถานะรับประกัน (Warranty):</label><input type="text" id="jrWarranty" readonly /></div>
-                <div><label class="field-lbl">ตัวแทนจำหน่าย (Dealer):</label><input type="text" id="jrDealer" /></div>
-                <div><label class="field-lbl">ชื่อร้าน / ลูกค้า (Customer):</label><input type="text" id="jrCustomer" /></div>
+                <div><label class="field-lbl">รุ่นเครื่อง / Model:</label><input type="text" id="jrModel" oninput="HTH_JOB.validateTelemetry()" /></div>
+                <div><label class="field-lbl">สถานะรับประกัน / Warranty Status:</label><input type="text" id="jrWarranty" readonly /></div>
+                <div><label class="field-lbl">ตัวแทนจำหน่าย / Authorized Dealer:</label><input type="text" id="jrDealer" /></div>
+                <div><label class="field-lbl">ชื่อร้าน / ลูกค้า / Customer Name:</label><input type="text" id="jrCustomer" /></div>
               </div>
 
               <div class="form-grid-3">
-                <div><label class="field-lbl">ผู้ติดต่อหน้างาน (Contact Name):</label><input type="text" id="jrContactName" /></div>
-                <div><label class="field-lbl">เบอร์โทรศัพท์ (Phone):</label><input type="text" id="jrPhone" /></div>
-                <div><label class="field-lbl">ข้อมูลออกบิล (สำหรับส่งต่อ QT-2):</label><input type="text" id="jrBillingInfo" /></div>
+                <div><label class="field-lbl">ผู้ติดต่อหน้างาน / Contact Person:</label><input type="text" id="jrContactName" /></div>
+                <div><label class="field-lbl">เบอร์โทรศัพท์ / Phone Number:</label><input type="text" id="jrPhone" /></div>
+                <div><label class="field-lbl">ข้อมูลออกบิล / Billing Info (for QT-2):</label><input type="text" id="jrBillingInfo" /></div>
               </div>
 
-              <div class="sheet-sec-hdr"><span>ส่วนที่ 2: รายงานอาการเสีย ผลการตรวจเช็ก และค่าตรวจวัดหน้างาน (Symptom, Findings &amp; Telemetry)</span></div>
+              <div class="sheet-sec-hdr"><span>ส่วนที่ 2: อาการเสีย ผลการตรวจเช็ก และค่าตรวจวัดหน้างาน / Section 2: Symptom, Findings &amp; Telemetry</span></div>
               <div class="form-grid-3" style="margin-bottom:8px;">
-                <div><label class="field-lbl">1. อาการเสียที่ได้รับแจ้ง (Symptom):</label><textarea id="jrSymptom" rows="2" placeholder="ระบุอาการเสีย..."></textarea></div>
-                <div><label class="field-lbl">2. ผลการตรวจเช็ก (Detected Cause):</label><textarea id="jrCause" rows="2" placeholder="ระบุสาเหตุที่ตรวจพบ..."></textarea></div>
-                <div><label class="field-lbl">3. การแก้ไขปัญหา (Action Taken):</label><textarea id="jrAction" rows="2" placeholder="ระบุการแก้ไขหน้างาน..."></textarea></div>
+                <div><label class="field-lbl">1. อาการเสียที่ได้รับแจ้ง / Reported Symptom:</label><textarea id="jrSymptom" rows="2" placeholder="Symptom (TH/EN)..."></textarea></div>
+                <div><label class="field-lbl">2. ผลการตรวจเช็ก / Detected Cause:</label><textarea id="jrCause" rows="2" placeholder="Detected Cause (TH/EN)..."></textarea></div>
+                <div><label class="field-lbl">3. การแก้ไขปัญหา / Action Taken:</label><textarea id="jrAction" rows="2" placeholder="Action Taken (TH/EN)..."></textarea></div>
               </div>
 
               <div class="form-grid-4" style="margin-bottom:6px;">
-                <div><label class="field-lbl">High PSI:</label><input type="number" id="jrHighPsi" placeholder="135-265" oninput="HTH_JOB.validateTelemetry()" /></div>
-                <div><label class="field-lbl">Low PSI:</label><input type="number" id="jrLowPsi" placeholder="12-42" oninput="HTH_JOB.validateTelemetry()" /></div>
-                <div><label class="field-lbl">กระแสไฟ (Amp):</label><input type="number" step="0.1" id="jrAmp" placeholder="Amp" /></div>
-                <div><label class="field-lbl">แรงดันไฟ (Volt) / Cycle (นาที):</label>
+                <div><label class="field-lbl">High Pressure (PSI):</label><input type="number" id="jrHighPsi" placeholder="135-265" oninput="HTH_JOB.validateTelemetry()" /></div>
+                <div><label class="field-lbl">Low Pressure (PSI):</label><input type="number" id="jrLowPsi" placeholder="12-42" oninput="HTH_JOB.validateTelemetry()" /></div>
+                <div><label class="field-lbl">กระแสไฟ / Current (Amp):</label><input type="number" step="0.1" id="jrAmp" placeholder="Amp" /></div>
+                <div><label class="field-lbl">แรงดันไฟ / Volt (V) &amp; Cycle (min):</label>
                   <div style="display:flex;gap:4px;">
                     <input type="number" id="jrVolt" placeholder="220V" oninput="HTH_JOB.validateTelemetry()" />
-                    <input type="number" id="jrCycle" placeholder="นาที" oninput="HTH_JOB.validateTelemetry()" />
+                    <input type="number" id="jrCycle" placeholder="min" oninput="HTH_JOB.validateTelemetry()" />
                   </div>
                 </div>
               </div>
               <div id="jrTelemetryStatus" style="margin-bottom:8px;"></div>
 
               <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:6px;padding:7px 9px;font-size:11.5px;">
-                <strong>⚡ เช็กลิสต์ระบบไฟฟ้า &amp; สายดิน 4 จุด:</strong>&nbsp;
+                <strong>⚡ เช็กลิสต์สายดิน 4 จุด / 4-Point Grounding Check:</strong>&nbsp;
                 <label><input type="checkbox" id="jrG1" /> 1. L-N (220V)</label>&nbsp;&nbsp;
                 <label><input type="checkbox" id="jrG2" /> 2. N-G (&lt;2V)</label>&nbsp;&nbsp;
-                <label><input type="checkbox" id="jrG3" /> 3. ต่อสายดินตัวถัง</label>&nbsp;&nbsp;
-                <label><input type="checkbox" id="jrG4" /> 4. เบรกเกอร์/ไฟรั่ว</label>&nbsp;&nbsp;
-                <label style="color:#b91c1c;font-weight:700;"><input type="checkbox" id="jrNoGround" /> ⚠️ พบหน้างาน "ไม่มีสายดิน (No Ground)"</label>
+                <label><input type="checkbox" id="jrG3" /> 3. Ground Wire</label>&nbsp;&nbsp;
+                <label><input type="checkbox" id="jrG4" /> 4. Breaker</label>&nbsp;&nbsp;
+                <label style="color:#b91c1c;font-weight:700;"><input type="checkbox" id="jrNoGround" /> ⚠️ ไม่มีสายดิน / No Ground Detected</label>
               </div>
 
-              <div class="sheet-sec-hdr"><span>ส่วนที่ 3: รายการอะไหล่ที่ใช้ / ต้องเปลี่ยนเพิ่ม &amp; ผลสรุปงาน (Parts &amp; Next Step)</span><span>งดระบุราคาในใบช่าง</span></div>
+              <div class="sheet-sec-hdr"><span>ส่วนที่ 3: รายการอะไหล่และงานเพิ่มเติม / Section 3: Spare Parts &amp; Follow-up Scope</span><span>Strict No-Price Policy / งดระบุราคา</span></div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
-                <select id="jrPartPrefix" style="width:175px;" onchange="HTH_JOB.searchPartsForJob()">
-                  <option value="">ทุกหมวดอะไหล่ (596)</option>
-                  <option value="PMP">PMP - ปั๊มน้ำ</option>
-                  <option value="PCB">PCB - แผงวงจร</option>
-                  <option value="VAL">VAL - วาล์ว</option>
-                  <option value="FAN">FAN - พัดลม</option>
-                  <option value="CMP">CMP - คอมเพรสเซอร์</option>
-                  <option value="SNS">SNS - เซนเซอร์/ลูกลอย</option>
+                <select id="jrPartPrefix" style="width:185px;" onchange="HTH_JOB.searchPartsForJob()">
+                  <option value="">ทุกหมวด / All Categories (596)</option>
+                  <option value="PMP">PMP - ปั๊มน้ำ / Pump</option>
+                  <option value="PCB">PCB - แผงวงจร / Board</option>
+                  <option value="VAL">VAL - วาล์ว / Valve</option>
+                  <option value="FAN">FAN - พัดลม / Fan</option>
+                  <option value="CMP">CMP - คอมเพรสเซอร์ / Comp</option>
+                  <option value="SNS">SNS - เซนเซอร์ / Sensor</option>
                 </select>
-                <input type="text" id="jrPartQuery" placeholder="ค้นหารหัสอะไหล่ / ชื่ออะไหล่..." style="flex:1;" oninput="HTH_JOB.searchPartsForJob()" />
+                <input type="text" id="jrPartQuery" placeholder="ค้นหารหัสอะไหล่ / Search Part Code or Name..." style="flex:1;" oninput="HTH_JOB.searchPartsForJob()" />
               </div>
 
               <div class="grid-2" style="margin-bottom:8px;">
                 <div class="tbl-wrap" style="max-height:145px;overflow-y:auto;border:1px solid var(--border);border-radius:6px;">
                   <table>
-                    <thead><tr><th>รหัส</th><th>หมวด</th><th>ชื่ออะไหล่</th><th>เลือก</th></tr></thead>
+                    <thead><tr><th>รหัส / Code</th><th>หมวด / Cat</th><th>ชื่ออะไหล่ / Part Name</th><th>เลือก</th></tr></thead>
                     <tbody id="jrPartSearchBody"></tbody>
                   </table>
                 </div>
                 <div class="tbl-wrap" style="max-height:145px;overflow-y:auto;border:1px solid var(--border);border-radius:6px;">
                   <table>
-                    <thead><tr><th>#</th><th>รหัส</th><th>รายการอะไหล่ในใบงาน</th><th>จำนวน</th><th>ลบ</th></tr></thead>
+                    <thead><tr><th>#</th><th>รหัส / Code</th><th>รายการอะไหล่ / Selected Parts</th><th>จำนวน / Qty</th><th>ลบ</th></tr></thead>
                     <tbody id="jrSelectedPartsBody"></tbody>
                   </table>
                 </div>
@@ -551,40 +545,40 @@
 
               <div class="form-grid" style="margin-bottom:8px;">
                 <div>
-                  <label class="field-lbl">สรุปผลการเข้าบริการ (Job Result):</label>
+                  <label class="field-lbl">สรุปผลการเข้าบริการ / Service Outcome:</label>
                   <select id="jrResultStatus">
-                    <option value="COMPLETED_FIRST_VISIT">✅ ซ่อม/แก้ไขจบในรอบแรก (Completed)</option>
-                    <option value="NEED_QT2">🔗 ซ่อมเบื้องต้นไม่ได้ — ต้องเปลี่ยนอะไหล่/งานเพิ่ม (ส่งต่อออก QT-2)</option>
+                    <option value="COMPLETED_FIRST_VISIT">✅ ซ่อมจบในรอบแรก / Completed on First Visit</option>
+                    <option value="NEED_QT2">🔗 ต้องเปลี่ยนอะไหล่/งานเพิ่ม / Need Quotation Round 2 (QT-2)</option>
                   </select>
                 </div>
                 <div>
-                  <label class="field-lbl">รายละเอียดงานเพิ่มเติมสำหรับ QT-2 (เช่น อะไหล่ 1,2,3 / งานระบบทำความเย็น / Hotwork / Big Cleaning):</label>
-                  <input type="text" id="jrFollowUpScope" placeholder="ระบุงานเพิ่มเติมที่ต้องเสนอราคารอบ 2..." />
+                  <label class="field-lbl">งานเพิ่มเติมสำหรับ QT-2 / Additional Scope (Parts 1,2,3 / Hotwork / Big Cleaning):</label>
+                  <input type="text" id="jrFollowUpScope" placeholder="Specify parts or Hotwork / Big Cleaning for QT-2..." />
                 </div>
               </div>
 
               <div style="margin-bottom:8px;">
-                <span class="field-lbl" style="display:inline-block;margin-right:6px;">📷 แท็กหลักฐานรูปถ่ายหน้างาน:</span>
-                <button class="btn" style="padding:3px 8px;font-size:11px;" onclick="HTH_JOB.addPhotoTag('เนมเพลต S/N')">+ เนมเพลต S/N</button>
-                <button class="btn" style="padding:3px 8px;font-size:11px;" onclick="HTH_JOB.addPhotoTag('จุดเสีย / อะไหล่ชำรุด')">+ จุดเสีย/อะไหล่</button>
-                <button class="btn" style="padding:3px 8px;font-size:11px;" onclick="HTH_JOB.addPhotoTag('ก่อนทำ (Before)')">+ ก่อนทำ</button>
-                <button class="btn" style="padding:3px 8px;font-size:11px;" onclick="HTH_JOB.addPhotoTag('หลังทำ (After)')">+ หลังทำ</button>
+                <span class="field-lbl" style="display:inline-block;margin-right:6px;">📷 แท็กหลักฐานรูปถ่าย / Photo Evidence Tags:</span>
+                <button class="btn" style="padding:3px 8px;font-size:11px;" onclick="HTH_JOB.addPhotoTag('เนมเพลต S/N / Nameplate')">+ Nameplate</button>
+                <button class="btn" style="padding:3px 8px;font-size:11px;" onclick="HTH_JOB.addPhotoTag('จุดเสีย / Faulty Part')">+ Faulty Part</button>
+                <button class="btn" style="padding:3px 8px;font-size:11px;" onclick="HTH_JOB.addPhotoTag('ก่อนทำ / Before Service')">+ Before</button>
+                <button class="btn" style="padding:3px 8px;font-size:11px;" onclick="HTH_JOB.addPhotoTag('หลังทำ / After Service')">+ After</button>
                 <span id="jrPhotoList" style="margin-left:6px;"></span>
               </div>
 
-              <div class="sheet-sec-hdr"><span>ส่วนที่ 4: ลายเซ็นรับรองเอกสาร (พิมพ์ต้นฉบับสำหรับ Service Admin + สำเนาสำหรับลูกค้า)</span></div>
+              <div class="sheet-sec-hdr"><span>ส่วนที่ 4: ลายเซ็นรับรองเอกสาร / Section 4: Digital Signatures (Original Admin Copy + Customer Copy)</span></div>
               <div class="grid-2">
                 <div>
                   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">
-                    <span class="field-lbl">✍️ ลายเซ็นลูกค้า (Customer Signature)</span>
-                    <button class="btn" style="padding:2px 7px;font-size:11px;" onclick="HTH_JOB.clearSignature('jrCustCanvas')">ล้างลายเซ็น</button>
+                    <span class="field-lbl">✍️ ลายเซ็นลูกค้า / Customer Signature</span>
+                    <button class="btn" style="padding:2px 7px;font-size:11px;" onclick="HTH_JOB.clearSignature('jrCustCanvas')">Clear</button>
                   </div>
                   <canvas id="jrCustCanvas" class="sig-pad" width="420" height="105"></canvas>
                 </div>
                 <div>
                   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">
-                    <span class="field-lbl">✍️ ลายเซ็นช่างบริการ (Technician Signature)</span>
-                    <button class="btn" style="padding:2px 7px;font-size:11px;" onclick="HTH_JOB.clearSignature('jrTechCanvas')">ล้างลายเซ็น</button>
+                    <span class="field-lbl">✍️ ลายเซ็นช่างบริการ / Technician Signature</span>
+                    <button class="btn" style="padding:2px 7px;font-size:11px;" onclick="HTH_JOB.clearSignature('jrTechCanvas')">Clear</button>
                   </div>
                   <canvas id="jrTechCanvas" class="sig-pad" width="420" height="105"></canvas>
                 </div>
@@ -593,10 +587,10 @@
           </div>
 
           <div class="card">
-            <div class="card-hdr"><span class="card-title">🗂️ ประวัติ Job Report ที่บันทึกไว้ (คลิกส่งต่อ QT-2 หรือสร้าง Inspection / PM Report ได้ทันที)</span></div>
+            <div class="card-hdr"><span class="card-title">🗂️ ประวัติ Job Report ที่บันทึกไว้ / Recorded Job Reports History</span></div>
             <div class="tbl-wrap">
               <table>
-                <thead><tr><th>Job No. &amp; วันที่</th><th>S/N • รุ่น • ลูกค้า</th><th>ช่างผู้รับผิดชอบ</th><th>สถานะผลลัพธ์</th><th>เชื่อมโยงเอกสารลำดับถัดไป</th></tr></thead>
+                <thead><tr><th>เลขที่ / Job No. &amp; Date</th><th>เครื่องและลูกค้า / Machine &amp; Customer</th><th>ช่างผู้รับผิดชอบ / Technician</th><th>สถานะ / Status</th><th>เชื่อมโยงเอกสาร / Next Document</th></tr></thead>
                 <tbody id="jrHistoryBody"></tbody>
               </table>
             </div>
@@ -609,71 +603,70 @@
         <section id="view-insp_pm" class="view-panel">
           <div class="card">
             <div class="card-hdr">
-              <span class="card-title">📑 4. สร้าง Inspection Report หรือ PM Report (ดึงข้อมูลจาก Job Report)</span>
+              <span class="card-title">📑 4. สร้าง Inspection Report หรือ PM Report (2 ภาษา TH/EN) / Linked from Job Report</span>
               <div style="display:flex;gap:6px;">
-                <button class="btn btn-primary" onclick="HTH_JOB.saveInspPmReport()">💾 บันทึกเอกสาร</button>
-                <button class="btn btn-navy" onclick="HTH_JOB.printInspPmA4()">🖨️ พิมพ์ A4 / PDF</button>
+                <button class="btn btn-primary" onclick="HTH_JOB.saveInspPmReport()">💾 บันทึก / Save Report</button>
+                <button class="btn btn-navy" onclick="HTH_JOB.printInspPmA4()">🖨️ พิมพ์ A4 (TH/EN) / Print PDF</button>
               </div>
             </div>
 
-            <!-- Pull Data from Job Report Bar -->
             <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:9px;margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-              <strong style="font-size:12px;color:var(--navy);">🔗 ดึงข้อมูลจาก Job Report เดิม:</strong>
+              <strong style="font-size:12px;color:var(--navy);">🔗 ดึงข้อมูลจาก Job Report / Pull Data from Job Report:</strong>
               <select id="ipJobSelector" style="flex:1;min-width:240px;"></select>
-              <button class="btn btn-navy" onclick="HTH_JOB.pullSelectedJobIntoInspPm()">📥 ดึงข้อมูลเข้าฟอร์มนี้</button>
+              <button class="btn btn-navy" onclick="HTH_JOB.pullSelectedJobIntoInspPm()">📥 ดึงข้อมูล / Pull Data</button>
             </div>
 
             <div style="display:flex;gap:6px;margin-bottom:10px;">
-              <button class="btn btn-primary active" id="ipTypeInspBtn" onclick="HTH_JOB.setInspPmType('INSPECTION')">📋 Inspection Report (ใบตรวจเช็กสภาพเครื่อง)</button>
-              <button class="btn" id="ipTypePmBtn" onclick="HTH_JOB.setInspPmType('PM')">✨ PM &amp; Big Cleaning Report (ใบรายงานบำรุงรักษา)</button>
+              <button class="btn btn-primary active" id="ipTypeInspBtn" onclick="HTH_JOB.setInspPmType('INSPECTION')">📋 Inspection Report / ใบตรวจเช็กสภาพเครื่อง</button>
+              <button class="btn" id="ipTypePmBtn" onclick="HTH_JOB.setInspPmType('PM')">✨ PM &amp; Big Cleaning Report / ใบรายงานบำรุงรักษา</button>
             </div>
 
             <div class="form-grid-4" style="margin-bottom:8px;">
-              <div><label class="field-lbl">เลขที่เอกสาร:</label><input type="text" id="ipDocId" /></div>
-              <div><label class="field-lbl">อ้างอิง Job Report:</label><input type="text" id="ipRefJobId" readonly /></div>
-              <div><label class="field-lbl">วันที่ออกรายงาน:</label><input type="date" id="ipDate" /></div>
-              <div><label class="field-lbl">ช่างผู้ตรวจ / ผู้บำรุงรักษา:</label><input type="text" id="ipTech" /></div>
+              <div><label class="field-lbl">เลขที่เอกสาร / Doc No.:</label><input type="text" id="ipDocId" /></div>
+              <div><label class="field-lbl">อ้างอิง Job Report / Ref. Job No.:</label><input type="text" id="ipRefJobId" readonly /></div>
+              <div><label class="field-lbl">วันที่ออกรายงาน / Report Date:</label><input type="date" id="ipDate" /></div>
+              <div><label class="field-lbl">ช่างผู้ตรวจ / Inspector &amp; Tech:</label><input type="text" id="ipTech" /></div>
             </div>
 
             <div class="form-grid-4" style="margin-bottom:8px;">
-              <div><label class="field-lbl">Serial Number (S/N):</label><input type="text" id="ipSn" /></div>
-              <div><label class="field-lbl">รุ่นเครื่อง (Model):</label><input type="text" id="ipModel" /></div>
-              <div><label class="field-lbl">ตัวแทนจำหน่าย:</label><input type="text" id="ipDealer" /></div>
-              <div><label class="field-lbl">ชื่อลูกค้า / ร้าน:</label><input type="text" id="ipCustomer" /></div>
+              <div><label class="field-lbl">หมายเลขเครื่อง / Serial No.:</label><input type="text" id="ipSn" /></div>
+              <div><label class="field-lbl">รุ่นเครื่อง / Model:</label><input type="text" id="ipModel" /></div>
+              <div><label class="field-lbl">ตัวแทนจำหน่าย / Dealer:</label><input type="text" id="ipDealer" /></div>
+              <div><label class="field-lbl">ชื่อลูกค้า / Customer Name:</label><input type="text" id="ipCustomer" /></div>
             </div>
 
             <div style="margin-bottom:10px;">
-              <label class="field-lbl">รายละเอียดผลการตรวจเช็กที่ดึงมาจาก Job Report:</label>
+              <label class="field-lbl">สรุปผลการตรวจเช็กที่ดึงมาจาก Job Report / Linked Field Findings (TH/EN):</label>
               <textarea id="ipFindings" rows="3"></textarea>
             </div>
 
             <div id="ipInspectionSection" style="background:#eff6ff;border:1px solid #93c5fd;border-radius:8px;padding:10px;margin-bottom:10px;">
-              <label class="field-lbl">ผลการประเมินสภาพเครื่อง (Inspection Verdict):</label>
+              <label class="field-lbl">ผลการประเมินสภาพเครื่อง / Machine Inspection Verdict:</label>
               <select id="ipInspCondition">
-                <option value="READY_TO_USE — เครื่องทำงานปกติผ่านเกณฑ์มาตรฐาน HOSHIZAKI">READY_TO_USE — เครื่องทำงานปกติผ่านเกณฑ์มาตรฐาน HOSHIZAKI</option>
-                <option value="NEED_PARTS_REPLACEMENT — ต้องเปลี่ยนอะไหล่ตามใบเสนอราคา QT-2">NEED_PARTS_REPLACEMENT — ต้องเปลี่ยนอะไหล่ตามใบเสนอราคา QT-2</option>
-                <option value="HOLD_FOR_REPAIR — งดใช้งานชั่วคราวรอซ่อมใหญ่ / เคลม">HOLD_FOR_REPAIR — งดใช้งานชั่วคราวรอซ่อมใหญ่ / เคลม</option>
+                <option value="READY_TO_USE — เครื่องทำงานปกติผ่านเกณฑ์มาตรฐาน / Passed HOSHIZAKI Inspection Standards">READY_TO_USE — เครื่องทำงานปกติผ่านเกณฑ์มาตรฐาน / Passed HOSHIZAKI Inspection Standards</option>
+                <option value="NEED_PARTS_REPLACEMENT — ต้องเปลี่ยนอะไหล่ตามใบเสนอราคา QT-2 / Parts Replacement Required (QT-2)">NEED_PARTS_REPLACEMENT — ต้องเปลี่ยนอะไหล่ตามใบเสนอราคา QT-2 / Parts Replacement Required (QT-2)</option>
+                <option value="HOLD_FOR_REPAIR — งดใช้งานชั่วคราวรอซ่อมใหญ่ / Hold for Major Repair or Insurance Claim">HOLD_FOR_REPAIR — งดใช้งานชั่วคราวรอซ่อมใหญ่ / Hold for Major Repair or Insurance Claim</option>
               </select>
             </div>
 
             <div id="ipPmSection" style="display:none;background:#ecfdf5;border:1px solid #86efac;border-radius:8px;padding:10px;margin-bottom:10px;">
-              <div style="font-weight:700;color:#15803d;margin-bottom:6px;">✨ เช็กลิสต์การบำรุงรักษาและล้างทำความสะอาด (PM Before / After):</div>
+              <div style="font-weight:700;color:#15803d;margin-bottom:6px;">✨ เช็กลิสต์บำรุงรักษา / PM &amp; Big Cleaning Checklist (Before / After):</div>
               <div class="form-grid-3" style="margin-bottom:8px;">
-                <label><input type="checkbox" id="pmC1" checked /> 1. ล้างแผงคอยล์ร้อนและแผ่นกรองฝุ่น</label>
-                <label><input type="checkbox" id="pmC2" checked /> 2. ล้างตะกรันแผงทำน้ำแข็ง (Evaporator)</label>
-                <label><input type="checkbox" id="pmC3" checked /> 3. ล้างถังเก็บน้ำแข็งและถาดรองน้ำ</label>
-                <label><input type="checkbox" id="pmC4" checked /> 4. ทะลวงท่อน้ำทิ้งและตรวจวาล์วน้ำเข้า</label>
-                <label><input type="checkbox" id="pmC5" checked /> 5. ฆ่าเชื้อระบบน้ำ (Sanitization) ครบขั้นตอน</label>
-                <div><label class="field-lbl">นัดหมาย PM ครั้งถัดไป:</label><input type="date" id="pmNextDate" /></div>
+                <label><input type="checkbox" id="pmC1" checked /> 1. ล้างคอยล์ร้อนและฟิลเตอร์ / Condenser &amp; Filter</label>
+                <label><input type="checkbox" id="pmC2" checked /> 2. ล้างตะกรันแผงทำน้ำแข็ง / Evaporator Descaling</label>
+                <label><input type="checkbox" id="pmC3" checked /> 3. ล้างถังเก็บน้ำแข็ง / Ice Storage Bin Cleaning</label>
+                <label><input type="checkbox" id="pmC4" checked /> 4. ทะลวงท่อน้ำทิ้งและวาล์ว / Drain &amp; Inlet Valve</label>
+                <label><input type="checkbox" id="pmC5" checked /> 5. ฆ่าเชื้อระบบน้ำ / Water System Sanitization</label>
+                <div><label class="field-lbl">นัดหมาย PM ครั้งถัดไป / Next PM Date:</label><input type="date" id="pmNextDate" /></div>
               </div>
             </div>
           </div>
 
           <div class="card">
-            <div class="card-hdr"><span class="card-title">🗂️ ประวัติ Inspection Report &amp; PM Report ที่สร้างแล้ว</span></div>
+            <div class="card-hdr"><span class="card-title">🗂️ ประวัติ Inspection &amp; PM Report / Inspection &amp; PM History</span></div>
             <div class="tbl-wrap">
               <table>
-                <thead><tr><th>เลขที่เอกสาร</th><th>อ้างอิง Job Report</th><th>S/N &amp; รุ่นเครื่อง</th><th>ลูกค้า</th><th>วันที่</th></tr></thead>
+                <thead><tr><th>เลขที่เอกสาร / Doc No.</th><th>อ้างอิง / Ref. Job</th><th>S/N &amp; รุ่น / Model</th><th>ลูกค้า / Customer</th><th>วันที่ / Date</th></tr></thead>
                 <tbody id="ipHistoryBody"></tbody>
               </table>
             </div>
@@ -686,16 +679,16 @@
         <section id="view-service" class="view-panel">
           <div class="card">
             <div class="card-hdr">
-              <span class="card-title">🔍 ค้นหา S/N 360° ข้ามทุกแผนก (Service • บัญชี • Sales &amp; Marketing)</span>
+              <span class="card-title">🔍 ค้นหา S/N 360° ข้ามทุกแผนก / Cross-Department 360° S/N Lookup (Service • Accounting • Sales)</span>
               <div style="display:flex;gap:4px;flex-wrap:wrap;">
-                <button class="btn" onclick="HTH_APP.runServiceSnSearch('R01962A')">R01962A (รับคืน)</button>
-                <button class="btn" onclick="HTH_APP.runServiceSnSearch('L01245G')">L01245G (ซ้ำ 2 รุ่น)</button>
+                <button class="btn" onclick="HTH_APP.runServiceSnSearch('R01962A')">R01962A (Returned)</button>
+                <button class="btn" onclick="HTH_APP.runServiceSnSearch('L01245G')">L01245G (Dual-Model)</button>
                 <button class="btn" onclick="HTH_APP.runServiceSnSearch('N00262A')">N00262A (Hold)</button>
               </div>
             </div>
             <div style="display:flex;gap:6px;margin-bottom:10px;">
-              <input type="text" id="svcSnInput" placeholder="พิมพ์หมายเลข S/N เพื่อดูประวัติเครื่อง ใบเสนอราคา งานซ่อม และสถานะบัญชี..." style="flex:1;" onkeydown="if(event.key==='Enter') HTH_APP.runServiceSnSearch()" />
-              <button class="btn btn-primary" onclick="HTH_APP.runServiceSnSearch()">ค้นหา S/N 360°</button>
+              <input type="text" id="svcSnInput" placeholder="พิมพ์หมายเลข S/N เพื่อดูประวัติเครื่อง ใบเสนอราคา งานซ่อม และสถานะบัญชี / Search Serial Number..." style="flex:1;" onkeydown="if(event.key==='Enter') HTH_APP.runServiceSnSearch()" />
+              <button class="btn btn-primary" onclick="HTH_APP.runServiceSnSearch()">ค้นหา / Search 360°</button>
             </div>
             <div id="svcSnResult"></div>
           </div>
@@ -708,12 +701,12 @@
           <div class="grid-2">
             <div class="card">
               <div class="card-hdr">
-                <span class="card-title">🏢 ทะเบียนคู่ค้า &amp; Sales PIC (243 บริษัท)</span>
-                <input type="text" id="salesDealerSearch" placeholder="ค้นหาบริษัท / PIC..." style="width:180px;" oninput="HTH_APP.renderSalesAndWarehouseTables()" />
+                <span class="card-title">🏢 ทะเบียนคู่ค้า &amp; Sales PIC / Dealers Registry (243)</span>
+                <input type="text" id="salesDealerSearch" placeholder="ค้นหาบริษัท / Search Dealer..." style="width:180px;" oninput="HTH_APP.renderSalesAndWarehouseTables()" />
               </div>
               <div class="tbl-wrap" style="max-height:380px;overflow-y:auto;">
                 <table>
-                  <thead><tr><th>รหัส</th><th>ชื่อบริษัท</th><th>ประเภท</th><th>Sales PIC</th></tr></thead>
+                  <thead><tr><th>รหัส / Code</th><th>ชื่อบริษัท / Company Name</th><th>ประเภท / Type</th><th>Sales PIC</th></tr></thead>
                   <tbody id="salesDealersBody"></tbody>
                 </table>
               </div>
@@ -721,12 +714,12 @@
 
             <div class="card">
               <div class="card-hdr">
-                <span class="card-title">🚢 ติดตาม PO ต่างประเทศ (33 PO / 165 ล็อตย่อย)</span>
-                <input type="text" id="salesPoSearch" placeholder="ค้นหา PO / รุ่น..." style="width:180px;" oninput="HTH_APP.renderSalesAndWarehouseTables()" />
+                <span class="card-title">🚢 ติดตาม PO ต่างประเทศ / Foreign PO Tracking (165 Lots)</span>
+                <input type="text" id="salesPoSearch" placeholder="ค้นหา PO / Search PO..." style="width:180px;" oninput="HTH_APP.renderSalesAndWarehouseTables()" />
               </div>
               <div class="tbl-wrap" style="max-height:380px;overflow-y:auto;">
                 <table>
-                  <thead><tr><th>เลขที่ PO</th><th>รุ่นเครื่อง</th><th>จำนวน</th><th>ETA</th><th>สถานะ</th></tr></thead>
+                  <thead><tr><th>เลขที่ PO</th><th>รุ่นเครื่อง / Model</th><th>จำนวน / Qty</th><th>ETA</th><th>สถานะ / Status</th></tr></thead>
                   <tbody id="salesPoBody"></tbody>
                 </table>
               </div>
@@ -740,12 +733,12 @@
         <section id="view-warehouse" class="view-panel">
           <div class="card">
             <div class="card-hdr">
-              <span class="card-title">❄️ แค็ตตาล็อก 582 รุ่น (3-Tier Stock — งดแสดงราคา)</span>
-              <input type="text" id="whCatalogSearch" placeholder="ค้นหารุ่นเครื่อง..." style="width:200px;" oninput="HTH_APP.renderSalesAndWarehouseTables()" />
+              <span class="card-title">❄️ แค็ตตาล็อก 582 รุ่น / 3-Tier Stock Catalog (Strict No-Price)</span>
+              <input type="text" id="whCatalogSearch" placeholder="ค้นหารุ่น / Search Model..." style="width:200px;" oninput="HTH_APP.renderSalesAndWarehouseTables()" />
             </div>
             <div class="tbl-wrap" style="max-height:240px;overflow-y:auto;">
               <table>
-                <thead><tr><th>รุ่นเครื่อง</th><th>หมวดหมู่</th><th>ระบบไฟ</th><th>ความพร้อมส่ง 3 ระดับ</th></tr></thead>
+                <thead><tr><th>รุ่นเครื่อง / Model</th><th>หมวดหมู่ / Category</th><th>ระบบไฟ / Power</th><th>ความพร้อมส่ง / 3-Tier Stock</th></tr></thead>
                 <tbody id="whCatalogBody"></tbody>
               </table>
             </div>
@@ -753,20 +746,20 @@
 
           <div class="grid-2">
             <div class="card">
-              <div class="card-hdr"><span class="card-title">📥 สินค้ารอระบุ S/N (GIT - 1,355 รายการ)</span></div>
+              <div class="card-hdr"><span class="card-title">📥 สินค้ารอระบุ S/N / Pending S/N GIT (1,355)</span></div>
               <div class="tbl-wrap" style="max-height:260px;overflow-y:auto;">
                 <table>
-                  <thead><tr><th>รุ่นเครื่อง</th><th>Factory PO</th><th>คลัง</th><th>โควตาลูกค้า</th><th>สถานะ</th></tr></thead>
+                  <thead><tr><th>รุ่น / Model</th><th>Factory PO</th><th>คลัง / Loc</th><th>โควตาลูกค้า / Customer</th><th>สถานะ / Status</th></tr></thead>
                   <tbody id="whPendingBody"></tbody>
                 </table>
               </div>
             </div>
 
             <div class="card">
-              <div class="card-hdr"><span class="card-title">⚠️ เครื่องติด Hold / ตรวจสภาพ QC (616 รายการ)</span></div>
+              <div class="card-hdr"><span class="card-title">⚠️ เครื่องติด Hold / QC Inspection (616)</span></div>
               <div class="tbl-wrap" style="max-height:260px;overflow-y:auto;">
                 <table>
-                  <thead><tr><th>รุ่นเครื่อง</th><th>S/N</th><th>บันทึกสภาพ / QC</th></tr></thead>
+                  <thead><tr><th>รุ่น / Model</th><th>S/N</th><th>บันทึกสภาพ / QC Condition Remark</th></tr></thead>
                   <tbody id="whHoldBody"></tbody>
                 </table>
               </div>
@@ -781,27 +774,27 @@
   <div class="modal-bg" id="roleModal">
     <div class="modal-box">
       <div class="card-hdr">
-        <span class="card-title">🔐 สลับสิทธิ์แผนก (Department Access Guard)</span>
+        <span class="card-title">🔐 สลับสิทธิ์แผนก / Department Role Access Guard</span>
         <button class="btn" onclick="HTH_APP.closeModal('roleModal')">✕</button>
       </div>
       <div style="display:grid;gap:8px;">
         <div>
-          <label class="field-lbl">เลือกแผนก:</label>
+          <label class="field-lbl">เลือกแผนก / Select Role:</label>
           <select id="roleSelect">
-            <option value="ADMIN">👑 Executive / Service Manager (PIN: 9999)</option>
-            <option value="SERVICE">🛠️ Service Admin &amp; Technician (PIN: 1111)</option>
-            <option value="ACCOUNTING">🧾 Accounting วางบิล/ใบกำกับภาษี (PIN: 4444)</option>
-            <option value="SALES">💼 Sales &amp; Marketing (PIN: 2222)</option>
-            <option value="WAREHOUSE">📦 Warehouse &amp; GIT (PIN: 3333)</option>
+            <option value="ADMIN">👑 ผู้จัดการ / Executive &amp; Service Manager (PIN: 9999)</option>
+            <option value="SERVICE">🛠️ แผนกบริการ / Service Admin &amp; Tech (PIN: 1111)</option>
+            <option value="ACCOUNTING">🧾 แผนกบัญชี / Accounting Billing &amp; Tax (PIN: 4444)</option>
+            <option value="SALES">💼 ฝ่ายขายและการตลาด / Sales &amp; Marketing (PIN: 2222)</option>
+            <option value="WAREHOUSE">📦 คลังสินค้า / Warehouse &amp; GIT (PIN: 3333)</option>
           </select>
         </div>
         <div>
-          <label class="field-lbl">รหัส PIN 4 หลัก:</label>
-          <input type="password" id="rolePin" maxlength="8" placeholder="กรอก PIN..." onkeydown="if(event.key==='Enter') HTH_APP.verifyRolePin()" />
+          <label class="field-lbl">รหัส PIN 4 หลัก / 4-Digit PIN:</label>
+          <input type="password" id="rolePin" maxlength="8" placeholder="Enter PIN..." onkeydown="if(event.key==='Enter') HTH_APP.verifyRolePin()" />
         </div>
         <div style="display:flex;justify-content:flex-end;gap:6px;">
-          <button class="btn" onclick="HTH_APP.closeModal('roleModal')">ยกเลิก</button>
-          <button class="btn btn-primary" onclick="HTH_APP.verifyRolePin()">ยืนยันสิทธิ์</button>
+          <button class="btn" onclick="HTH_APP.closeModal('roleModal')">ยกเลิก / Cancel</button>
+          <button class="btn btn-primary" onclick="HTH_APP.verifyRolePin()">ยืนยัน / Confirm</button>
         </div>
       </div>
     </div>
@@ -811,33 +804,33 @@
   <div class="modal-bg" id="envModal">
     <div class="modal-box">
       <div class="card-hdr">
-        <span class="card-title">⚙️ ตั้งค่าสภาพแวดล้อม V2 (Sandbox vs Live Cutover)</span>
+        <span class="card-title">⚙️ ตั้งค่าสภาพแวดล้อม / Environment Settings (Sandbox vs Live)</span>
         <button class="btn" onclick="HTH_APP.closeModal('envModal')">✕</button>
       </div>
       <div style="display:grid;gap:8px;">
         <div>
-          <label class="field-lbl">โหมดการทำงานปัจจุบัน:</label>
+          <label class="field-lbl">โหมดการทำงาน / Active Environment:</label>
           <select id="envModeSelect">
-            <option value="SANDBOX">🟡 SANDBOX (ชุดทดลองแยกต่างหาก ไม่กระทบ V1)</option>
-            <option value="LIVE">🟢 LIVE (เชื่อมต่อ Google Sheet ฐานข้อมูลจริง)</option>
+            <option value="SANDBOX">🟡 SANDBOX (ชุดทดลองแยกต่างหาก / Isolated Sandbox)</option>
+            <option value="LIVE">🟢 LIVE (ฐานข้อมูลจริง / Production Sheet)</option>
           </select>
         </div>
         <div>
-          <label class="field-lbl">GAS Web App URL (ชุดทดลอง SANDBOX):</label>
+          <label class="field-lbl">GAS Web App URL (SANDBOX):</label>
           <input type="text" id="sandboxUrlInput" />
         </div>
         <div>
-          <label class="field-lbl">GAS Web App URL (ชุดจริง LIVE):</label>
+          <label class="field-lbl">GAS Web App URL (LIVE):</label>
           <input type="text" id="liveUrlInput" />
         </div>
         <div id="envHealthStatus" style="font-size:11.5px;padding:6px 8px;border-radius:6px;background:#f8fafc;border:1px solid #cbd5e1;color:#334155;">
-          🟡 พร้อมเชื่อมต่อ V2 Sandbox Web App (กดปุ่ม "ทดสอบการเชื่อมต่อ" เพื่อเช็ก Google Sheet)
+          🟡 พร้อมเชื่อมต่อ V2 Sandbox Web App (กดปุ่ม "ทดสอบการเชื่อมต่อ / Test Connection")
         </div>
         <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
-          <button class="btn btn-green" onclick="HTH_APP.testGasConnection()">🔌 ทดสอบการเชื่อมต่อ</button>
+          <button class="btn btn-green" onclick="HTH_APP.testGasConnection()">🔌 ทดสอบการเชื่อมต่อ / Test</button>
           <div style="display:flex;gap:6px;">
-            <button class="btn" onclick="HTH_APP.closeModal('envModal')">ปิด</button>
-            <button class="btn btn-primary" onclick="HTH_APP.saveEnvSettings()">บันทึกการตั้งค่า</button>
+            <button class="btn" onclick="HTH_APP.closeModal('envModal')">ปิด / Close</button>
+            <button class="btn btn-primary" onclick="HTH_APP.saveEnvSettings()">บันทึก / Save</button>
           </div>
         </div>
       </div>

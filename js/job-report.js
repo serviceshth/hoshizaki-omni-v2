@@ -1,15 +1,10 @@
 /**
- * HOSHIZAKI (THAILAND) — V2.2 Classic Single-Page Job Report & Linked Inspection/PM Reports
- * - Single-sheet classic layout for field technicians
- * - Customer & Technician signatures + Dual-Copy A4 PDF (Original Admin Copy + Customer Copy)
- * - Share summary to LINE, Email, Telegram
- * - 1-Click Link to Quotation Round 2 (QT-2)
- * - 1-Click Generate Inspection Report or PM Report from Job Report
+ * HOSHIZAKI (THAILAND) — V2.3 Bilingual (TH/EN) Job Report & Linked Inspection/PM Reports
  */
 window.HTH_JOB = {
   selectedParts: [],
   photoTags: [],
-  activeInspPmType: "INSPECTION", // INSPECTION | PM
+  activeInspPmType: "INSPECTION",
 
   init() {
     this.resetJobReportForm();
@@ -72,7 +67,7 @@ window.HTH_JOB = {
     document.getElementById("jrBillingInfo").value = tk.billingInfo !== "-" ? tk.billingInfo : "";
     document.getElementById("jrSymptom").value = tk.symptom !== "-" ? tk.symptom : "";
     if (tk.serialNumber && tk.serialNumber !== "-") this.lookupSerial(tk.serialNumber);
-    window.HTH_APP.toast(`📋 ดึงข้อมูลจากเคส ${tk.ticketId} เข้าสู่หน้า Job Report เรียบร้อย`);
+    window.HTH_APP.toast(`📋 ดึงข้อมูลจากเคส / Loaded Ticket ${tk.ticketId}`);
   },
 
   dispatchFromQuotation(qtNo) {
@@ -96,7 +91,7 @@ window.HTH_JOB = {
       }));
       this.renderSelectedParts();
     }
-    window.HTH_APP.toast(`🚐 เปิดใบงาน Job Report จากใบเสนอราคา ${qtNo} เรียบร้อย`);
+    window.HTH_APP.toast(`🚐 เปิดใบงานจากใบเสนอราคา / Dispatched from ${qtNo}`);
   },
 
   async lookupSerial(preset) {
@@ -106,10 +101,10 @@ window.HTH_JOB = {
     input.value = sn;
 
     const alertBox = document.getElementById("jrSnAlert");
-    alertBox.innerHTML = `<span style="color:var(--muted);">⏳ กำลังค้นหา S/N: ${sn}...</span>`;
+    alertBox.innerHTML = `<span style="color:var(--muted);">⏳ กำลังค้นหา / Searching S/N: ${sn}...</span>`;
     const results = await window.HTH_API.searchSerial(sn);
     if (!results.length) {
-      alertBox.innerHTML = `<div style="background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;padding:6px 9px;border-radius:6px;font-weight:600;">⚠️ ไม่พบ S/N: ${sn} ในฐานข้อมูล (กรอกข้อมูลเครื่องด้วยตนเองได้)</div>`;
+      alertBox.innerHTML = `<div style="background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;padding:6px 9px;border-radius:6px;font-weight:600;">⚠️ ไม่พบ S/N: ${sn} / Serial not found in master DB</div>`;
       return;
     }
     const r = results[0];
@@ -121,9 +116,9 @@ window.HTH_JOB = {
     const isHold = String(r.status || "").toUpperCase().includes("HOLD") || (r.damageHoldNotes && r.damageHoldNotes.length > 0);
     if (isHold) {
       const note = (r.damageHoldNotes && r.damageHoldNotes.join(" ; ")) || r.warehouseRemark;
-      alertBox.innerHTML = `<div style="background:#fef2f2;border:1.5px solid #dc2626;color:#991b1b;padding:7px 9px;border-radius:6px;font-weight:700;">🚨 แจ้งเตือนเครื่องติดสถานะ HOLD / DAMAGE: ${note}</div>`;
+      alertBox.innerHTML = `<div style="background:#fef2f2;border:1.5px solid #dc2626;color:#991b1b;padding:7px 9px;border-radius:6px;font-weight:700;">🚨 แจ้งเตือนเครื่องติดสถานะ HOLD / DAMAGE ALERT: ${note}</div>`;
     } else {
-      alertBox.innerHTML = `<div style="background:#ecfdf5;border:1px solid #86efac;color:#15803d;padding:6px 9px;border-radius:6px;font-weight:600;">✅ ดึงข้อมูลเครื่อง ${r.serialNumber} (${r.model}) | ดีลเลอร์: ${r.dealerName}</div>`;
+      alertBox.innerHTML = `<div style="background:#ecfdf5;border:1px solid #86efac;color:#15803d;padding:6px 9px;border-radius:6px;font-weight:600;">✅ ดึงข้อมูลสำเร็จ / Loaded: ${r.serialNumber} (${r.model}) | Dealer: ${r.dealerName}</div>`;
     }
     this.validateTelemetry();
   },
@@ -142,15 +137,15 @@ window.HTH_JOB = {
     else if (model.startsWith("HR") || model.startsWith("HF") || model.startsWith("RT") || model.startsWith("FT")) spec = specs.HR;
 
     const warnings = [];
-    if (!isNaN(highPsi) && (highPsi < spec.highPsi[0] || highPsi > spec.highPsi[1])) warnings.push(`High PSI (${highPsi}) นอกเกณฑ์ ${spec.highPsi[0]}–${spec.highPsi[1]}`);
-    if (!isNaN(lowPsi) && (lowPsi < spec.lowPsi[0] || lowPsi > spec.lowPsi[1])) warnings.push(`Low PSI (${lowPsi}) นอกเกณฑ์ ${spec.lowPsi[0]}–${spec.lowPsi[1]}`);
-    if (!isNaN(volt) && (volt < spec.volt[0] || volt > spec.volt[1])) warnings.push(`Volt (${volt}V) นอกเกณฑ์ ${spec.volt[0]}–${spec.volt[1]}V`);
-    if (!isNaN(cycle) && cycle > spec.maxCycleMin) warnings.push(`Cycle (${cycle} นาที) เกิน ≤ ${spec.maxCycleMin} นาที`);
+    if (!isNaN(highPsi) && (highPsi < spec.highPsi[0] || highPsi > spec.highPsi[1])) warnings.push(`High PSI (${highPsi}) out of ${spec.highPsi[0]}–${spec.highPsi[1]}`);
+    if (!isNaN(lowPsi) && (lowPsi < spec.lowPsi[0] || lowPsi > spec.lowPsi[1])) warnings.push(`Low PSI (${lowPsi}) out of ${spec.lowPsi[0]}–${spec.lowPsi[1]}`);
+    if (!isNaN(volt) && (volt < spec.volt[0] || volt > spec.volt[1])) warnings.push(`Volt (${volt}V) out of ${spec.volt[0]}–${spec.volt[1]}V`);
+    if (!isNaN(cycle) && cycle > spec.maxCycleMin) warnings.push(`Cycle (${cycle} min) > ${spec.maxCycleMin} min`);
 
     const box = document.getElementById("jrTelemetryStatus");
     box.innerHTML = warnings.length
-      ? `<span class="badge b-red">⚠️ พบค่าหลุดสเปก (${spec.label}): ${warnings.join(" | ")}</span>`
-      : `<span class="badge b-green">✅ สเปกมาตรฐาน ${spec.label}: High ${spec.highPsi[0]}-${spec.highPsi[1]} PSI | Low ${spec.lowPsi[0]}-${spec.lowPsi[1]} PSI | Volt ${spec.volt[0]}-${spec.volt[1]}V | Cycle ≤ ${spec.maxCycleMin} นาที</span>`;
+      ? `<span class="badge b-red">⚠️ ค่าหลุดเกณฑ์มาตรฐาน / Out of Spec (${spec.label}): ${warnings.join(" | ")}</span>`
+      : `<span class="badge b-green">✅ เกณฑ์มาตรฐาน / Standard Spec (${spec.label}): High ${spec.highPsi[0]}-${spec.highPsi[1]} PSI | Low ${spec.lowPsi[0]}-${spec.lowPsi[1]} PSI | Volt ${spec.volt[0]}-${spec.volt[1]}V | Cycle ≤ ${spec.maxCycleMin} min</span>`;
   },
 
   searchPartsForJob() {
@@ -171,10 +166,10 @@ window.HTH_JOB = {
             <td><strong>${p.Part_Code}</strong></td>
             <td><span class="badge b-blue">${p.Part_Prefix}</span></td>
             <td>${p.Part_Name_TH}</td>
-            <td><button class="btn btn-primary" style="padding:3px 8px;font-size:11px;" onclick="HTH_JOB.addPart('${p.Part_Code}','${p.Part_Prefix}','${String(p.Part_Name_TH).replace(/'/g, "")}')">+ เลือก</button></td>
+            <td><button class="btn btn-primary" style="padding:3px 8px;font-size:11px;" onclick="HTH_JOB.addPart('${p.Part_Code}','${p.Part_Prefix}','${String(p.Part_Name_TH).replace(/'/g, "")}')">+ Add</button></td>
           </tr>
         `).join("")
-      : `<tr><td colspan="4" style="color:var(--muted);text-align:center;">ไม่พบรายการอะไหล่</td></tr>`;
+      : `<tr><td colspan="4" style="color:var(--muted);text-align:center;">ไม่พบรายการ / No parts found</td></tr>`;
   },
 
   addPart(code, prefix, name) {
@@ -193,7 +188,7 @@ window.HTH_JOB = {
     const tbody = document.getElementById("jrSelectedPartsBody");
     if (!tbody) return;
     if (!this.selectedParts.length) {
-      tbody.innerHTML = `<tr><td colspan="5" style="color:var(--muted);text-align:center;">ยังไม่มีรายการอะไหล่ (งดระบุราคาในใบ Job Report ตามนโยบายบริษัท)</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="5" style="color:var(--muted);text-align:center;">ยังไม่มีรายการอะไหล่ (งดระบุราคา) / No parts selected (Strict No-Price)</td></tr>`;
       return;
     }
     tbody.innerHTML = this.selectedParts.map((p, idx) => `
@@ -202,7 +197,7 @@ window.HTH_JOB = {
         <td><strong>${p.code}</strong></td>
         <td>${p.name}</td>
         <td><input type="number" min="1" value="${p.qty}" style="width:60px;" onchange="HTH_JOB.selectedParts[${idx}].qty = Number(this.value || 1)" /></td>
-        <td><button class="btn" style="padding:2px 6px;" onclick="HTH_JOB.removePart(${idx})">ลบ</button></td>
+        <td><button class="btn" style="padding:2px 6px;" onclick="HTH_JOB.removePart(${idx})">✕</button></td>
       </tr>
     `).join("");
   },
@@ -344,7 +339,7 @@ window.HTH_JOB = {
     document.getElementById("jrFollowUpScope").value = j.followUpScope !== "-" ? j.followUpScope : "";
     this.selectedParts = JSON.parse(JSON.stringify(j.parts || []));
     this.renderSelectedParts();
-    window.HTH_APP.toast(`📂 โหลด Job Report ${jobId} เรียบร้อย`);
+    window.HTH_APP.toast(`📂 โหลด Job Report / Loaded ${jobId}`);
   },
 
   renderJobReportsHistory() {
@@ -352,7 +347,7 @@ window.HTH_JOB = {
     if (!tbody) return;
     const list = window.HTH_API.store.jobReports;
     if (!list.length) {
-      tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted);text-align:center;">ยังไม่มีประวัติ Job Report ที่บันทึก</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="5" style="color:var(--muted);text-align:center;">ยังไม่มีประวัติใบงาน / No Job Reports recorded yet</td></tr>`;
       return;
     }
     tbody.innerHTML = list.slice(0, 25).map(j => `
@@ -360,10 +355,10 @@ window.HTH_JOB = {
         <td><strong>${j.jobId}</strong><br/><span style="font-size:10.5px;color:var(--muted);">${j.jobDate}</span></td>
         <td><strong>${j.serialNumber}</strong> (${j.model})<br/><span style="font-size:11px;">${j.customerName}</span></td>
         <td>${j.technician}</td>
-        <td><span class="badge ${j.resultStatus === "NEED_QT2" ? "b-purple" : "b-green"}">${j.resultStatus === "NEED_QT2" ? "ต้องเสนอราคารอบ 2 (QT-2)" : "ซ่อมจบหน้างาน"}</span></td>
+        <td><span class="badge ${j.resultStatus === "NEED_QT2" ? "b-purple" : "b-green"}">${j.resultStatus === "NEED_QT2" ? "เสนอราคารอบ 2 / Need QT-2" : "จบงาน / Completed"}</span></td>
         <td style="display:flex;gap:4px;flex-wrap:wrap;">
-          <button class="btn" style="padding:3px 7px;font-size:11px;" onclick="HTH_JOB.loadJobReportById('${j.jobId}')">เปิดดู</button>
-          <button class="btn btn-purple" style="padding:3px 7px;font-size:11px;" onclick="HTH_WORKFLOW.openQuotationFromJobReport(HTH_API.store.jobReports.find(x=>x.jobId==='${j.jobId}'))">➡️ ออก QT-2</button>
+          <button class="btn" style="padding:3px 7px;font-size:11px;" onclick="HTH_JOB.loadJobReportById('${j.jobId}')">Open</button>
+          <button class="btn btn-purple" style="padding:3px 7px;font-size:11px;" onclick="HTH_WORKFLOW.openQuotationFromJobReport(HTH_API.store.jobReports.find(x=>x.jobId==='${j.jobId}'))">➡️ QT-2</button>
           <button class="btn btn-primary" style="padding:3px 7px;font-size:11px;" onclick="HTH_JOB.openInspPmFromJob(HTH_API.store.jobReports.find(x=>x.jobId==='${j.jobId}'),'INSPECTION')">📋 Insp</button>
           <button class="btn btn-green" style="padding:3px 7px;font-size:11px;" onclick="HTH_JOB.openInspPmFromJob(HTH_API.store.jobReports.find(x=>x.jobId==='${j.jobId}'),'PM')">✨ PM</button>
         </td>
@@ -374,43 +369,44 @@ window.HTH_JOB = {
   buildJobSheetHtml(job, copyBadgeText, copyColor) {
     const partsRows = job.parts.length
       ? job.parts.map((p, i) => `<tr><td style="border:1px solid #cbd5e1;padding:4px;text-align:center;">${i+1}</td><td style="border:1px solid #cbd5e1;padding:4px;">${p.code}</td><td style="border:1px solid #cbd5e1;padding:4px;">${p.name}</td><td style="border:1px solid #cbd5e1;padding:4px;text-align:center;">${p.qty}</td></tr>`).join("")
-      : `<tr><td colspan="4" style="border:1px solid #cbd5e1;padding:5px;text-align:center;color:#64748b;">ไม่มีรายการเปลี่ยนอะไหล่ (งดระบุราคา)</td></tr>`;
+      : `<tr><td colspan="4" style="border:1px solid #cbd5e1;padding:5px;text-align:center;color:#64748b;">ไม่มีรายการเปลี่ยนอะไหล่ (งดระบุราคา) / No Spare Parts Replaced (Strict No-Price Policy)</td></tr>`;
 
     return `
       <div style="border:2px solid #1B365D;padding:15px;font-family:Tahoma,sans-serif;color:#0f172a;background:#fff;">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #1B365D;padding-bottom:7px;margin-bottom:8px;">
           <div>
-            <h2 style="margin:0;color:#1B365D;font-size:15.5px;">HOSHIZAKI (THAILAND) LIMITED</h2>
+            <h2 style="margin:0;color:#1B365D;font-size:15px;">บริษัท โฮชิซากิ (ประเทศไทย) จำกัด / HOSHIZAKI (THAILAND) LIMITED</h2>
             <div style="font-size:11px;color:#475569;">ใบรายงานการบริการและซ่อมบำรุง / FIELD SERVICE JOB REPORT</div>
           </div>
-          <div style="text-align:right;font-size:11px;">
+          <div style="text-align:right;font-size:10.5px;">
             <span style="display:inline-block;padding:2px 8px;border-radius:4px;background:${copyColor};color:#fff;font-weight:bold;margin-bottom:3px;">${copyBadgeText}</span><br/>
-            <strong>JOB NO:</strong> ${job.jobId} | <strong>DATE:</strong> ${job.jobDate}
+            <strong>เลขที่ / Job No.:</strong> ${job.jobId} | <strong>วันที่ / Date:</strong> ${job.jobDate}
           </div>
         </div>
-        ${job.grounding.noGround ? `<div style="background:#fee2e2;border:1px solid #dc2626;color:#991b1b;padding:5px 8px;font-weight:bold;font-size:11px;margin-bottom:7px;">⚠️ คำเตือนความปลอดภัย: พบหน้างานไม่มีสายดิน (No Ground) แจ้งลูกค้าดำเนินการติดตั้งสายดินเพื่อความปลอดภัย</div>` : ""}
-        <table style="width:100%;border-collapse:collapse;font-size:11px;margin-bottom:8px;">
-          <tr><td style="border:1px solid #cbd5e1;padding:4px;background:#f8fafc;width:18%;"><strong>ลูกค้า / ร้าน:</strong></td><td style="border:1px solid #cbd5e1;padding:4px;width:32%;">${job.customerName}</td><td style="border:1px solid #cbd5e1;padding:4px;background:#f8fafc;width:18%;"><strong>Serial No.:</strong></td><td style="border:1px solid #cbd5e1;padding:4px;width:32%;">${job.serialNumber}</td></tr>
-          <tr><td style="border:1px solid #cbd5e1;padding:4px;background:#f8fafc;"><strong>ตัวแทนจำหน่าย:</strong></td><td style="border:1px solid #cbd5e1;padding:4px;">${job.dealerName}</td><td style="border:1px solid #cbd5e1;padding:4px;background:#f8fafc;"><strong>รุ่นเครื่อง (Model):</strong></td><td style="border:1px solid #cbd5e1;padding:4px;">${job.model}</td></tr>
-          <tr><td style="border:1px solid #cbd5e1;padding:4px;background:#f8fafc;"><strong>ผู้ติดต่อ / โทร:</strong></td><td style="border:1px solid #cbd5e1;padding:4px;">${job.contactName} (${job.phone})</td><td style="border:1px solid #cbd5e1;padding:4px;background:#f8fafc;"><strong>ช่างผู้รับผิดชอบ:</strong></td><td style="border:1px solid #cbd5e1;padding:4px;">${job.technician}</td></tr>
+        ${job.grounding.noGround ? `<div style="background:#fee2e2;border:1px solid #dc2626;color:#991b1b;padding:5px 8px;font-weight:bold;font-size:10.5px;margin-bottom:7px;">⚠️ คำเตือนความปลอดภัย / SAFETY WARNING: พบหน้างานไม่มีสายดิน (No Earth Ground Detected) — แจ้งลูกค้าดำเนินการติดตั้งสายดินเพื่อความปลอดภัย</div>` : ""}
+        <table style="width:100%;border-collapse:collapse;font-size:10.5px;margin-bottom:8px;">
+          <tr><td style="border:1px solid #cbd5e1;padding:4px;background:#f8fafc;width:21%;"><strong>ลูกค้า / Customer:</strong></td><td style="border:1px solid #cbd5e1;padding:4px;width:29%;">${job.customerName}</td><td style="border:1px solid #cbd5e1;padding:4px;background:#f8fafc;width:21%;"><strong>หมายเลขเครื่อง / Serial No.:</strong></td><td style="border:1px solid #cbd5e1;padding:4px;width:29%;">${job.serialNumber}</td></tr>
+          <tr><td style="border:1px solid #cbd5e1;padding:4px;background:#f8fafc;"><strong>ตัวแทนจำหน่าย / Dealer:</strong></td><td style="border:1px solid #cbd5e1;padding:4px;">${job.dealerName}</td><td style="border:1px solid #cbd5e1;padding:4px;background:#f8fafc;"><strong>รุ่นเครื่อง / Model:</strong></td><td style="border:1px solid #cbd5e1;padding:4px;">${job.model}</td></tr>
+          <tr><td style="border:1px solid #cbd5e1;padding:4px;background:#f8fafc;"><strong>ผู้ติดต่อ / Contact:</strong></td><td style="border:1px solid #cbd5e1;padding:4px;">${job.contactName} (${job.phone})</td><td style="border:1px solid #cbd5e1;padding:4px;background:#f8fafc;"><strong>ช่างผู้รับผิดชอบ / Tech:</strong></td><td style="border:1px solid #cbd5e1;padding:4px;">${job.technician}</td></tr>
+          <tr><td style="border:1px solid #cbd5e1;padding:4px;background:#f8fafc;"><strong>อ้างอิง / Ref. Ticket/QT:</strong></td><td style="border:1px solid #cbd5e1;padding:4px;">${job.refTicketQt}</td><td style="border:1px solid #cbd5e1;padding:4px;background:#f8fafc;"><strong>สถานะประกัน / Warranty:</strong></td><td style="border:1px solid #cbd5e1;padding:4px;">${job.warranty}</td></tr>
         </table>
-        <div style="border:1px solid #cbd5e1;padding:7px;font-size:11px;margin-bottom:8px;line-height:1.45;">
-          <div><strong>1. อาการเสียที่ได้รับแจ้ง (Symptom):</strong> ${job.symptom}</div>
-          <div><strong>2. ผลการตรวจเช็ก (Detected Cause):</strong> ${job.detectedCause}</div>
-          <div><strong>3. การแก้ไขปัญหา (Action Taken):</strong> ${job.actionTaken}</div>
+        <div style="border:1px solid #cbd5e1;padding:7px;font-size:10.5px;margin-bottom:8px;line-height:1.45;">
+          <div><strong>1. อาการเสียที่ได้รับแจ้ง / Reported Symptom:</strong> ${job.symptom}</div>
+          <div><strong>2. ผลการตรวจเช็ก / Detected Cause:</strong> ${job.detectedCause}</div>
+          <div><strong>3. การแก้ไขปัญหา / Action Taken:</strong> ${job.actionTaken}</div>
           <div style="margin-top:4px;padding-top:4px;border-top:1px dashed #cbd5e1;">
-            <strong>ค่าตรวจวัด (Telemetry):</strong> High ${job.telemetry.highPsi} PSI | Low ${job.telemetry.lowPsi} PSI | Amp ${job.telemetry.amp}A | Volt ${job.telemetry.volt}V | Cycle ${job.telemetry.cycle} นาที
-            &nbsp;|&nbsp; <strong>สายดิน 4 จุด:</strong> ${[job.grounding.g1?"L-N":"",job.grounding.g2?"N-G":"",job.grounding.g3?"Ground":"",job.grounding.g4?"Breaker":""].filter(Boolean).join(", ") || "ตรวจสอบแล้ว"}
+            <strong>ค่าตรวจวัด / Field Telemetry:</strong> High ${job.telemetry.highPsi} PSI | Low ${job.telemetry.lowPsi} PSI | Amp ${job.telemetry.amp}A | Volt ${job.telemetry.volt}V | Cycle ${job.telemetry.cycle} min
+            &nbsp;|&nbsp; <strong>สายดิน 4 จุด / Grounding:</strong> ${[job.grounding.g1?"L-N":"",job.grounding.g2?"N-G":"",job.grounding.g3?"Ground":"",job.grounding.g4?"Breaker":""].filter(Boolean).join(", ") || "Checked / ตรวจสอบแล้ว"}
           </div>
-          ${job.followUpScope !== "-" ? `<div style="margin-top:4px;color:#6d28d9;"><strong>งานเพิ่มเติม / เสนอราคารอบ 2 (QT-2 Scope):</strong> ${job.followUpScope}</div>` : ""}
+          ${job.followUpScope !== "-" ? `<div style="margin-top:4px;color:#6d28d9;"><strong>งานเพิ่มเติมเสนอราคารอบ 2 / Follow-up Scope (QT-2):</strong> ${job.followUpScope}</div>` : ""}
         </div>
-        <table style="width:100%;border-collapse:collapse;font-size:11px;margin-bottom:10px;">
-          <thead><tr style="background:#f8fafc;"><th style="border:1px solid #cbd5e1;padding:4px;width:8%;">#</th><th style="border:1px solid #cbd5e1;padding:4px;width:24%;">รหัสอะไหล่</th><th style="border:1px solid #cbd5e1;padding:4px;">รายการอะไหล่ (งดระบุราคา)</th><th style="border:1px solid #cbd5e1;padding:4px;width:12%;">จำนวน</th></tr></thead>
+        <table style="width:100%;border-collapse:collapse;font-size:10.5px;margin-bottom:10px;">
+          <thead><tr style="background:#f8fafc;"><th style="border:1px solid #cbd5e1;padding:4px;width:8%;">#</th><th style="border:1px solid #cbd5e1;padding:4px;width:24%;">รหัสอะไหล่ / Part Code</th><th style="border:1px solid #cbd5e1;padding:4px;">รายการอะไหล่ (งดระบุราคา) / Description (No-Price)</th><th style="border:1px solid #cbd5e1;padding:4px;width:12%;">จำนวน / Qty</th></tr></thead>
           <tbody>${partsRows}</tbody>
         </table>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;text-align:center;font-size:11px;margin-top:10px;">
-          <div><img src="${job.custSig}" style="height:48px;border-bottom:1px solid #94a3b8;" /><br/>ลายเซ็นลูกค้า (Customer Signature)</div>
-          <div><img src="${job.techSig}" style="height:48px;border-bottom:1px solid #94a3b8;" /><br/>ลายเซ็นช่างบริการ (Technician Signature)</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;text-align:center;font-size:10.5px;margin-top:10px;">
+          <div><img src="${job.custSig}" style="height:46px;border-bottom:1px solid #94a3b8;" /><br/>ลายเซ็นลูกค้า / Customer Signature</div>
+          <div><img src="${job.techSig}" style="height:46px;border-bottom:1px solid #94a3b8;" /><br/>ลายเซ็นช่างบริการ / Technician Signature</div>
         </div>
       </div>
     `;
@@ -422,10 +418,10 @@ window.HTH_JOB = {
     area.style.display = "block";
     area.innerHTML = `
       <div class="page-break-after">
-        ${this.buildJobSheetHtml(job, "ต้นฉบับ (ORIGINAL — สำหรับบริษัท / Service Admin)", "#1B365D")}
+        ${this.buildJobSheetHtml(job, "ต้นฉบับ (สำหรับบริษัท / Service Admin) • ORIGINAL COPY", "#1B365D")}
       </div>
       <div>
-        ${this.buildJobSheetHtml(job, "สำเนา (CUSTOMER COPY — สำหรับลูกค้าเก็บไว้)", "#0F6CBD")}
+        ${this.buildJobSheetHtml(job, "สำเนา (สำหรับลูกค้าเก็บไว้) • CUSTOMER COPY", "#0F6CBD")}
       </div>
     `;
     window.print();
@@ -434,17 +430,18 @@ window.HTH_JOB = {
 
   shareJobSummary(channel) {
     const job = this.collectJobData();
-    const partsTxt = job.parts.length ? job.parts.map(p => `${p.code} x${p.qty}`).join(", ") : "ไม่มี";
+    const partsTxt = job.parts.length ? job.parts.map(p => `${p.code} x${p.qty}`).join(", ") : "ไม่มี / None";
     const summary = [
-      `❄️ HOSHIZAKI JOB REPORT (${job.jobId})`,
-      `• วันที่: ${job.jobDate} | ช่าง: ${job.technician}`,
-      `• S/N: ${job.serialNumber} | รุ่น: ${job.model}`,
-      `• ลูกค้า: ${job.customerName} (ดีลเลอร์: ${job.dealerName})`,
-      `• อาการ/ผลตรวจ: ${job.symptom} -> ${job.detectedCause}`,
-      `• การแก้ไข: ${job.actionTaken}`,
-      `• อะไหล่ (งดราคา): ${partsTxt}`,
-      `• สถานะ: ${job.resultStatus === "NEED_QT2" ? "ส่งต่อ Service Admin ออกใบเสนอราคารอบ 2 (QT-2)" : "ดำเนินการเสร็จสมบูรณ์"}`
-    ].join("\n");
+      `❄️ HOSHIZAKI JOB REPORT / ใบรายงานบริการ (${job.jobId})`,
+      `• วันที่ / Date: ${job.jobDate} | ช่าง / Tech: ${job.technician}`,
+      `• S/N & รุ่น / Model: ${job.serialNumber} | ${job.model}`,
+      `• ลูกค้า / Customer: ${job.customerName} (Dealer: ${job.dealerName})`,
+      `• อาการและผลตรวจ / Symptom & Findings: ${job.symptom} -> ${job.detectedCause}`,
+      `• การแก้ไข / Action Taken: ${job.actionTaken}`,
+      `• อะไหล่ (งดราคา) / Parts (No-Price): ${partsTxt}`,
+      `• สถานะ / Status: ${job.resultStatus === "NEED_QT2" ? "ส่งต่อ Service Admin ออกใบเสนอราคารอบ 2 (QT-2) / Forwarded for QT-2" : "ดำเนินการเสร็จสมบูรณ์ / Completed"}`
+    ].join("
+");
 
     if (navigator.clipboard) navigator.clipboard.writeText(summary).catch(() => {});
 
@@ -457,11 +454,11 @@ window.HTH_JOB = {
     } else if (channel === "TELEGRAM") {
       window.open(`https://t.me/share/url?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(summary)}`, "_blank");
     }
-    window.HTH_APP.toast(`📤 เตรียมแชร์ Job Report (${job.jobId}) ผ่าน ${channel} และคัดลอกข้อความแล้ว!`);
+    window.HTH_APP.toast(`📤 เตรียมแชร์ข้อมูล 2 ภาษา (TH/EN) ผ่าน ${channel} เรียบร้อย!`);
   },
 
   // ============================================================================
-  // STEP 4: LINKED INSPECTION REPORT & PM REPORT (PULLED FROM JOB REPORT)
+  // STEP 4: BILINGUAL TH/EN INSPECTION REPORT & PM REPORT (FROM JOB REPORT)
   // ============================================================================
   openInspPmFromJob(job, reportType) {
     window.HTH_APP.switchView("insp_pm");
@@ -477,15 +474,15 @@ window.HTH_JOB = {
     document.getElementById("ipCustomer").value = job.customerName;
     document.getElementById("ipTech").value = job.technician;
     document.getElementById("ipFindings").value =
-      `ดึงข้อมูลจาก Job Report: ${job.jobId} | อาการ: ${job.symptom} | สาเหตุ: ${job.detectedCause} | การแก้ไข: ${job.actionTaken} | Telemetry: High ${job.telemetry?.highPsi || "-"} / Low ${job.telemetry?.lowPsi || "-"} PSI, ${job.telemetry?.amp || "-"}A, ${job.telemetry?.volt || "-"}V`;
-    window.HTH_APP.toast(`✅ ดึงข้อมูลจาก ${job.jobId} มาสร้าง ${reportType === "PM" ? "PM Report" : "Inspection Report"} เรียบร้อย!`);
+      `อ้างอิง / Ref. Job Report: ${job.jobId} | อาการ / Symptom: ${job.symptom} | สาเหตุ / Cause: ${job.detectedCause} | การแก้ไข / Action: ${job.actionTaken} | Telemetry: High ${job.telemetry?.highPsi || "-"} / Low ${job.telemetry?.lowPsi || "-"} PSI, ${job.telemetry?.amp || "-"}A, ${job.telemetry?.volt || "-"}V`;
+    window.HTH_APP.toast(`✅ ดึงข้อมูลจาก ${job.jobId} สร้าง ${reportType === "PM" ? "PM Report" : "Inspection Report"} เรียบร้อย`);
   },
 
   pullSelectedJobIntoInspPm() {
     const selId = document.getElementById("ipJobSelector").value;
     const job = window.HTH_API.store.jobReports.find(x => x.jobId === selId);
     if (!job) {
-      window.HTH_APP.toast("⚠️ กรุณาเลือกเลขที่ Job Report ที่ต้องการดึงข้อมูล");
+      window.HTH_APP.toast("⚠️ กรุณาเลือกเลขที่ Job Report / Please select a Job Report");
       return;
     }
     this.openInspPmFromJob(job, this.activeInspPmType);
@@ -527,7 +524,7 @@ window.HTH_JOB = {
     else window.HTH_API.store.inspPmReports.unshift(rec);
     window.HTH_API.saveStore();
     this.renderInspPmHistory();
-    window.HTH_APP.toast(`✅ บันทึก ${rec.reportType === "PM" ? "PM Report" : "Inspection Report"} (${docId}) เรียบร้อย!`);
+    window.HTH_APP.toast(`✅ บันทึกเอกสาร / Saved ${docId}`);
   },
 
   renderInspPmHistory() {
@@ -536,20 +533,20 @@ window.HTH_JOB = {
       const jobs = window.HTH_API.store.jobReports;
       sel.innerHTML = jobs.length
         ? jobs.map(j => `<option value="${j.jobId}">${j.jobId} — S/N: ${j.serialNumber} (${j.model}) | ${j.customerName}</option>`).join("")
-        : `<option value="">-- ยังไม่มี Job Report (เปิดใบงานในเมนู 3 ก่อน) --</option>`;
+        : `<option value="">-- ยังไม่มี Job Report / No Job Report available yet --</option>`;
     }
 
     const tbody = document.getElementById("ipHistoryBody");
     if (!tbody) return;
     const list = window.HTH_API.store.inspPmReports;
     if (!list.length) {
-      tbody.innerHTML = `<tr><td colspan="5" style="color:var(--muted);text-align:center;">ยังไม่มีประวัติ Inspection / PM Report</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="5" style="color:var(--muted);text-align:center;">ยังไม่มีประวัติ / No Inspection or PM Reports yet</td></tr>`;
       return;
     }
     tbody.innerHTML = list.slice(0, 20).map(r => `
       <tr>
         <td><strong>${r.docId}</strong> <span class="badge ${r.reportType === "PM" ? "b-green" : "b-blue"}">${r.reportType}</span></td>
-        <td>อ้างอิง: <strong>${r.refJobId}</strong></td>
+        <td>Ref: <strong>${r.refJobId}</strong></td>
         <td><strong>${r.serialNumber}</strong> (${r.model})</td>
         <td>${r.customerName}</td>
         <td>${r.docDate}</td>
@@ -560,32 +557,59 @@ window.HTH_JOB = {
   printInspPmA4() {
     const docId = document.getElementById("ipDocId").value;
     const isPm = this.activeInspPmType === "PM";
-    const title = isPm ? "PREVENTIVE MAINTENANCE & BIG CLEANING REPORT (PM REPORT)" : "MACHINE INSPECTION REPORT (ใบตรวจเช็กสภาพเครื่อง)";
+    const title = isPm
+      ? "ใบรายงานการบำรุงรักษาและล้างทำความสะอาด / PREVENTIVE MAINTENANCE & BIG CLEANING REPORT (PM)"
+      : "ใบรายงานการตรวจเช็กสภาพเครื่อง / MACHINE INSPECTION REPORT";
+
+    const pmTableHtml = `
+      <table style="width:100%;border-collapse:collapse;font-size:11px;margin-top:8px;">
+        <thead>
+          <tr style="background:#1B365D;color:#fff;">
+            <th style="border:1px solid #cbd5e1;padding:5px;width:8%;">#</th>
+            <th style="border:1px solid #cbd5e1;padding:5px;">รายการตรวจเช็กและบำรุงรักษา / Preventive Maintenance Checklist (Before / After)</th>
+            <th style="border:1px solid #cbd5e1;padding:5px;width:24%;text-align:center;">ผลการดำเนินการ / Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="border:1px solid #cbd5e1;padding:4px;text-align:center;">1</td><td style="border:1px solid #cbd5e1;padding:4px;">ล้างแผงคอยล์ร้อนและแผ่นกรองฝุ่น / Condenser Coil &amp; Air Filter Cleaning</td><td style="border:1px solid #cbd5e1;padding:4px;text-align:center;">${document.getElementById("pmC1").checked ? "✅ ดำเนินการแล้ว / Completed" : "-"}</td></tr>
+          <tr><td style="border:1px solid #cbd5e1;padding:4px;text-align:center;">2</td><td style="border:1px solid #cbd5e1;padding:4px;">ล้างตะกรันแผงทำน้ำแข็ง / Evaporator Descaling &amp; Cleaning</td><td style="border:1px solid #cbd5e1;padding:4px;text-align:center;">${document.getElementById("pmC2").checked ? "✅ ดำเนินการแล้ว / Completed" : "-"}</td></tr>
+          <tr><td style="border:1px solid #cbd5e1;padding:4px;text-align:center;">3</td><td style="border:1px solid #cbd5e1;padding:4px;">ล้างถังเก็บน้ำแข็งและถาดรองน้ำ / Ice Storage Bin &amp; Water Pan Cleaning</td><td style="border:1px solid #cbd5e1;padding:4px;text-align:center;">${document.getElementById("pmC3").checked ? "✅ ดำเนินการแล้ว / Completed" : "-"}</td></tr>
+          <tr><td style="border:1px solid #cbd5e1;padding:4px;text-align:center;">4</td><td style="border:1px solid #cbd5e1;padding:4px;">ทะลวงท่อน้ำทิ้งและตรวจวาล์วน้ำเข้า / Drain Line Flushing &amp; Inlet Valve Check</td><td style="border:1px solid #cbd5e1;padding:4px;text-align:center;">${document.getElementById("pmC4").checked ? "✅ ดำเนินการแล้ว / Completed" : "-"}</td></tr>
+          <tr><td style="border:1px solid #cbd5e1;padding:4px;text-align:center;">5</td><td style="border:1px solid #cbd5e1;padding:4px;">ฆ่าเชื้อระบบน้ำครบขั้นตอน / Full Water System Sanitization</td><td style="border:1px solid #cbd5e1;padding:4px;text-align:center;">${document.getElementById("pmC5").checked ? "✅ ดำเนินการแล้ว / Completed" : "-"}</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:6px;font-size:11px;"><strong>กำหนดนัด PM ครั้งถัดไป / Next Scheduled PM Date:</strong> ${document.getElementById("pmNextDate").value || "-"}</div>
+    `;
+
     const area = document.getElementById("a4PrintArea");
     area.style.display = "block";
     area.innerHTML = `
       <div style="border:2px solid #1B365D;padding:18px;font-family:Tahoma,sans-serif;color:#0f172a;">
         <div style="display:flex;justify-content:space-between;border-bottom:2px solid #1B365D;padding-bottom:8px;margin-bottom:10px;">
           <div>
-            <h2 style="margin:0;color:#1B365D;font-size:15.5px;">HOSHIZAKI (THAILAND) LIMITED</h2>
-            <div style="font-size:11.5px;color:#475569;">${title}</div>
+            <h2 style="margin:0;color:#1B365D;font-size:15px;">บริษัท โฮชิซากิ (ประเทศไทย) จำกัด / HOSHIZAKI (THAILAND) LIMITED</h2>
+            <div style="font-size:11px;color:#475569;">${title}</div>
           </div>
-          <div style="text-align:right;font-size:11.5px;">
-            <div><strong>DOC NO:</strong> ${docId}</div>
-            <div><strong>REF JOB:</strong> ${document.getElementById("ipRefJobId").value || "-"}</div>
-            <div><strong>DATE:</strong> ${document.getElementById("ipDate").value}</div>
+          <div style="text-align:right;font-size:11px;">
+            <div><strong>เลขที่เอกสาร / Doc No.:</strong> ${docId}</div>
+            <div><strong>อ้างอิงใบงาน / Ref. Job:</strong> ${document.getElementById("ipRefJobId").value || "-"}</div>
+            <div><strong>วันที่ / Date:</strong> ${document.getElementById("ipDate").value}</div>
           </div>
         </div>
-        <table style="width:100%;border-collapse:collapse;font-size:11.5px;margin-bottom:10px;">
-          <tr><td style="border:1px solid #cbd5e1;padding:5px;background:#f8fafc;width:20%;"><strong>ลูกค้า / ร้าน:</strong></td><td style="border:1px solid #cbd5e1;padding:5px;width:30%;">${document.getElementById("ipCustomer").value}</td><td style="border:1px solid #cbd5e1;padding:5px;background:#f8fafc;width:20%;"><strong>Serial No.:</strong></td><td style="border:1px solid #cbd5e1;padding:5px;width:30%;">${document.getElementById("ipSn").value} (${document.getElementById("ipModel").value})</td></tr>
-          <tr><td style="border:1px solid #cbd5e1;padding:5px;background:#f8fafc;"><strong>ตัวแทนจำหน่าย:</strong></td><td style="border:1px solid #cbd5e1;padding:5px;">${document.getElementById("ipDealer").value}</td><td style="border:1px solid #cbd5e1;padding:5px;background:#f8fafc;"><strong>ช่างผู้ตรวจ:</strong></td><td style="border:1px solid #cbd5e1;padding:5px;">${document.getElementById("ipTech").value}</td></tr>
+        <table style="width:100%;border-collapse:collapse;font-size:11px;margin-bottom:10px;">
+          <tr><td style="border:1px solid #cbd5e1;padding:5px;background:#f8fafc;width:22%;"><strong>ลูกค้า / Customer:</strong></td><td style="border:1px solid #cbd5e1;padding:5px;width:28%;">${document.getElementById("ipCustomer").value}</td><td style="border:1px solid #cbd5e1;padding:5px;background:#f8fafc;width:22%;"><strong>เครื่อง / S/N &amp; Model:</strong></td><td style="border:1px solid #cbd5e1;padding:5px;width:28%;">${document.getElementById("ipSn").value} (${document.getElementById("ipModel").value})</td></tr>
+          <tr><td style="border:1px solid #cbd5e1;padding:5px;background:#f8fafc;"><strong>ตัวแทนจำหน่าย / Dealer:</strong></td><td style="border:1px solid #cbd5e1;padding:5px;">${document.getElementById("ipDealer").value}</td><td style="border:1px solid #cbd5e1;padding:5px;background:#f8fafc;"><strong>ช่างผู้ตรวจ / Technician:</strong></td><td style="border:1px solid #cbd5e1;padding:5px;">${document.getElementById("ipTech").value}</td></tr>
         </table>
-        <div style="border:1px solid #cbd5e1;padding:8px;font-size:11.5px;margin-bottom:10px;line-height:1.5;">
-          <div><strong>สรุปผลการตรวจเช็กจากหน้างาน (Linked Findings):</strong> ${document.getElementById("ipFindings").value}</div>
+        <div style="border:1px solid #cbd5e1;padding:8px;font-size:11px;margin-bottom:10px;line-height:1.5;">
+          <div><strong>สรุปผลการตรวจเช็กจากหน้างาน / Linked Field Findings:</strong> ${document.getElementById("ipFindings").value}</div>
           ${isPm
-            ? `<div style="margin-top:6px;"><strong>รายการ PM Before / After:</strong> ล้างคอยล์ร้อน (${document.getElementById("pmC1").checked?"✓":"-"}), ล้างแผงทำน้ำแข็ง (${document.getElementById("pmC2").checked?"✓":"-"}), ล้างถังเก็บน้ำแข็ง (${document.getElementById("pmC3").checked?"✓":"-"}), ล้างท่อน้ำทิ้ง (${document.getElementById("pmC4").checked?"✓":"-"}), ฆ่าเชื้อ Sanitize (${document.getElementById("pmC5").checked?"✓":"-"}) | นัด PM ครั้งถัดไป: ${document.getElementById("pmNextDate").value || "-"}</div>`
-            : `<div style="margin-top:6px;"><strong>ผลประเมินสภาพเครื่อง (Inspection Verdict):</strong> ${document.getElementById("ipInspCondition").value}</div>`
+            ? pmTableHtml
+            : `<div style="margin-top:8px;padding:6px;background:#eff6ff;border:1px solid #93c5fd;"><strong>ผลประเมินสภาพเครื่อง / Inspection Verdict:</strong> ${document.getElementById("ipInspCondition").value}</div>`
           }
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;text-align:center;font-size:11px;margin-top:24px;">
+          <div><div style="height:40px;border-bottom:1px solid #94a3b8;"></div>ลายเซ็นลูกค้า / Customer Signature</div>
+          <div><div style="height:40px;border-bottom:1px solid #94a3b8;"></div>ลายเซ็นช่างผู้ตรวจสอบ / Inspector &amp; Technician Signature</div>
         </div>
       </div>
     `;

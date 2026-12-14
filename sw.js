@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hth-omni-v2-workflow-v2.2';
+const CACHE_NAME = 'hth-omni-v2-bilingual-v2.3';
 const ASSETS = [
   './',
   './index.html',
