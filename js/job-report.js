@@ -268,13 +268,9 @@ window.HTH_JOB = {
 
   searchPartsForJob() {
     const pfx = document.getElementById("jrPartPrefix").value;
-    const kw = document.getElementById("jrPartQuery").value.trim().toUpperCase();
-    const list = window.HTH_API.cache.parts || [];
-    const matches = list.filter(p => {
-      const okPfx = !pfx || String(p.Part_Prefix || "").toUpperCase() === pfx;
-      const okKw = !kw || `${p.Part_Code} ${p.Part_Name_TH}`.toUpperCase().includes(kw);
-      return okPfx && okKw;
-    }).slice(0, 10);
+    const kw = document.getElementById("jrPartQuery").value.trim();
+    const allMatches = window.HTH_API.smartSearchParts(kw, pfx);
+    const matches = allMatches.slice(0, 15);
 
     const tbody = document.getElementById("jrPartSearchBody");
     if (!tbody) return;
@@ -413,6 +409,18 @@ window.HTH_JOB = {
       });
     } catch (e) {}
 
+    // Deduct used spare parts from Technician Van Stock automatically
+    if (Array.isArray(job.parts) && job.parts.length > 0 && window.HTH_APP && typeof window.HTH_APP.deductVanStockForJob === "function") {
+      window.HTH_APP.deductVanStockForJob(job.technician, job.parts, job.jobId);
+    }
+
+    // Auto-notify K.Wanwipha + CC all Service staff + service@hoshizaki.co.th with PDF attachment
+    window.HTH_API.notifyAndArchiveServiceDoc(
+      "JOB_REPORT_SAVED",
+      job,
+      `บันทึกใบงานช่าง ${job.jobId} (${job.model} S/N: ${job.serialNumber}) โดย ${job.technician}`
+    ).catch(() => {});
+
     if (nextAction === "LINK_QT2") {
       window.HTH_WORKFLOW.openQuotationFromJobReport(job);
     } else if (nextAction === "TO_INSPECTION") {
@@ -420,7 +428,7 @@ window.HTH_JOB = {
     } else if (nextAction === "TO_PM") {
       this.openInspPmFromJob(job, "PM");
     } else {
-      window.HTH_APP.toast(`✅ บันทึก Job Report (${job.jobId}) ส่งเข้าส่วนกลาง Service Admin เรียบร้อย!`);
+      window.HTH_APP.toast(`✅ บันทึก Job Report (${job.jobId}) + ส่งแจ้งเตือนและแนบ PDF เข้าเมล์ wanwipha@hoshizaki.co.th (CC แผนก Service) เรียบร้อย!`);
     }
   },
 
@@ -613,6 +621,28 @@ window.HTH_JOB = {
     document.getElementById("ipTypePmBtn").classList.toggle("active", type === "PM");
     document.getElementById("ipInspectionSection").style.display = type === "INSPECTION" ? "block" : "none";
     document.getElementById("ipPmSection").style.display = type === "PM" ? "block" : "none";
+    if (type === "PM" && !document.getElementById("pmNextDate").value) {
+      const next90 = new Date(Date.now() + 90 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+      document.getElementById("pmNextDate").value = next90;
+    }
+  },
+
+  createRenewalQtFromPm(docId) {
+    const r = (window.HTH_API.store.inspPmReports || []).find(x => x.docId === docId);
+    if (!r) return;
+    window.HTH_APP.switchView("quotation");
+    window.HTH_WORKFLOW.resetQuotationForm("QT-1");
+    document.getElementById("qtRefDoc").value = r.docId;
+    document.getElementById("qtSn").value = r.serialNumber !== "-" ? r.serialNumber : "";
+    document.getElementById("qtModel").value = r.model !== "-" ? r.model : "";
+    document.getElementById("qtDealer").value = r.dealerName !== "-" ? r.dealerName : "";
+    document.getElementById("qtCustomer").value = r.customerName !== "-" ? r.customerName : "";
+    document.getElementById("qtSiteName").value = r.customerName !== "-" ? r.customerName : "";
+    document.getElementById("qtReportNote").value =
+      `RENEWAL PM & BIG CLEANING PACKAGE (REF. ${r.docId} | DUE: ${r.pmChecklist?.nextPmDate || "QUARTERLY"})
+VALIDITY : QUOTATION IS VALID FOR 30 DAYS`;
+    window.HTH_WORKFLOW.addQtLine("SERVICE CHARGE", "SERVICE FEE FOR BIG CLEANING MACHINE & QUARTERLY PM / ค่าบริการล้างใหญ่และบำรุงรักษารายไตรมาส", 1, "JOB", 3500, "%", 0);
+    window.HTH_APP.toast(`💰 สร้างใบเสนอราคาต่อรอบ PM (${r.customerName} — ${r.model}) เรียบร้อย!`);
   },
 
   saveInspPmReport() {
@@ -668,9 +698,39 @@ window.HTH_JOB = {
         <td>Ref: <strong>${r.refJobId}</strong></td>
         <td><strong>${r.serialNumber}</strong> (${r.model})</td>
         <td>${r.customerName}</td>
-        <td>${r.docDate}</td>
+        <td>${r.docDate} ${r.pmChecklist?.nextPmDate && r.pmChecklist.nextPmDate !== "-" ? `<br/><span style="font-size:10.5px;color:#15803d;">Next PM: ${r.pmChecklist.nextPmDate}</span>` : ""}</td>
       </tr>
     `).join("");
+
+    // Render Recurring PM Renewal Schedule table
+    const pmDueBody = document.getElementById("pmUpcomingDueBody");
+    if (pmDueBody) {
+      const pmItems = list.filter(r => r.pmChecklist && r.pmChecklist.nextPmDate && r.pmChecklist.nextPmDate !== "-")
+        .sort((a, b) => String(a.pmChecklist.nextPmDate).localeCompare(String(b.pmChecklist.nextPmDate)));
+      if (!pmItems.length) {
+        pmDueBody.innerHTML = `<tr><td colspan="5" style="color:var(--muted);text-align:center;">ยังไม่มีกำหนดนัด PM รอบถัดไป</td></tr>`;
+      } else {
+        const nowMs = Date.now();
+        pmDueBody.innerHTML = pmItems.map(r => {
+          const dueMs = Date.parse(r.pmChecklist.nextPmDate);
+          const daysLeft = isNaN(dueMs) ? 999 : Math.ceil((dueMs - nowMs) / (24 * 60 * 60 * 1000));
+          const dueBadge = daysLeft <= 30
+            ? `<span class="badge b-red blink-alert">⏰ ครบกำหนดใน ${Math.max(0, daysLeft)} วัน</span>`
+            : `<span class="badge b-blue">อีก ${daysLeft} วัน</span>`;
+          return `
+            <tr>
+              <td><strong>${r.pmChecklist.nextPmDate}</strong> ${dueBadge}</td>
+              <td><strong>${r.serialNumber}</strong> (${r.model})</td>
+              <td>${r.customerName}</td>
+              <td>${r.technician}</td>
+              <td>
+                <button class="btn btn-amber" style="padding:3px 8px;font-size:11px;" onclick="HTH_JOB.createRenewalQtFromPm('${r.docId}')">💰 ออก QT ต่อรอบ PM</button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+    }
   },
 
   printInspPmA4() {

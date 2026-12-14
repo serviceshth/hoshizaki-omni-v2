@@ -576,3 +576,86 @@ tr:hover td { background: #f8fafc; }
   }
   .page-break-after { page-break-after: always; break-after: page; }
 }
+
+
+/* ============================================================================
+   V2.11 COMPACT FOCUS MODE, COLLAPSIBLE SIDEBAR & AUDIT BADGES
+   ============================================================================ */
+.sidebar {
+  transition: width 0.2s ease, left 0.2s ease;
+}
+body.sidebar-collapsed .sidebar {
+  width: 54px;
+  overflow: hidden;
+}
+body.sidebar-collapsed .sb-brand-sub,
+body.sidebar-collapsed .sb-group-lbl,
+body.sidebar-collapsed .sb-footer div,
+body.sidebar-collapsed .sb-btn span:not(.sb-ico),
+body.sidebar-collapsed .sb-btn .badge {
+  display: none !important;
+}
+body.sidebar-collapsed .sb-btn {
+  justify-content: center;
+  padding: 9px 4px;
+  font-size: 16px;
+}
+body.sidebar-collapsed .sb-brand {
+  padding: 10px 6px;
+  text-align: center;
+}
+
+/* Compact Focus Mode: minimizes header & banners so data tables fill the screen */
+body.compact-ui .topbar {
+  min-height: 36px;
+  padding: 3px 10px;
+}
+body.compact-ui .page-heading {
+  font-size: 12px;
+}
+body.compact-ui .workspace {
+  padding: 6px 10px;
+}
+body.compact-ui .card {
+  padding: 8px 10px;
+  margin-bottom: 8px;
+}
+body.compact-ui .card-hdr {
+  padding-bottom: 5px;
+  margin-bottom: 6px;
+}
+body.compact-ui .kpi-grid-4,
+body.compact-ui .wf-bar-5,
+body.compact-ui .blink-banner {
+  display: none !important;
+}
+body.compact-ui .collapsible-section.collapsed-body {
+  display: none !important;
+}
+.collapsible-section.collapsed-body {
+  display: none !important;
+}
+
+.audit-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  padding: 6px 10px;
+  margin-bottom: 8px;
+  font-size: 11.5px;
+}
+.audit-strip.needs-wanwipha {
+  background: #fffbeb;
+  border-color: #f59e0b;
+  border-left: 4px solid #d97706;
+}
+.audit-strip.sent-done {
+  background: #ecfdf5;
+  border-color: #86efac;
+  border-left: 4px solid #16a34a;
+}

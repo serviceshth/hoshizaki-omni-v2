@@ -34,7 +34,7 @@
       ext: "020059980-83 ext. 31",
       region: "BKK",
       isFieldTech: false,
-      isIssuer: false,
+      isIssuer: true,
       isChecker: true,
       isApprover: true,
       active: true,
@@ -56,7 +56,7 @@
       ext: "-",
       region: "BKK",
       isFieldTech: true,
-      isIssuer: false,
+      isIssuer: true,
       isChecker: true,
       isApprover: true,
       active: true,
@@ -144,7 +144,7 @@
       ext: "-",
       region: "BKK",
       isFieldTech: true,
-      isIssuer: false,
+      isIssuer: true,
       isChecker: false,
       isApprover: false,
       active: true,
@@ -166,7 +166,7 @@
       ext: "-",
       region: "BKK",
       isFieldTech: true,
-      isIssuer: false,
+      isIssuer: true,
       isChecker: false,
       isApprover: false,
       active: true,
@@ -234,11 +234,29 @@
     if (Array.isArray(raw) && raw.length > 0) savedStaff = raw;
   } catch (e) {}
 
+  const DEFAULT_VAN_STOCK = [
+    { id: "VS-01", techName: "Mr.Surin Sarawong (Rin)", partCode: "PMP-301A", partName: "WATER CIRCULATION PUMP ASSY", qty: 2, minQty: 1 },
+    { id: "VS-02", techName: "Mr.Surin Sarawong (Rin)", partCode: "VAL-220B", partName: "WATER INLET SOLENOID VALVE 220V", qty: 2, minQty: 1 },
+    { id: "VS-03", techName: "Mr.Surin Sarawong (Rin)", partCode: "FLT-201A", partName: "CONDENSER AIR FILTER MESH", qty: 3, minQty: 1 },
+    { id: "VS-04", techName: "Mr.Nirun Sornrat (Pui)", partCode: "1508115", partName: "TYCO THERMAL CIRCUIT BREAKER W28-XQ1A-20", qty: 2, minQty: 1 },
+    { id: "VS-05", techName: "Mr.Nirun Sornrat (Pui)", partCode: "PCB-105X", partName: "CONTROLLER BOARD (IM) NEW", qty: 1, minQty: 1 },
+    { id: "VS-06", techName: "Mr.Jeerapan Phrasawang (Ceasar(ซีซ่า))", partCode: "SNS-088", partName: "FLOAT SWITCH / WATER LEVEL SENSOR", qty: 2, minQty: 1 },
+    { id: "VS-07", techName: "Mr.Pawat Warongtheradet (Prince)", partCode: "FAN-110A", partName: "CONDENSER FAN MOTOR 220V", qty: 1, minQty: 1 },
+    { id: "VS-08", techName: "Mr. Surin Tharapai (Beer)", partCode: "GSK-201W", partName: "WATER PAN GASKET & DRAIN SEAL KIT", qty: 2, minQty: 1 }
+  ];
+
+  let savedVanStock = null;
+  try {
+    const rawVs = JSON.parse(localStorage.getItem("HTH_V2_VAN_STOCK") || "null");
+    if (Array.isArray(rawVs) && rawVs.length > 0) savedVanStock = rawVs;
+  } catch (e) {}
+
+  window.HTH_V2_DEFAULT_VAN_STOCK = DEFAULT_VAN_STOCK;
   window.HTH_V2_DEFAULT_HEAD_OFFICE = DEFAULT_HEAD_OFFICE;
   window.HTH_V2_DEFAULT_SERVICE_STAFF = DEFAULT_SERVICE_STAFF;
 
   window.HTH_V2_CONFIG = {
-    APP_VERSION: "v2.10.0-SERVICE-STAFF-MANAGER",
+    APP_VERSION: "v2.12.0-KPI-PM-SCHEDULER-VAN-STOCK-CHAT-CHECKIN",
     ENV_MODE: localStorage.getItem("HTH_V2_ENV_MODE") || "SANDBOX",
     GAS_URLS: {
       SANDBOX: savedSb,
@@ -246,6 +264,7 @@
     },
     HEAD_OFFICE: Object.assign({}, DEFAULT_HEAD_OFFICE, savedProfile),
     SERVICE_STAFF: savedStaff || JSON.parse(JSON.stringify(DEFAULT_SERVICE_STAFF)),
+    VAN_STOCK: savedVanStock || JSON.parse(JSON.stringify(DEFAULT_VAN_STOCK)),
     COMPANY_CONTACT_BLOCK: [
       "For further inquiries, please contact us at:",
       "- Line Official: @hoshizakithailand",
@@ -266,8 +285,25 @@
     },
 
     getIssuersList() {
-      const list = this.getActiveStaff().filter(s => s.isIssuer).map(s => s.fullName.toUpperCase());
-      return list.length ? list : ["MS.WANWIPHA NAKAMROD"];
+      const list = this.getActiveStaff().filter(s => s.isIssuer).map(s => s.fullName);
+      return list.length ? list : [
+        "Ms.Wanwipha Nakamrod",
+        "Mr.Thanakrit Chanmokonpanit",
+        "Mr.Noparin Homhoul",
+        "Mr.Jeerapan Phrasawang"
+      ];
+    },
+
+    getServiceDepartmentEmails() {
+      const staffEmails = this.getActiveStaff()
+        .map(s => String(s.email || "").trim().toLowerCase())
+        .filter(e => e && e.includes("@"));
+      const all = Array.from(new Set(["wanwipha@hoshizaki.co.th", ...staffEmails, "service@hoshizaki.co.th"]));
+      return {
+        primaryAdminEmail: "wanwipha@hoshizaki.co.th",
+        ccEmails: all.filter(e => e !== "wanwipha@hoshizaki.co.th"),
+        allEmails: all
+      };
     },
 
     getCheckersList() {

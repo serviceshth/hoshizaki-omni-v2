@@ -296,6 +296,7 @@ window.HTH_WORKFLOW = {
     this.qtItems = [];
     this.renderQtLines();
     this.updateQtApprovalBanner();
+    this.updateQtAuditStrip(null);
   },
 
   openQuotationFromJobReport(job) {
@@ -323,26 +324,24 @@ window.HTH_WORKFLOW = {
   },
 
   searchPartsForQt() {
-    const kw = document.getElementById("qtPartSearchInput").value.trim().toUpperCase();
-    const list = window.HTH_API.cache.parts || [];
-    const matches = list.filter(p =>
-      !kw || `${p.Part_Code} ${p.Part_Prefix} ${p.Part_Name_TH}`.toUpperCase().includes(kw)
-    ).slice(0, 8);
-
+    const kw = document.getElementById("qtPartSearchInput").value.trim();
     const box = document.getElementById("qtPartQuickResults");
     if (!kw) {
       box.innerHTML = "";
       return;
     }
+    const allMatches = window.HTH_API.smartSearchParts(kw, "");
+    const matches = allMatches.slice(0, 12);
     if (!matches.length) {
-      box.innerHTML = `<span style="font-size:11px;color:var(--muted);">ไม่พบรหัสอะไหล่ / Part not found (Click "+ เพิ่มรายการ / Add Line")</span>`;
+      box.innerHTML = `<span style="font-size:11px;color:var(--muted);">ไม่พบรหัสอะไหล่ที่ตรงกับ "${kw}" (ลองพิมพ์ย่อ 3-4 ตัวอักษร เช่น comp, cont, pump, val หรือกด "+ เพิ่มรายการ")</span>`;
       return;
     }
-    box.innerHTML = matches.map(p => `
-      <button class="btn" style="padding:3px 8px;font-size:11px;margin:2px;" onclick="HTH_WORKFLOW.addQtLine('${p.Part_Code}','${String(p.Part_Name_TH).replace(/'/g, "")}',1,'PCS',0,'%',0)">
-        + [${p.Part_Code}] ${p.Part_Name_TH}
-      </button>
-    `).join("");
+    box.innerHTML = `<div style="font-size:10.5px;color:var(--primary);font-weight:700;margin-bottom:3px;">🔍 พบ ${allMatches.length} รายการ (แสดง ${matches.length} รายการแรก — คลิกเพื่อเพิ่มลงใบเสนอราคา):</div>` +
+      matches.map(p => `
+        <button class="btn" style="padding:3px 8px;font-size:11px;margin:2px;" onclick="HTH_WORKFLOW.addQtLine('${p.Part_Code}','${String(p.Part_Name_TH).replace(/'/g, "")}',1,'PCS',0,'%',0)">
+          + [${p.Part_Code}] <span style="color:#0F6CBD;">(${p.Part_Prefix})</span> ${p.Part_Name_TH}
+        </button>
+      `).join("");
   },
 
   addQtLine(code, desc, qty, unit, unitPrice, discType, discVal) {
@@ -463,6 +462,104 @@ window.HTH_WORKFLOW = {
     return { grossSum, discSum, netSum, vat, totalWithVat, whtAmt, grand };
   },
 
+  updateQtAuditStrip(rec) {
+    const strip = document.getElementById("qtAuditStatusStrip");
+    if (!strip) return;
+    const issuer = (rec && rec.issueByName) || document.getElementById("qtIssueByName")?.value || "Ms.Wanwipha Nakamrod";
+    const isAdminIssuer = issuer.toLowerCase().includes("wanwipha");
+    const verifiedByWan = Boolean(rec && rec.wanwiphaVerified);
+    const sentTo = (rec && rec.sentToTarget) || "";
+    const sentAt = (rec && rec.sentAt) || "";
+    const sentBy = (rec && rec.sentBy) || "";
+
+    let cls = "audit-strip";
+    let badges = [];
+
+    if (isAdminIssuer) {
+      badges.push(`<span class="badge b-blue">🔵 ออกเอกสารโดย K.Wanwipha Nakamrod (Services Admin)</span>`);
+    } else if (verifiedByWan) {
+      badges.push(`<span class="badge b-amber">🟠 ออกโดย: ${issuer}</span>`);
+      badges.push(`<span class="badge b-green">✅ K.Wanwipha ตรวจสอบความถูกต้องแล้ว</span>`);
+    } else {
+      cls += " needs-wanwipha";
+      badges.push(`<span class="badge b-amber blink-alert">🟠 ออกโดย: ${issuer} — แจ้งเตือน K.Wanwipha ตรวจสอบความถูกต้อง</span>`);
+    }
+
+    if (sentTo) {
+      cls = "audit-strip sent-done";
+      badges.push(`<span class="badge b-green">📤 ออกใบเสนอราคาและส่งให้ [${sentTo}] เรียบร้อยแล้ว (โดย ${sentBy || issuer} • ${sentAt})</span>`);
+    } else {
+      badges.push(`<span class="badge b-gray">⏳ ยังไม่ได้บันทึกการส่งให้ลูกค้า/ดีลเลอร์</span>`);
+    }
+
+    strip.className = cls;
+    strip.innerHTML = `
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">${badges.join(" ")}</div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;">
+        ${(!isAdminIssuer && !verifiedByWan) ? `<button class="btn btn-amber" style="padding:3px 8px;font-size:11px;" onclick="HTH_WORKFLOW.verifyQuotationByWanwipha()">✅ K.Wanwipha ยืนยันตรวจทานแล้ว</button>` : ""}
+        <button class="btn btn-primary" style="padding:3px 8px;font-size:11px;" onclick="HTH_WORKFLOW.markQuotationSentToCustomer()">📤 บันทึกส่งให้ลูกค้า/ดีลเลอร์แล้ว</button>
+      </div>
+    `;
+  },
+
+  createCheckFeeQuotationPreset() {
+    this.resetQuotationForm("QT-1");
+    const issuers = window.HTH_V2_CONFIG.getIssuersList();
+    // Default to technician issuer if active role is SERVICE, otherwise keep selectable
+    const techDefault = issuers.find(n => n.toLowerCase().includes("jeerapan")) || issuers[0];
+    if (window.HTH_APP && window.HTH_APP.activeRole === "SERVICE" && techDefault) {
+      document.getElementById("qtIssueByName").value = techDefault;
+    }
+    document.getElementById("qtReportNote").value =
+      "SCOPE : ON-SITE MACHINE INSPECTION / CHECK MACHINE SERVICE FEE ONLY
+VALIDITY : QUOTATION IS VALID FOR 30 DAYS";
+    this.addQtLine("SERVICE CHARGE", "SERVICE FEE FOR CHECK MACHINE / ค่าบริการเข้าตรวจเช็กเครื่องหน้างาน", 1, "JOB", 1800, "%", 0);
+    this.updateQtAuditStrip(null);
+    window.HTH_APP.toast("⚡ สร้างแบบฟอร์มใบเสนอราคาค่าตรวจเช็ก (Service Fee for Check Machine) — เลือกชื่อผู้ออกเอกสารและกรอกข้อมูลลูกค้าได้เลย!");
+  },
+
+  async verifyQuotationByWanwipha() {
+    const qtNo = document.getElementById("qtNumber").value.trim();
+    const rec = window.HTH_API.store.quotations.find(x => x.qtNumber === qtNo) || await this.saveQuotation();
+    rec.wanwiphaVerified = true;
+    rec.wanwiphaVerifiedAt = new Date().toLocaleString("th-TH");
+    window.HTH_API.saveStore();
+    this.renderQuotationsTable();
+    this.updateQtAuditStrip(rec);
+    await window.HTH_API.notifyAndArchiveServiceDoc("QUOTATION_VERIFIED", rec, `K.Wanwipha Nakamrod ตรวจสอบความถูกต้องใบเสนอราคา ${rec.qtNumber} เรียบร้อยแล้ว`);
+    window.HTH_APP.toast(`✅ K.Wanwipha ยืนยันตรวจทานใบเสนอราคา ${rec.qtNumber} เรียบร้อย!`);
+  },
+
+  async markQuotationSentToCustomer() {
+    const qtNo = document.getElementById("qtNumber").value.trim();
+    const rec = window.HTH_API.store.quotations.find(x => x.qtNumber === qtNo) || await this.saveQuotation();
+    const targetName = (rec.customerName && rec.customerName !== "-") ? rec.customerName : (rec.dealerName || "ลูกค้า / ตัวแทนจำหน่าย");
+    const sender = document.getElementById("qtIssueByName").value || "Ms.Wanwipha Nakamrod";
+    rec.sentToTarget = targetName;
+    rec.sentBy = sender;
+    rec.sentAt = new Date().toLocaleString("th-TH");
+    window.HTH_API.saveStore();
+    this.renderQuotationsTable();
+    this.updateQtAuditStrip(rec);
+    const res = await window.HTH_API.notifyAndArchiveServiceDoc(
+      "QUOTATION_SENT",
+      rec,
+      `ออกใบเสนอราคา ${rec.qtNumber} และส่งให้ ${targetName} เรียบร้อยแล้ว (โดย ${sender})`
+    );
+    window.HTH_APP.toast(`📤 บันทึกการส่งให้ ${targetName} + ส่ง PDF เข้าเมล์ wanwipha@hoshizaki.co.th (CC แผนก Service) เรียบร้อย!`);
+  },
+
+  async sendQuotationPdfEmailNow() {
+    const rec = await this.saveQuotation();
+    const mailCfg = window.HTH_V2_CONFIG.getServiceDepartmentEmails();
+    await window.HTH_API.notifyAndArchiveServiceDoc(
+      "QUOTATION_PDF_EMAIL",
+      rec,
+      `ส่งสำเนา PDF ใบเสนอราคา ${rec.qtNumber} (ผู้ออก: ${rec.issueByName}) เข้าเมล์ส่วนกลางเพื่อตรวจสอบ`
+    );
+    window.HTH_APP.toast(`📧 ส่งไฟล์ PDF ใบเสนอราคา ${rec.qtNumber} ไปที่ ${mailCfg.primaryAdminEmail} และ CC ทุกคนในแผนก Service (${mailCfg.ccEmails.length} อีเมล) เรียบร้อย!`);
+  },
+
   updateQtApprovalBanner() {
     const st = document.getElementById("qtStatus").value;
     const banner = document.getElementById("qtBlinkApprovalBanner");
@@ -555,6 +652,10 @@ window.HTH_WORKFLOW = {
       reportNote: document.getElementById("qtReportNote").value.trim() || "-",
       status: document.getElementById("qtStatus").value,
       issueByName: document.getElementById("qtIssueByName").value,
+      wanwiphaVerified: Boolean((window.HTH_API.store.quotations.find(x => x.qtNumber === qtNo) || {}).wanwiphaVerified),
+      sentToTarget: (window.HTH_API.store.quotations.find(x => x.qtNumber === qtNo) || {}).sentToTarget || "",
+      sentBy: (window.HTH_API.store.quotations.find(x => x.qtNumber === qtNo) || {}).sentBy || "",
+      sentAt: (window.HTH_API.store.quotations.find(x => x.qtNumber === qtNo) || {}).sentAt || "",
       checkedByName: document.getElementById("qtCheckedByName").value,
       managerName: document.getElementById("qtManagerName").value,
       issueSig: document.getElementById("qtIssueCanvas").toDataURL(),
@@ -578,11 +679,22 @@ window.HTH_WORKFLOW = {
     this.renderQuotationsTable();
     this.updateQtApprovalBanner();
 
+    this.updateQtAuditStrip(record);
+
     try {
       await window.HTH_API.postGas({ action: "SAVE_QUOTATION", quotation: record });
+      await window.HTH_API.notifyAndArchiveServiceDoc(
+        "QUOTATION_SAVED",
+        record,
+        `บันทึกใบเสนอราคา ${qtNo} โดย ${record.issueByName} (${record.status})`
+      );
     } catch (e) {}
 
-    window.HTH_APP.toast(`✅ บันทึกใบเสนอราคา / Saved Quotation ${qtNo} เรียบร้อย!`);
+    const isWan = String(record.issueByName || "").toLowerCase().includes("wanwipha");
+    const alertSuffix = isWan
+      ? "พร้อมส่งสำเนา PDF เข้าเมล์ wanwipha@hoshizaki.co.th (CC แผนก Service)"
+      : `แจ้งเตือน K.Wanwipha ตรวจสอบความถูกต้อง + ส่งสำเนา PDF เข้าเมล์แผนก Service`;
+    window.HTH_APP.toast(`✅ บันทึกใบเสนอราคา ${qtNo} เรียบร้อย (${alertSuffix})!`);
     return record;
   },
 
@@ -652,6 +764,7 @@ window.HTH_WORKFLOW = {
     this.qtItems = JSON.parse(JSON.stringify(q.items || []));
     this.renderQtLines();
     this.updateQtApprovalBanner();
+    this.updateQtAuditStrip(null);
     window.HTH_APP.toast(`📂 โหลดใบเสนอราคา / Loaded ${qtNo}`);
   },
 
@@ -671,9 +784,18 @@ window.HTH_WORKFLOW = {
       if (!acctBadges.length) acctBadges.push(`<span class="badge b-gray">รอชำระ / ${q.paymentTerm || "NO CREDIT"}</span>`);
 
       const isPending = q.status === "PENDING_MANAGER_APPROVAL";
-      const statusBadge = isPending
+      const isWan = String(q.issueByName || "").toLowerCase().includes("wanwipha");
+      const issuerAuditBadge = isWan
+        ? `<span class="badge b-blue">ออกโดย: K.Wanwipha</span>`
+        : (q.wanwiphaVerified
+          ? `<span class="badge b-green">ออกโดย: ${q.issueByName} (K.Wanwipha ตรวจแล้ว)</span>`
+          : `<span class="badge b-amber blink-alert">ออกโดย: ${q.issueByName} • รอ K.Wanwipha ตรวจ</span>`);
+      const sentAuditBadge = q.sentToTarget
+        ? `<span class="badge b-green">📤 ส่งให้ ${q.sentToTarget} แล้ว</span>`
+        : ``;
+      const statusBadge = (isPending
         ? `<span class="badge b-red blink-alert">🔔 รออนุมัติ / PENDING APPROVE</span>`
-        : `<span class="badge b-green">✅ APPROVED</span>`;
+        : `<span class="badge b-green">✅ APPROVED</span>`) + `<div style="margin-top:3px;">${issuerAuditBadge} ${sentAuditBadge}</div>`;
 
       return `
         <tr>

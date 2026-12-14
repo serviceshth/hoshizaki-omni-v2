@@ -17,7 +17,30 @@ window.HTH_APP = {
   closeModal(id) { document.getElementById(id).classList.remove("open"); },
 
   toggleSidebar() {
-    document.getElementById("sidebar").classList.toggle("open");
+    if (window.innerWidth <= 900) {
+      document.getElementById("sidebar").classList.toggle("open");
+    } else {
+      document.body.classList.toggle("sidebar-collapsed");
+    }
+  },
+
+  toggleCompactUi() {
+    const isCompact = document.body.classList.toggle("compact-ui");
+    const btn = document.getElementById("compactModeBtn");
+    if (btn) {
+      btn.textContent = isCompact ? "🔽 แสดงส่วนหัวเต็ม" : "🔼 ซ่อนส่วนหัว";
+      btn.classList.toggle("btn-primary", isCompact);
+    }
+    this.toast(isCompact ? "🔼 เปิดโหมดพื้นที่แสดงผลสูงสุด (ซ่อนส่วนหัว)" : "🔽 แสดงส่วนหัวเต็มรูปแบบ");
+  },
+
+  toggleCollapsibleSection(secId, btnEl) {
+    const el = document.getElementById(secId);
+    if (!el) return;
+    const collapsed = el.classList.toggle("collapsed-body");
+    if (btnEl) {
+      btnEl.textContent = collapsed ? "🔽 ขยายข้อมูลด้านบน" : "🔼 ย่อข้อมูลด้านบน";
+    }
   },
 
   updateAlertBadges() {
@@ -258,6 +281,133 @@ window.HTH_APP = {
     window.HTH_API.postGas({ action: "SAVE_STAFF_DIRECTORY", staffList: list }).catch(() => {});
     this.closeModal("staffModal");
     this.toast(`✅ บันทึกข้อมูลพนักงานแผนกช่าง (${list.length} รายการ) และอัปเดตทุกหน้าจอเรียบร้อย!`);
+  },
+
+  renderExecutiveKpiAndAudit() {
+    const store = window.HTH_API.store;
+    const jobs = store.jobReports || [];
+    const qts = store.quotations || [];
+    const pms = store.inspPmReports || [];
+    const dsps = store.dispatchQueue || [];
+
+    const firstVisitDone = jobs.filter(j => j.resultStatus === "COMPLETED_FIRST_VISIT").length;
+    const ftfPct = jobs.length ? Math.round((firstVisitDone / jobs.length) * 100) : 100;
+    const pendingVerifyOrApprove = qts.filter(q =>
+      q.status === "PENDING_MANAGER_APPROVAL" ||
+      (!String(q.issueByName || "").toLowerCase().includes("wanwipha") && !q.wanwiphaVerified)
+    ).length;
+
+    const nowMs = Date.now();
+    const pmDue30 = pms.filter(r => {
+      const d = r.pmChecklist && r.pmChecklist.nextPmDate;
+      if (!d || d === "-") return false;
+      const diffDays = Math.ceil((Date.parse(d) - nowMs) / (24 * 60 * 60 * 1000));
+      return diffDays <= 30;
+    }).length;
+
+    const activeQueueCount = dsps.filter(d => d.workProgress !== "COMPLETED").length;
+
+    const elFtf = document.getElementById("kpiServiceFtf");
+    const elQtPend = document.getElementById("kpiServiceQtPend");
+    const elPmDue = document.getElementById("kpiServicePmDue");
+    const elActiveQ = document.getElementById("kpiServiceActiveQ");
+    if (elFtf) elFtf.textContent = `${ftfPct}% (${firstVisitDone}/${jobs.length})`;
+    if (elQtPend) elQtPend.textContent = `${pendingVerifyOrApprove} ฉบับ`;
+    if (elPmDue) elPmDue.textContent = `${pmDue30} เครื่อง`;
+    if (elActiveQ) elActiveQ.textContent = `${activeQueueCount} คิว`;
+
+    const auditBody = document.getElementById("hubAuditTrailBody");
+    if (auditBody) {
+      const logs = store.auditLogs || [];
+      if (!logs.length) {
+        auditBody.innerHTML = `<tr><td colspan="5" style="color:var(--muted);text-align:center;">ยังไม่มีประวัติการออกเอกสาร</td></tr>`;
+      } else {
+        auditBody.innerHTML = logs.slice(0, 20).map(l => `
+          <tr>
+            <td style="white-space:nowrap;font-size:11px;">${l.timestamp || "-"}</td>
+            <td><span class="badge b-blue">${l.docType || "-"}</span></td>
+            <td><strong>${l.docId || "-"}</strong></td>
+            <td>${l.actor || "-"}</td>
+            <td>${l.customer || "-"} — <span style="color:var(--muted);">${l.summary || ""}</span></td>
+          </tr>
+        `).join("");
+      }
+    }
+  },
+
+  async syncAuditLogsFromSheet() {
+    try {
+      const res = await window.HTH_API.postGas({ action: "GET_AUDIT_TRAIL" });
+      if (res && res.status === "OK" && Array.isArray(res.logs) && res.logs.length > 0) {
+        window.HTH_API.store.auditLogs = res.logs;
+        window.HTH_API.saveStore();
+        this.renderExecutiveKpiAndAudit();
+        this.toast(`🔄 ดึงประวัติ Audit Log ล่าสุด (${res.logs.length} รายการ) จาก Google Sheet เรียบร้อย!`);
+        return;
+      }
+    } catch (e) {}
+    this.renderExecutiveKpiAndAudit();
+    this.toast("ℹ️ แสดงประวัติ Audit Log ล่าสุดจากหน่วยความจำเครื่อง");
+  },
+
+  renderVanStockTable() {
+    const tbody = document.getElementById("whVanStockBody");
+    if (!tbody) return;
+    const list = window.HTH_V2_CONFIG.VAN_STOCK || [];
+    tbody.innerHTML = list.map((v, idx) => {
+      const isLow = Number(v.qty) <= Number(v.minQty || 1);
+      return `
+        <tr>
+          <td><strong>${v.techName}</strong></td>
+          <td><strong>${v.partCode}</strong></td>
+          <td>${v.partName}</td>
+          <td style="text-align:center;">
+            <input type="number" min="0" value="${v.qty}" style="width:62px;text-align:center;" onchange="HTH_APP.updateVanStockQty(${idx}, this.value)" />
+          </td>
+          <td style="text-align:center;">
+            ${isLow ? `<span class="badge b-red blink-alert">⚠️ ใกล้หมด (≤${v.minQty})</span>` : `<span class="badge b-green">✅ พร้อมใช้</span>`}
+          </td>
+          <td>
+            <button class="btn ${isLow ? "btn-amber" : ""}" style="padding:3px 8px;font-size:11px;" onclick="HTH_APP.requestVanReplenishment(${idx})">📦 ขอเบิกเติมคลัง</button>
+          </td>
+        </tr>
+      `;
+    }).join("");
+  },
+
+  updateVanStockQty(idx, val) {
+    const list = window.HTH_V2_CONFIG.VAN_STOCK;
+    if (!list || !list[idx]) return;
+    list[idx].qty = Math.max(0, Number(val || 0));
+    localStorage.setItem("HTH_V2_VAN_STOCK", JSON.stringify(list));
+    this.renderVanStockTable();
+  },
+
+  deductVanStockForJob(techName, usedParts, jobId) {
+    const list = window.HTH_V2_CONFIG.VAN_STOCK || [];
+    let deductedCount = 0;
+    usedParts.forEach(p => {
+      const item = list.find(v => v.techName === techName && v.partCode === p.code);
+      if (item) {
+        item.qty = Math.max(0, Number(item.qty) - Number(p.qty || 1));
+        deductedCount++;
+      }
+    });
+    if (deductedCount > 0) {
+      localStorage.setItem("HTH_V2_VAN_STOCK", JSON.stringify(list));
+      this.renderVanStockTable();
+      window.HTH_API.postGas({ action: "SYNC_VAN_STOCK", vanStock: list, refJobId: jobId }).catch(() => {});
+    }
+  },
+
+  async requestVanReplenishment(idx) {
+    const list = window.HTH_V2_CONFIG.VAN_STOCK || [];
+    const item = list[idx];
+    if (!item) return;
+    const msg = `📦 [VAN STOCK REPLENISHMENT / ขอเบิกอะไหล่เติมรถช่าง]\n• ช่างผู้เบิก: ${item.techName}\n• รหัสอะไหล่: ${item.partCode} — ${item.partName}\n• คงเหลือในรถปัจจุบัน: ${item.qty} ชิ้น (จุดสั่งเติม ≤ ${item.minQty})\n• กรุณาแผนกคลังสินค้าจัดเตรียมเบิกเติมรอบถัดไปครับ`;
+    await window.HTH_API.sendBotAlert(msg, null);
+    window.HTH_API.postGas({ action: "SYNC_VAN_STOCK", vanStock: list, replenishItem: item }).catch(() => {});
+    this.toast(`📦 ส่งใบขอเบิกเติมอะไหล่ [${item.partCode}] ของ ${item.techName} เข้าแผนกคลังสินค้าและกลุ่มแจ้งเตือนแล้ว!`);
   },
 
   renderCompanyProfileUi() {
@@ -556,6 +706,8 @@ window.addEventListener("load", async () => {
   window.HTH_APP.renderCompanyProfileUi();
   window.HTH_APP.refreshAllStaffDropdowns();
   window.HTH_APP.renderStaffManagerTable();
+  window.HTH_APP.renderExecutiveKpiAndAudit();
+  window.HTH_APP.renderVanStockTable();
   document.getElementById("envModeSelect").value = window.HTH_V2_CONFIG.ENV_MODE;
   document.getElementById("sandboxUrlInput").value = window.HTH_V2_CONFIG.GAS_URLS.SANDBOX;
   document.getElementById("liveUrlInput").value = window.HTH_V2_CONFIG.GAS_URLS.LIVE;

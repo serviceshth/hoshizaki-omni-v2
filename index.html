@@ -14,7 +14,7 @@
     <aside class="sidebar" id="sidebar">
       <div class="sb-brand">
         <div class="sb-brand-title">❄️ HOSHIZAKI</div>
-        <div class="sb-brand-sub">Omni Suite V2.10 • TH / EN</div>
+        <div class="sb-brand-sub">Omni Suite V2.12 • TH / EN</div>
       </div>
 
       <nav class="sb-nav">
@@ -66,11 +66,12 @@
     <div class="main-area">
       <header class="topbar">
         <div class="topbar-left">
-          <button class="mobile-menu-btn" onclick="HTH_APP.toggleSidebar()">☰</button>
+          <button class="btn" style="padding:4px 8px;font-size:13px;" title="ย่อ/ขยายเมนูซ้าย" onclick="HTH_APP.toggleSidebar()">☰</button>
           <span class="page-heading" id="pageHeading">หน้าหลักรวม 4 แผนก &amp; ผังขั้นตอนงานบริการ / Unified Operations Hub</span>
           <span class="env-badge env-sandbox" id="envBadge">🟡 V2 SANDBOX MODE</span>
         </div>
         <div class="topbar-right">
+          <button class="btn" id="compactModeBtn" style="font-size:11.5px;padding:4px 8px;" onclick="HTH_APP.toggleCompactUi()">🔼 ซ่อนส่วนหัว</button>
           <button class="btn btn-red blink-alert" id="topAlertSummaryBtn" style="display:none;font-size:11.5px;padding:4px 9px;" onclick="HTH_APP.switchView('dispatch')">🔔 แจ้งเตือนคิวงาน / Alerts</button>
           <button class="btn" onclick="HTH_APP.renderStaffManagerTable();HTH_APP.openModal('staffModal')">👷 พนักงานช่าง / Staff</button>
           <button class="btn" id="roleStatusBtn" onclick="HTH_APP.openModal('roleModal')">👑 ผู้จัดการ / Services Unit Manager</button>
@@ -175,6 +176,41 @@
                 <button class="btn btn-navy" onclick="HTH_APP.switchView('dispatch')">📅 เปิดบอร์ดคิวงานช่าง / Dispatch Board</button>
                 <button class="btn btn-primary" onclick="HTH_APP.switchView('jobreport')">📋 กรอก Job Report</button>
               </div>
+            </div>
+          </div>
+          <!-- Executive Service KPI & Live Audit Trail Viewer (Newest First) -->
+          <div class="card" style="margin-top:12px;">
+            <div class="card-hdr">
+              <span class="card-title">📊 สรุปตัวชี้วัดงานบริการ &amp; ประวัติการออกเอกสาร/ส่งเมล PDF ย้อนหลัง / Service KPIs &amp; Audit Trail</span>
+              <button class="btn btn-primary" style="padding:3px 9px;font-size:11px;" onclick="HTH_APP.syncAuditLogsFromSheet()">🔄 ซิงก์ประวัติจาก Sheet / Refresh Log</button>
+            </div>
+            <div class="kpi-grid-4" style="margin-bottom:10px;">
+              <div class="kpi-card green">
+                <div class="kpi-lbl">อัตราซ่อมจบในรอบแรก / First-Time Fix</div>
+                <div class="kpi-val" id="kpiServiceFtf" style="color:var(--green);font-size:17px;">100%</div>
+                <div class="kpi-sub">คำนวณจากใบงานช่างทั้งหมด</div>
+              </div>
+              <div class="kpi-card amber">
+                <div class="kpi-lbl">QT รอ K.Wanwipha ตรวจ / รอ Approve</div>
+                <div class="kpi-val" id="kpiServiceQtPend" style="color:var(--amber);font-size:17px;">0 ฉบับ</div>
+                <div class="kpi-sub">Audit Check &amp; Manager Sign-off</div>
+              </div>
+              <div class="kpi-card purple">
+                <div class="kpi-lbl">รอบล้าง PM ครบกำหนดใน 30 วัน</div>
+                <div class="kpi-val" id="kpiServicePmDue" style="color:var(--purple);font-size:17px;">0 เครื่อง</div>
+                <div class="kpi-sub">พร้อมออกใบเสนอราคาต่อรอบ PM</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-lbl">คิวงานช่างที่กำลังดำเนินการ / Active Queue</div>
+                <div class="kpi-val" id="kpiServiceActiveQ" style="color:var(--primary);font-size:17px;">0 คิว</div>
+                <div class="kpi-sub">พิมพ์ CHECKIN / CHECKOUT ในแชตได้</div>
+              </div>
+            </div>
+            <div class="tbl-wrap" style="max-height:220px;overflow-y:auto;">
+              <table>
+                <thead><tr><th>วัน-เวลา / Timestamp</th><th>ประเภท / Event</th><th>เลขที่เอกสาร / Doc ID</th><th>ผู้ดำเนินการ / Actor</th><th>ลูกค้า &amp; รายละเอียดการส่งเมล PDF</th></tr></thead>
+                <tbody id="hubAuditTrailBody"></tbody>
+              </table>
             </div>
           </div>
         </section>
@@ -284,13 +320,20 @@
                 </div>
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn btn-amber" onclick="HTH_WORKFLOW.createCheckFeeQuotationPreset()">⚡ ออก QT ค่าตรวจเช็ก (Service Fee)</button>
                 <button class="btn" onclick="HTH_WORKFLOW.resetQuotationForm('QT-1')">+ ใบใหม่ / New QT-1</button>
                 <button class="btn btn-purple" onclick="HTH_WORKFLOW.resetQuotationForm('QT-2')">+ ใบใหม่ / New QT-2</button>
+                <button class="btn" onclick="HTH_APP.toggleCollapsibleSection('qtHeaderFieldsWrap', this)">🔼 ย่อข้อมูลด้านบน</button>
               </div>
             </div>
 
+            <!-- Audit Badge Strip (Issuer Role Check + Sent-to-Customer Tracking) -->
+            <div id="qtAuditStatusStrip" class="audit-strip"></div>
+
             <!-- Blinking Manager Approval Alert Banner -->
             <div id="qtBlinkApprovalBanner" class="blink-banner"></div>
+
+            <div id="qtHeaderFieldsWrap" class="collapsible-section">
 
             <div class="form-grid-4" style="margin-bottom:8px;">
               <div>
@@ -346,10 +389,12 @@
               <textarea id="qtReportNote" rows="2" placeholder="REMARK : ESTIMATED LEAD TIME...&#10;VALIDITY : QUOTATION IS VALID FOR 30 DAYS"></textarea>
             </div>
 
+            </div>
+
             <!-- Add Items & Preset Work Bar -->
             <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:8px;margin-bottom:8px;">
               <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-                <input type="text" id="qtPartSearchInput" placeholder="ค้นหารหัสอะไหล่ / Search Spare Parts..." style="flex:1;min-width:210px;" oninput="HTH_WORKFLOW.searchPartsForQt()" />
+                <input type="text" id="qtPartSearchInput" placeholder="ค้นหาอะไหล่ เช่น comp, im หรือ cont rt-1 หรือสลับคำได้ (พิมพ์ย่อ 3-4 ตัวอักษรแรกก็ค้นหาเจอ)..." style="flex:1;min-width:260px;" oninput="HTH_WORKFLOW.searchPartsForQt()" />
                 <button class="btn btn-primary" onclick="HTH_WORKFLOW.addPresetWorkLine('BLANK')">+ เพิ่มรายการ / Add Part 1,2,3</button>
                 <button class="btn btn-amber" onclick="HTH_WORKFLOW.addPresetWorkLine('HOTWORK')">+ งานระบบทำความเย็น / Hotwork</button>
                 <button class="btn btn-green" onclick="HTH_WORKFLOW.addPresetWorkLine('BIGCLEAN')">+ งานล้าง / Big Cleaning</button>
@@ -478,6 +523,7 @@
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <button class="btn btn-navy" onclick="HTH_WORKFLOW.printQuotationA4()">🖨️ พิมพ์ A4 / แชร์ PDF</button>
                 <button class="btn btn-green" onclick="HTH_WORKFLOW.exportCurrentQtToExcel()">📊 ส่งออก Excel (.xls)</button>
+                <button class="btn btn-primary" onclick="HTH_WORKFLOW.sendQuotationPdfEmailNow()">📧 ส่งเมล+PDF เข้า K.Wanwipha (CC แผนก)</button>
                 <button class="btn btn-purple" onclick="HTH_WORKFLOW.sendQuotationToTechnicianQueue()">🚐 ส่งคิวขอคอนเฟิร์มคิวช่าง</button>
               </div>
             </div>
@@ -653,10 +699,14 @@
           <div class="card">
             <div class="card-hdr">
               <span class="card-title">📋 4. ใบรายงานการบริการ (2 ภาษา TH/EN) / Field Service Job Report (Classic Single-Page)</span>
-              <button class="btn" onclick="HTH_JOB.resetJobReportForm()">+ ใบใหม่ / New Job Report</button>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn" onclick="HTH_APP.toggleCollapsibleSection('jrHeaderFieldsWrap', this)">🔼 ย่อข้อมูลด้านบน</button>
+                <button class="btn" onclick="HTH_JOB.resetJobReportForm()">+ ใบใหม่ / New Job Report</button>
+              </div>
             </div>
 
             <div class="classic-sheet">
+              <div id="jrHeaderFieldsWrap" class="collapsible-section">
               <div class="sheet-sec-hdr"><span>ส่วนที่ 1: ข้อมูลใบงาน AI Nameplate OCR &amp; Auto Check-In/Out / Section 1: Job &amp; AI OCR</span><span>HOSHIZAKI (THAILAND)</span></div>
               <input type="hidden" id="jrExpectedSn" />
               <div style="background:#eff6ff;border:1px solid #93c5fd;border-radius:7px;padding:8px 10px;margin-bottom:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
@@ -735,6 +785,7 @@
                 <label style="color:#b91c1c;font-weight:700;"><input type="checkbox" id="jrNoGround" /> ⚠️ ไม่มีสายดิน / No Ground Detected</label>
               </div>
 
+              </div>
               <div class="sheet-sec-hdr"><span>ส่วนที่ 3: รายการอะไหล่และงานเพิ่มเติม / Section 3: Spare Parts &amp; Follow-up Scope</span><span>Strict No-Price Policy / งดระบุราคา</span></div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
                 <select id="jrPartPrefix" style="width:185px;" onchange="HTH_JOB.searchPartsForJob()">
@@ -746,7 +797,7 @@
                   <option value="CMP">CMP - คอมเพรสเซอร์ / Comp</option>
                   <option value="SNS">SNS - เซนเซอร์ / Sensor</option>
                 </select>
-                <input type="text" id="jrPartQuery" placeholder="ค้นหารหัสอะไหล่ / Search Part Code or Name..." style="flex:1;" oninput="HTH_JOB.searchPartsForJob()" />
+                <input type="text" id="jrPartQuery" placeholder="ค้นหาอะไหล่ เช่น comp, im หรือ cont rt-1 หรือสลับคำได้ (ย่อ 3-4 ตัวอักษร)..." style="flex:1;" oninput="HTH_JOB.searchPartsForJob()" />
               </div>
 
               <div class="grid-2" style="margin-bottom:8px;">
@@ -907,6 +958,19 @@
           </div>
 
           <div class="card">
+            <div class="card-hdr">
+              <span class="card-title">🗓️ ปฏิทินรอบล้าง PM รายไตรมาส &amp; แจ้งเตือนครบกำหนด / Recurring PM Renewal Schedule</span>
+              <span class="badge b-purple">Auto +90 Days PM Cycle</span>
+            </div>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>วันครบกำหนด PM / Next PM Due</th><th>เครื่อง / S/N &amp; Model</th><th>ลูกค้า / Customer</th><th>ช่างผู้ดูแล / Technician</th><th>ดำเนินการ / Action</th></tr></thead>
+                <tbody id="pmUpcomingDueBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
             <div class="card-hdr"><span class="card-title">🗂️ ประวัติ Inspection &amp; PM Report / Inspection &amp; PM History</span></div>
             <div class="tbl-wrap">
               <table>
@@ -984,6 +1048,19 @@
               <table>
                 <thead><tr><th>รุ่นเครื่อง / Model</th><th>หมวดหมู่ / Category</th><th>ระบบไฟ / Power</th><th>ความพร้อมส่ง / 3-Tier Stock</th></tr></thead>
                 <tbody id="whCatalogBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-hdr">
+              <span class="card-title">🚐 สต็อกอะไหล่ติดรถช่าง &amp; ระบบขอเบิกเติมคลัง / Technician Van Stock Ledger (ตัดยอดอัตโนมัติจาก Job Report)</span>
+              <span class="badge b-blue">Auto-Deduct on Job Save</span>
+            </div>
+            <div class="tbl-wrap" style="max-height:240px;overflow-y:auto;">
+              <table>
+                <thead><tr><th>ช่างผู้ถืออะไหล่ / Technician</th><th>รหัสอะไหล่ / Part Code</th><th>ชื่ออะไหล่ / Description</th><th style="text-align:center;">คงเหลือในรถ</th><th style="text-align:center;">สถานะ / Status</th><th>เบิกเติมคลัง / Replenish</th></tr></thead>
+                <tbody id="whVanStockBody"></tbody>
               </table>
             </div>
           </div>
