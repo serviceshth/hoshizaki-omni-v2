@@ -1,6 +1,6 @@
 /* ============================================================================
-   HOSHIZAKI (THAILAND) — V2.2 End-to-End Service Workflow & Classic Job Report
-   Version: v2.2.0-WORKFLOW-QT-JOBREPORT
+   HOSHIZAKI (THAILAND) — V2.4 Official QT, Blinking Alerts & Tech Dispatch Board
+   Version: v2.4.0-OFFICIAL-QT-DISPATCH-WORKFLOW
    ============================================================================ */
 :root {
   --bg: #f1f5f9;
@@ -20,7 +20,7 @@
   --blue-bg: #dbeafe;
   --purple: #7c3aed;
   --purple-bg: #ede9fe;
-  --sidebar-w: 222px;
+  --sidebar-w: 228px;
 }
 
 * { box-sizing: border-box; }
@@ -33,6 +33,31 @@ html, body {
   background: var(--bg);
   color: var(--text);
   overflow-x: hidden;
+}
+
+/* Blinking Alert Animation for Manager Approval & Tech Dispatch Queue */
+@keyframes hthBlinkPulse {
+  0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55); }
+  50% { opacity: 0.45; transform: scale(1.03); box-shadow: 0 0 10px 3px rgba(245, 158, 11, 0.65); }
+}
+
+.blink-alert {
+  animation: hthBlinkPulse 1.15s infinite ease-in-out;
+  font-weight: 800 !important;
+}
+
+.blink-banner {
+  background: linear-gradient(90deg, #fef2f2 0%, #fffbeb 100%);
+  border: 1.5px solid #f59e0b;
+  border-left: 5px solid #dc2626;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .app-shell {
@@ -226,6 +251,26 @@ html, body {
   gap: 6px;
 }
 
+/* Bottom Action Bar (Placed at bottom after completing form inputs) */
+.bottom-action-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 25;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(6px);
+  border: 1.5px solid #cbd5e1;
+  border-top: 3px solid var(--navy);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-top: 14px;
+  box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .kpi-grid-4 {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -283,7 +328,22 @@ html, body {
 }
 .dept-card:hover { border-color: var(--primary); box-shadow: 0 4px 12px rgba(15, 108, 189, 0.08); }
 
-/* Classic Single-Sheet Job Report Paper Frame */
+/* Dispatch Queue Card */
+.dispatch-card {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-left: 5px solid var(--primary);
+  border-radius: 10px;
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.dispatch-card.pending { border-left-color: #dc2626; background: #fffafa; }
+.dispatch-card.awaiting { border-left-color: #d97706; background: #fffdf7; }
+.dispatch-card.confirmed { border-left-color: #16a34a; background: #f8fffb; }
+
+/* Classic Single-Sheet Paper Frame */
 .classic-sheet {
   background: #ffffff;
   border: 2px solid #1B365D;
@@ -301,6 +361,23 @@ html, body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+}
+
+/* Signature Card Box (V.1198 Style) */
+.sig-card-box {
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.sig-card-hdr {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--navy);
 }
 
 /* Form Inputs & Buttons */
@@ -406,10 +483,10 @@ tr:hover td { background: #f8fafc; }
 
 .sig-pad {
   border: 1.5px dashed #94a3b8;
-  border-radius: 8px;
-  background: #f8fafc;
+  border-radius: 6px;
+  background: #ffffff;
   width: 100%;
-  height: 105px;
+  height: 92px;
   touch-action: none;
   cursor: crosshair;
 }
@@ -419,7 +496,7 @@ tr:hover td { background: #f8fafc; }
   border: 1.5px solid #cbd5e1;
   border-radius: 8px;
   padding: 10px 12px;
-  min-width: 280px;
+  min-width: 290px;
 }
 .qt-sum-row {
   display: flex;
@@ -459,7 +536,7 @@ tr:hover td { background: #f8fafc; }
 }
 .toast {
   position: fixed;
-  bottom: 16px;
+  bottom: 72px;
   right: 16px;
   background: #0f172a;
   color: #fff;
@@ -485,7 +562,7 @@ tr:hover td { background: #f8fafc; }
   }
 }
 
-/* A4 Print Stylesheet (Supports Dual-Copy Original + Customer Copy) */
+/* A4 Print Stylesheet */
 @media print {
   body * { visibility: hidden; }
   #a4PrintArea, #a4PrintArea * { visibility: visible; }
@@ -495,7 +572,7 @@ tr:hover td { background: #f8fafc; }
     top: 0;
     width: 100%;
     background: #fff;
-    padding: 8px;
+    padding: 6px;
   }
   .page-break-after { page-break-after: always; break-after: page; }
 }

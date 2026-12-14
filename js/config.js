@@ -1,6 +1,5 @@
 /**
- * HOSHIZAKI (THAILAND) — V2.3 Bilingual (TH/EN) Service Workflow Configuration
- * Switch ENV_MODE between "SANDBOX" and "LIVE" in one place.
+ * HOSHIZAKI (THAILAND) — V2.4 Official Quotation, Blinking Alerts & Dispatch Config
  */
 (function() {
   const DEFAULT_SANDBOX = "https://script.google.com/macros/s/AKfycbww7hHJcJatn05JZoouSE5XuKZL-GH2khvB-I8il1m2zF6Eqk-za7hbZrKnAVLa_0_i4g/exec";
@@ -12,27 +11,48 @@
   }
 
   window.HTH_V2_CONFIG = {
-    APP_VERSION: "v2.3.0-BILINGUAL-TH-EN",
+    APP_VERSION: "v2.4.0-OFFICIAL-QT-DISPATCH",
     ENV_MODE: localStorage.getItem("HTH_V2_ENV_MODE") || "SANDBOX",
     GAS_URLS: {
       SANDBOX: savedSb,
       LIVE: localStorage.getItem("HTH_V2_GAS_LIVE") || DEFAULT_LIVE
     },
+    HEAD_OFFICE: {
+      companyEn: "Hoshizaki (Thailand) Limited",
+      companyTh: "บริษัท โฮชิซากิ (ประเทศไทย) จำกัด",
+      addressLine1: "NO. 99 CP TOWER NORTH PARK BUILDING 9TH FLOOR, ZONE D1, SOI NGAMWONGWAN 47 INTERSECTION 42,",
+      addressLine2: "THUNG SONG HONG SUBDISTRICT, LAK SI DISTRICT, BANGKOK 10210",
+      telFax: "TEL : 02-005-9980-83   FAX : 02-516-2646",
+      taxId: "TAX ID : 0135558002599 (HEAD OFFICE)",
+      bankRemark: "Please transfer to Krung-Sri Banking Future Park Rangsit Branch Current Account No. 062-0-04476-2",
+      exWarehouseRemark: "The above offer is Ex-warehouse of Hoshizaki Thailand office (in Hankyu Hanshin Express W/H)"
+    },
     COMPANY_CONTACT_BLOCK: [
-      "ช่องทางติดต่อศูนย์บริการ / For further inquiries, please contact us at:",
+      "For further inquiries, please contact us at:",
       "- Line Official: @hoshizakithailand",
-      "- Tel / โทร: 02-005-9980",
-      "- Email / อีเมล: info@hoshizaki.co.th",
-      "เวลาทำการ / Business hours: วันจันทร์ - ศุกร์ / Monday - Friday: 08:30 - 17:30",
-      "นอกเวลาทำการสามารถฝากข้อความไว้ได้ครับ / Outside of business hours, please leave a message.",
-      "บริษัท โฮชิซากิ (ประเทศไทย) จำกัด ขอขอบคุณ / Thank you from Hoshizaki Thailand."
+      "- Tel: 02-005-9980-83",
+      "- Email: info@hoshizaki.co.th",
+      "Business hours Monday - Friday: 08:30 - 17:30",
+      "Or outside of business hours, please leave a message.",
+      "Hoshizaki Thailand ขอขอบคุณ"
     ].join("\n"),
+    STAFF_PROFILES: {
+      ISSUERS: ["MS.WANWIPHA NAKAN", "SERVICE ADMIN BKK", "SERVICE ADMIN PHUKET"],
+      CHECKERS: ["MR.THANAKRIT", "SERVICE SUPERVISOR BKK"],
+      MANAGERS: ["MR.THANAKRIT CHANMOKONPANIT", "MR. KENJI TAKAHASHI (SERVICE MANAGER)"],
+      TECHNICIANS: [
+        "[T01] ช่างบริการ กทม. 01 / BKK Tech 01",
+        "[T02] Mr.Noparin Homhoul (Phuket)",
+        "[T03] ช่างบริการ ภาคกลาง / Central Tech",
+        "[T04] ช่างบริการ ภาคใต้ / South Tech"
+      ]
+    },
     ROLES: {
-      ADMIN:      { label: "👑 ผู้จัดการ / Executive & Service Manager", views: ["hub", "intake", "quotation", "jobreport", "insp_pm", "service", "sales", "warehouse"], pin: "9999" },
-      SERVICE:    { label: "🛠️ แผนกบริการ / Service Admin & Tech", views: ["hub", "intake", "quotation", "jobreport", "insp_pm", "service"], pin: "1111" },
+      ADMIN:      { label: "👑 ผู้จัดการ / Service Manager", views: ["hub", "intake", "quotation", "dispatch", "jobreport", "insp_pm", "service", "sales", "warehouse"], pin: "9999" },
+      SERVICE:    { label: "🛠️ แผนกบริการ / Service Admin & Tech", views: ["hub", "intake", "quotation", "dispatch", "jobreport", "insp_pm", "service"], pin: "1111" },
       ACCOUNTING: { label: "🧾 แผนกบัญชี / Accounting (Billing & Tax)", views: ["hub", "quotation", "service"], pin: "4444" },
       SALES:      { label: "💼 ฝ่ายขายและการตลาด / Sales & Marketing", views: ["hub", "service", "sales"], pin: "2222" },
-      WAREHOUSE:  { label: "📦 คลังสินค้า / Warehouse & GIT", views: ["hub", "warehouse", "service"], pin: "3333" }
+      WAREHOUSE:  { label: "📦 คลังสินค้า / Warehouse & GIT", views: ["hub", "warehouse", "dispatch", "service"], pin: "3333" }
     },
     TELEMETRY_SPECS: {
       "IM":  { label: "Cube Ice Maker (IM Series)", highPsi: [135, 265], lowPsi: [12, 42], volt: [198, 242], maxCycleMin: 30 },

@@ -1,11 +1,13 @@
-const CACHE_NAME = 'hth-omni-v2-bilingual-v2.3';
+const CACHE_NAME = 'hth-omni-v2-official-qt-dispatch-v2.4';
 const ASSETS = [
   './',
   './index.html',
   './css/theme.css',
   './js/config.js',
+  './js/sample-data.js',
   './js/api.js',
   './js/service-workflow.js',
+  './js/dispatch-board.js',
   './js/job-report.js',
   './js/dept-hub.js',
   './manifest.json'

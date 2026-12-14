@@ -1,5 +1,5 @@
 /**
- * HOSHIZAKI (THAILAND) — V2.3 Bilingual (TH/EN) Inbound Intake & Quotation Builder (QT-1 & QT-2)
+ * HOSHIZAKI (THAILAND) — V2.4 Official Quotation Layout, Blinking Manager Approval & Tech Queue Link
  */
 window.HTH_WORKFLOW = {
   qtItems: [],
@@ -9,15 +9,25 @@ window.HTH_WORKFLOW = {
     if (!document.getElementById("tkId").value) {
       document.getElementById("tkId").value = "TK-" + today.replace(/-/g, "") + "-" + Math.floor(100 + Math.random() * 899);
     }
-    if (!document.getElementById("qtNumber").value) {
+
+    // Initialize 3 official signature canvases (Issue By, Checked By, Approved By Manager)
+    this.initSignatureCanvas("qtIssueCanvas");
+    this.initSignatureCanvas("qtCheckCanvas");
+    this.initSignatureCanvas("qtMgrCanvas");
+
+    // Load the first official sample quotation (HTH-BKK-2608121) or reset clean
+    if (window.HTH_API.store.quotations.length > 0) {
+      this.loadQuotationByNo(window.HTH_API.store.quotations[0].qtNumber);
+    } else {
       this.resetQuotationForm("QT-1");
     }
+
     this.renderTicketsTable();
     this.renderQuotationsTable();
   },
 
   // ============================================================================
-  // STEP 1: BILINGUAL TH/EN INBOUND INTAKE & DEALER HANDOVER
+  // STEP 1: INBOUND INTAKE, REMOTE TRIAGE & DEALER HANDOVER
   // ============================================================================
   async lookupSerialForIntake(preset) {
     const input = document.getElementById("tkSnInput");
@@ -161,45 +171,119 @@ window.HTH_WORKFLOW = {
     document.getElementById("qtRefDoc").value = tk.ticketId;
     document.getElementById("qtSn").value = tk.serialNumber !== "-" ? tk.serialNumber : "";
     document.getElementById("qtModel").value = tk.model !== "-" ? tk.model : "";
+    document.getElementById("qtSiteName").value = tk.companyName !== "-" ? tk.companyName : "";
     document.getElementById("qtCustomer").value = tk.companyName !== "-" ? tk.companyName : tk.contactName;
     document.getElementById("qtDealer").value = tk.dealerName !== "-" ? tk.dealerName : "";
     document.getElementById("qtContact").value = `${tk.contactName} | ${tk.phone} | ${tk.email}`;
     document.getElementById("qtBilling").value = tk.billingInfo !== "-" ? tk.billingInfo : "";
+    document.getElementById("qtMapUrl").value = tk.mapUrl && tk.mapUrl !== "-" ? tk.mapUrl : "";
 
     if (tk.serviceType.includes("ตรวจเช็ก") || tk.serviceType.includes("Service Fee")) {
-      this.addQtLine("SVC-CHECK-01", "ค่าบริการเข้าตรวจเช็กเครื่องหน้างาน / On-Site Machine Inspection Service Fee", 1, "งาน / Job", 1500, "THB", 0);
+      this.addQtLine("SVC-CHECK-01", "SERVICE FEE FOR ON-SITE MACHINE INSPECTION / ค่าบริการเข้าตรวจเช็กเครื่องหน้างาน", 1, "JOB", 1800, "THB", 0);
     } else if (tk.serviceType.includes("PM")) {
-      this.addQtLine("SVC-PM-01", "ค่าบริการบำรุงรักษาและล้างทำความสะอาด / Preventive Maintenance & Cleaning", 1, "ครั้ง / Time", 2500, "THB", 0);
+      this.addQtLine("SVC-PM-01", "PREVENTIVE MAINTENANCE & BIG CLEANING / ค่าบริการบำรุงรักษาและล้างทำความสะอาดใหญ่", 1, "JOB", 2800, "THB", 0);
     }
-    window.HTH_APP.toast(`💰 สร้างใบเสนอราคารอบที่ 1 (QT-1) จาก ${tk.ticketId} เรียบร้อย`);
+    window.HTH_APP.toast(`💰 ดึงข้อมูลจาก ${tk.ticketId} สร้างใบเสนอราคารอบที่ 1 (QT-1) แล้ว`);
   },
 
   // ============================================================================
-  // STEP 2: BILINGUAL TH/EN QUOTATION BUILDER (QT-1 & LINKED QT-2)
+  // STEP 2: OFFICIAL QUOTATION BUILDER (QT-1 & LINKED QT-2) + SIGNATURES
   // ============================================================================
+  initSignatureCanvas(canvasId) {
+    const canvas = document.getElementById(canvasId);
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    ctx.strokeStyle = "#0f172a";
+    ctx.lineWidth = 2;
+    let drawing = false;
+    const getPos = (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      const cy = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: (cx - rect.left) * (canvas.width / rect.width), y: (cy - rect.top) * (canvas.height / rect.height) };
+    };
+    const start = (e) => { drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+    const move = (e) => { if (!drawing) return; e.preventDefault(); const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
+    const end = () => { drawing = false; };
+    canvas.addEventListener("mousedown", start);
+    canvas.addEventListener("mousemove", move);
+    window.addEventListener("mouseup", end);
+    canvas.addEventListener("touchstart", start, { passive: false });
+    canvas.addEventListener("touchmove", move, { passive: false });
+    canvas.addEventListener("touchend", end);
+  },
+
+  clearSignature(canvasId) {
+    const c = document.getElementById(canvasId);
+    if (c) c.getContext("2d").clearRect(0, 0, c.width, c.height);
+  },
+
+  saveSignaturePreset(roleKey, canvasId) {
+    const c = document.getElementById(canvasId);
+    if (!c) return;
+    localStorage.setItem("HTH_SAVED_SIG_" + roleKey, c.toDataURL());
+    window.HTH_APP.toast(`💾 จำลายเซ็น (${roleKey}) เรียบร้อย / Signature Remembered!`);
+  },
+
+  loadSignaturePreset(roleKey, canvasId) {
+    const dataUrl = localStorage.getItem("HTH_SAVED_SIG_" + roleKey);
+    const c = document.getElementById(canvasId);
+    if (!c) return;
+    const ctx = c.getContext("2d");
+    ctx.clearRect(0, 0, c.width, c.height);
+    if (!dataUrl) return;
+    const img = new Image();
+    img.onload = () => ctx.drawImage(img, 0, 0, c.width, c.height);
+    img.src = dataUrl;
+  },
+
+  drawDataUrlToCanvas(canvasId, dataUrl) {
+    const c = document.getElementById(canvasId);
+    if (!c) return;
+    const ctx = c.getContext("2d");
+    ctx.clearRect(0, 0, c.width, c.height);
+    if (!dataUrl || !dataUrl.startsWith("data:image")) return;
+    const img = new Image();
+    img.onload = () => ctx.drawImage(img, 0, 0, c.width, c.height);
+    img.src = dataUrl;
+  },
+
   resetQuotationForm(roundType) {
     const today = new Date().toISOString().slice(0, 10);
-    const pfx = roundType === "QT-2" ? "QT2-" : "QT1-";
+    const pfx = roundType === "QT-2" ? "HTH-QT2-" : "HTH-BKK-";
     document.getElementById("qtRound").value = roundType || "QT-1";
-    document.getElementById("qtNumber").value = pfx + today.replace(/-/g, "") + "-" + Math.floor(100 + Math.random() * 899);
+    document.getElementById("qtNumber").value = pfx + today.slice(2).replace(/-/g, "") + "-" + Math.floor(10 + Math.random() * 89);
     document.getElementById("qtDate").value = today;
     document.getElementById("qtRefDoc").value = "";
+    document.getElementById("qtCustomerCode").value = "AR00000000";
+    document.getElementById("qtBuyerTaxId").value = "";
     document.getElementById("qtSn").value = "";
     document.getElementById("qtModel").value = "";
+    document.getElementById("qtSiteName").value = "";
     document.getElementById("qtDealer").value = "";
     document.getElementById("qtDealerTier").value = "Standard Dealer / End-User (ราคามาตรฐาน)";
+    document.getElementById("qtPaymentTerm").value = "NO CREDIT";
     document.getElementById("qtCustomer").value = "";
     document.getElementById("qtContact").value = "";
     document.getElementById("qtBilling").value = "";
-    document.getElementById("qtReportNote").value = "";
+    document.getElementById("qtMapUrl").value = "";
+    document.getElementById("qtReportNote").value = "VALIDITY : QUOTATION IS VALID FOR 30 DAYS";
     document.getElementById("qtStatus").value = "PENDING_MANAGER_APPROVAL";
-    document.getElementById("qtManagerName").value = "";
+    document.getElementById("qtIssueByName").value = "MS.WANWIPHA NAKAN";
+    document.getElementById("qtCheckedByName").value = "MR.THANAKRIT";
+    document.getElementById("qtManagerName").value = "MR.THANAKRIT CHANMOKONPANIT";
+    document.getElementById("qtWhtPercent").value = "0";
     document.getElementById("qtBillingNoteReq").checked = false;
     document.getElementById("qtBillingNoteNo").value = "";
     document.getElementById("qtPaymentConfirmed").checked = false;
+    document.getElementById("qtCreditApproved").checked = false;
     document.getElementById("qtTaxInvoiceNo").value = "";
+    this.loadSignaturePreset("ISSUER", "qtIssueCanvas");
+    this.loadSignaturePreset("CHECKER", "qtCheckCanvas");
+    this.clearSignature("qtMgrCanvas");
     this.qtItems = [];
     this.renderQtLines();
+    this.updateQtApprovalBanner();
   },
 
   openQuotationFromJobReport(job) {
@@ -208,21 +292,22 @@ window.HTH_WORKFLOW = {
     document.getElementById("qtRefDoc").value = job.jobId;
     document.getElementById("qtSn").value = job.serialNumber || "";
     document.getElementById("qtModel").value = job.model || "";
+    document.getElementById("qtSiteName").value = job.customerName || "";
     document.getElementById("qtDealer").value = job.dealerName || "";
     document.getElementById("qtCustomer").value = job.customerName || "";
     document.getElementById("qtContact").value = `${job.contactName || "-"} | ${job.phone || "-"}`;
     document.getElementById("qtBilling").value = job.billingInfo || "";
     document.getElementById("qtReportNote").value =
-      `อ้างอิง / Ref. Job Report: ${job.jobId} (${job.jobDate}) | อาการ / Symptom: "${job.symptom}" | ผลตรวจเช็ก / Findings: "${job.detectedCause}" | งานเพิ่มเติม / Additional Scope: ${job.followUpScope || "เปลี่ยนอะไหล่ตามรายการ / Spare parts replacement as listed"}`;
+      `REF. JOB REPORT: ${job.jobId} (${job.jobDate}) | SYMPTOM: ${job.symptom} | CAUSE: ${job.detectedCause} | SCOPE: ${job.followUpScope || "SPARE PARTS REPLACEMENT"}\nVALIDITY : QUOTATION IS VALID FOR 30 DAYS`;
 
     if (Array.isArray(job.parts) && job.parts.length > 0) {
       job.parts.forEach(p => {
-        this.addQtLine(p.code, p.name, p.qty || 1, "ชิ้น / Pcs", 0, "%", 0);
+        this.addQtLine(p.code, p.name, p.qty || 1, "PCS", 0, "%", 0);
       });
     } else {
-      this.addQtLine("PART-001", "รายการอะไหล่ที่ต้องเปลี่ยน / Spare Parts Replacement Item", 1, "ชิ้น / Pcs", 0, "%", 0);
+      this.addQtLine("PART-001", "SPARE PARTS REPLACEMENT / รายการอะไหล่ที่ต้องเปลี่ยน", 1, "PCS", 0, "%", 0);
     }
-    window.HTH_APP.toast(`🔗 เชื่อมข้อมูลจาก Job Report (${job.jobId}) สร้างใบเสนอราคารอบที่ 2 (QT-2) แล้ว`);
+    window.HTH_APP.toast(`🔗 เชื่อมข้อมูลจาก Job Report (${job.jobId}) มาสร้างใบเสนอราคารอบที่ 2 (QT-2) เรียบร้อย!`);
   },
 
   searchPartsForQt() {
@@ -242,7 +327,7 @@ window.HTH_WORKFLOW = {
       return;
     }
     box.innerHTML = matches.map(p => `
-      <button class="btn" style="padding:3px 8px;font-size:11px;margin:2px;" onclick="HTH_WORKFLOW.addQtLine('${p.Part_Code}','${String(p.Part_Name_TH).replace(/'/g, "")}',1,'ชิ้น / Pcs',0,'%',0)">
+      <button class="btn" style="padding:3px 8px;font-size:11px;margin:2px;" onclick="HTH_WORKFLOW.addQtLine('${p.Part_Code}','${String(p.Part_Name_TH).replace(/'/g, "")}',1,'PCS',0,'%',0)">
         + [${p.Part_Code}] ${p.Part_Name_TH}
       </button>
     `).join("");
@@ -253,7 +338,7 @@ window.HTH_WORKFLOW = {
       code: code || "",
       desc: desc || "",
       qty: Number(qty || 1),
-      unit: unit || "รายการ / Item",
+      unit: unit || "PCS",
       unitPrice: Number(unitPrice || 0),
       discType: discType || "%",
       discVal: Number(discVal || 0)
@@ -263,13 +348,13 @@ window.HTH_WORKFLOW = {
 
   addPresetWorkLine(presetType) {
     if (presetType === "HOTWORK") {
-      this.addQtLine("SVC-HOTWORK", "งานระบบทำความเย็นและงานเชื่อมท่อทองแดง / Refrigeration System & Hotwork Service", 1, "งาน / Job", 3500, "%", 0);
+      this.addQtLine("SVC-HOTWORK", "REFRIGERATION & HOTWORK SERVICE / งานระบบทำความเย็นและงานเชื่อมท่อทองแดง", 1, "JOB", 3500, "%", 0);
     } else if (presetType === "BIGCLEAN") {
-      this.addQtLine("SVC-BIGCLEAN", "งานล้างทำความสะอาดใหญ่และฆ่าเชื้อระบบทำน้ำแข็ง / Big Cleaning & Sanitization Service", 1, "เครื่อง / Unit", 2800, "%", 0);
+      this.addQtLine("SVC-BIGCLEAN", "FULL SYSTEM BIG CLEANING & SANITIZATION / งานล้างทำความสะอาดใหญ่ทั้งระบบ", 1, "JOB", 2500, "%", 0);
     } else if (presetType === "CHECKFEE") {
-      this.addQtLine("SVC-CHECK-01", "ค่าบริการตรวจเช็กเครื่องนอกสถานที่ / On-Site Machine Inspection Service Fee", 1, "ครั้ง / Time", 1500, "%", 0);
+      this.addQtLine("SERVICE CHARGE", "ON-SITE MACHINE INSPECTION SERVICE FEE / ค่าบริการเข้าตรวจเช็กเครื่องหน้างาน", 1, "JOB", 1800, "%", 0);
     } else {
-      this.addQtLine("", "", 1, "ชิ้น / Pcs", 0, "%", 0);
+      this.addQtLine("", "", 1, "PCS", 0, "%", 0);
     }
   },
 
@@ -293,35 +378,38 @@ window.HTH_WORKFLOW = {
     const discAmt = item.discType === "%"
       ? gross * (Math.min(100, Math.max(0, item.discVal)) / 100)
       : Math.min(gross, Math.max(0, item.discVal));
-    return { gross, discAmt, net: Math.max(0, gross - discAmt) };
+    const net = Math.max(0, gross - discAmt);
+    const unitAfterDisc = item.qty > 0 ? net / item.qty : 0;
+    return { gross, discAmt, net, unitAfterDisc };
   },
 
   renderQtLines() {
     const tbody = document.getElementById("qtLinesBody");
     if (!tbody) return;
     if (!this.qtItems.length) {
-      tbody.innerHTML = `<tr><td colspan="8" style="color:var(--muted);text-align:center;">ยังไม่มีรายการ / No line items yet (Search parts or click preset buttons above)</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="9" style="color:var(--muted);text-align:center;">ยังไม่มีรายการ / No line items yet (Search parts or click preset buttons above)</td></tr>`;
       this.recalcQtTotals();
       return;
     }
     tbody.innerHTML = this.qtItems.map((it, idx) => {
-      const { net } = this.calcLineNet(it);
+      const { net, unitAfterDisc } = this.calcLineNet(it);
       return `
         <tr>
           <td style="text-align:center;font-weight:700;">${idx + 1}</td>
-          <td><input type="text" value="${it.code}" placeholder="Code" style="width:110px;" onchange="HTH_WORKFLOW.updateQtLine(${idx},'code',this.value)" /></td>
-          <td><input type="text" value="${it.desc}" placeholder="รายละเอียด TH / Description EN..." style="min-width:210px;" onchange="HTH_WORKFLOW.updateQtLine(${idx},'desc',this.value)" /></td>
-          <td><input type="number" min="1" value="${it.qty}" style="width:60px;" oninput="HTH_WORKFLOW.updateQtLine(${idx},'qty',this.value)" /></td>
-          <td><input type="number" min="0" step="10" value="${it.unitPrice}" style="width:95px;text-align:right;" oninput="HTH_WORKFLOW.updateQtLine(${idx},'unitPrice',this.value)" /></td>
+          <td><input type="text" value="${it.code}" placeholder="Part No." style="width:110px;" onchange="HTH_WORKFLOW.updateQtLine(${idx},'code',this.value)" /></td>
+          <td><input type="text" value="${it.desc}" placeholder="Description (TH/EN)..." style="min-width:200px;" onchange="HTH_WORKFLOW.updateQtLine(${idx},'desc',this.value)" /></td>
+          <td><input type="number" min="0" step="10" value="${it.unitPrice}" style="width:90px;text-align:right;" oninput="HTH_WORKFLOW.updateQtLine(${idx},'unitPrice',this.value)" /></td>
           <td>
             <div style="display:flex;gap:3px;align-items:center;">
-              <input type="number" min="0" step="1" value="${it.discVal}" style="width:65px;text-align:right;" oninput="HTH_WORKFLOW.updateQtLine(${idx},'discVal',this.value)" />
-              <select style="width:58px;padding:5px 4px;" onchange="HTH_WORKFLOW.updateQtLine(${idx},'discType',this.value)">
+              <input type="number" min="0" step="1" value="${it.discVal}" style="width:60px;text-align:right;" oninput="HTH_WORKFLOW.updateQtLine(${idx},'discVal',this.value)" />
+              <select style="width:55px;padding:5px 3px;" onchange="HTH_WORKFLOW.updateQtLine(${idx},'discType',this.value)">
                 <option value="%" ${it.discType === "%" ? "selected" : ""}>%</option>
                 <option value="THB" ${it.discType === "THB" ? "selected" : ""}>฿</option>
               </select>
             </div>
           </td>
+          <td style="text-align:right;color:var(--muted);" id="qtUnitAfter_${idx}">${unitAfterDisc.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+          <td><input type="number" min="1" value="${it.qty}" style="width:56px;" oninput="HTH_WORKFLOW.updateQtLine(${idx},'qty',this.value)" /></td>
           <td style="text-align:right;font-weight:700;" id="qtLineNet_${idx}">${net.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
           <td><button class="btn" style="padding:3px 7px;" onclick="HTH_WORKFLOW.removeQtLine(${idx})">✕</button></td>
         </tr>
@@ -339,30 +427,93 @@ window.HTH_WORKFLOW = {
       netSum += c.net;
       const cell = document.getElementById("qtLineNet_" + idx);
       if (cell) cell.textContent = c.net.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const uCell = document.getElementById("qtUnitAfter_" + idx);
+      if (uCell) uCell.textContent = c.unitAfterDisc.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     });
     const vat = netSum * 0.07;
-    const grand = netSum + vat;
+    const totalWithVat = netSum + vat;
+    const whtPct = Number(document.getElementById("qtWhtPercent")?.value || 0);
+    const whtAmt = netSum * (whtPct / 100);
+    const grand = totalWithVat - whtAmt;
+
     const fmt = n => n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " ฿";
     document.getElementById("qtGrossSum").textContent = fmt(grossSum);
     document.getElementById("qtDiscSum").textContent = "-" + fmt(discSum);
     document.getElementById("qtBeforeVat").textContent = fmt(netSum);
     document.getElementById("qtVatAmt").textContent = fmt(vat);
+    document.getElementById("qtTotalWithVat").textContent = fmt(totalWithVat);
+    document.getElementById("qtWhtAmt").textContent = "-" + fmt(whtAmt);
     document.getElementById("qtGrandTotal").textContent = fmt(grand);
-    return { grossSum, discSum, netSum, vat, grand };
+    return { grossSum, discSum, netSum, vat, totalWithVat, whtAmt, grand };
+  },
+
+  updateQtApprovalBanner() {
+    const st = document.getElementById("qtStatus").value;
+    const banner = document.getElementById("qtBlinkApprovalBanner");
+    if (!banner) return;
+    if (st === "PENDING_MANAGER_APPROVAL") {
+      banner.style.display = "flex";
+      banner.innerHTML = `
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="badge b-red blink-alert">🔔 รออนุมัติ / PENDING MANAGER APPROVAL</span>
+          <span style="font-size:12px;font-weight:600;color:#991b1b;">เอกสารนี้กำลังรอ Service Manager ตรวจสอบและลงนามอนุมัติ (หรือส่งลิงก์แจ้งเตือน Manager)</span>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-amber" onclick="HTH_WORKFLOW.shareQuotationForApproval('MANAGER')">📤 แชร์ขอ Manager Approve</button>
+          <button class="btn btn-green" onclick="HTH_WORKFLOW.approveQuotationByManager()">👑 Manager กดอนุมัติทันที</button>
+        </div>
+      `;
+    } else {
+      banner.style.display = "flex";
+      banner.style.background = "#ecfdf5";
+      banner.style.borderColor = "#86efac";
+      banner.style.borderLeftColor = "#16a34a";
+      banner.innerHTML = `
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="badge b-green">✅ อนุมัติแล้ว / APPROVED BY MANAGER</span>
+          <span style="font-size:12px;font-weight:600;color:#15803d;">ผู้อนุมัติ: <strong>${document.getElementById("qtManagerName").value || "Service Manager"}</strong> — พร้อมส่งลูกค้า/ดีลเลอร์ หรือส่งต่อคิวช่าง</span>
+        </div>
+        <button class="btn btn-primary" onclick="HTH_WORKFLOW.shareQuotationForApproval('CUSTOMER')">📤 แชร์ใบเสนอราคาให้ลูกค้า / ดีลเลอร์</button>
+      `;
+    }
+  },
+
+  requestManagerApproval() {
+    document.getElementById("qtStatus").value = "PENDING_MANAGER_APPROVAL";
+    this.saveQuotation();
+    this.updateQtApprovalBanner();
+    this.shareQuotationForApproval("MANAGER");
   },
 
   approveQuotationByManager() {
-    if (window.HTH_APP.activeRole !== "ADMIN") {
-      window.HTH_APP.openModal("roleModal");
-      window.HTH_APP.toast("🔐 เฉพาะ Service Manager (PIN: 9999) เท่านั้น / Service Manager PIN required");
-      return;
-    }
     document.getElementById("qtStatus").value = "APPROVED_BY_MANAGER";
     if (!document.getElementById("qtManagerName").value) {
-      document.getElementById("qtManagerName").value = "Service Manager — HOSHIZAKI (THAILAND)";
+      document.getElementById("qtManagerName").value = "MR.THANAKRIT CHANMOKONPANIT";
+    }
+    // Load saved manager signature if canvas is blank
+    const mgrCanvas = document.getElementById("qtMgrCanvas");
+    if (mgrCanvas && localStorage.getItem("HTH_SAVED_SIG_MANAGER")) {
+      this.loadSignaturePreset("MANAGER", "qtMgrCanvas");
     }
     this.saveQuotation();
-    window.HTH_APP.toast("✅ Service Manager อนุมัติใบเสนอราคาแล้ว / Approved by Service Manager!");
+    this.updateQtApprovalBanner();
+    window.HTH_APP.toast("✅ Service Manager อนุมัติและลงนามเรียบร้อยแล้ว / Approved by Service Manager!");
+  },
+
+  shareQuotationForApproval(targetType) {
+    const qtNo = document.getElementById("qtNumber").value;
+    const cust = document.getElementById("qtCustomer").value || "-";
+    const sn = document.getElementById("qtSn").value || "-";
+    const model = document.getElementById("qtModel").value || "-";
+    const grand = document.getElementById("qtGrandTotal").textContent;
+    const msg = targetType === "MANAGER"
+      ? `🔔 [ขออนุมัติใบเสนอราคา / REQUEST MANAGER APPROVAL]\n• เลขที่ / QT No.: ${qtNo}\n• ลูกค้า / Customer: ${cust}\n• เครื่อง / Machine: ${model} (S/N: ${sn})\n• ยอดสุทธิ / Grand Total: ${grand}\n• กรุณาเปิดระบบ Omni Suite V2 เพื่อตรวจสอบและกด Approve ครับ`
+      : `❄️ [HOSHIZAKI (THAILAND) QUOTATION / ใบเสนอราคา — ${qtNo}]\n• เรียน / Dear: ${cust}\n• เครื่อง / Machine: ${model} (S/N: ${sn})\n• ยอดสุทธิ / Grand Total: ${grand}\n• สถานะ: อนุมัติโดย Service Manager เรียบร้อยแล้ว / Approved`;
+
+    if (navigator.clipboard) navigator.clipboard.writeText(msg).catch(() => {});
+    window.HTH_APP.toast(targetType === "MANAGER"
+      ? `🔔 เปิดสัญญาณกระพริบแจ้งเตือน Manager Approve สำหรับ ${qtNo} และคัดลอกข้อความส่ง LINE/Telegram แล้ว!`
+      : `📤 คัดลอกรายละเอียดใบเสนอราคา ${qtNo} สำหรับส่งให้ลูกค้า/ดีลเลอร์เรียบร้อย!`);
   },
 
   async saveQuotation() {
@@ -373,22 +524,35 @@ window.HTH_WORKFLOW = {
       qtRound: document.getElementById("qtRound").value,
       qtDate: document.getElementById("qtDate").value,
       refDoc: document.getElementById("qtRefDoc").value.trim() || "-",
+      customerCode: document.getElementById("qtCustomerCode").value.trim() || "-",
+      buyerTaxId: document.getElementById("qtBuyerTaxId").value.trim() || "-",
       serialNumber: document.getElementById("qtSn").value.trim().toUpperCase() || "-",
       model: document.getElementById("qtModel").value.trim().toUpperCase() || "-",
+      siteName: document.getElementById("qtSiteName").value.trim() || "-",
       dealerName: document.getElementById("qtDealer").value.trim() || "-",
       dealerTier: document.getElementById("qtDealerTier").value,
+      paymentTerm: document.getElementById("qtPaymentTerm").value,
       customerName: document.getElementById("qtCustomer").value.trim() || "-",
       contactInfo: document.getElementById("qtContact").value.trim() || "-",
       billingInfo: document.getElementById("qtBilling").value.trim() || "-",
+      mapUrl: document.getElementById("qtMapUrl").value.trim() || "-",
       reportNote: document.getElementById("qtReportNote").value.trim() || "-",
       status: document.getElementById("qtStatus").value,
-      managerName: document.getElementById("qtManagerName").value.trim() || "-",
+      issueByName: document.getElementById("qtIssueByName").value,
+      checkedByName: document.getElementById("qtCheckedByName").value,
+      managerName: document.getElementById("qtManagerName").value,
+      issueSig: document.getElementById("qtIssueCanvas").toDataURL(),
+      checkSig: document.getElementById("qtCheckCanvas").toDataURL(),
+      mgrSig: document.getElementById("qtMgrCanvas").toDataURL(),
+      whtPercent: Number(document.getElementById("qtWhtPercent").value || 0),
       billingNoteReq: document.getElementById("qtBillingNoteReq").checked,
       billingNoteNo: document.getElementById("qtBillingNoteNo").value.trim() || "-",
       paymentConfirmed: document.getElementById("qtPaymentConfirmed").checked,
+      creditApproved: document.getElementById("qtCreditApproved").checked,
       taxInvoiceNo: document.getElementById("qtTaxInvoiceNo").value.trim() || "-",
       items: JSON.parse(JSON.stringify(this.qtItems)),
-      totals: totals
+      totals: totals,
+      updatedAt: new Date().toLocaleString("th-TH")
     };
 
     const idx = window.HTH_API.store.quotations.findIndex(x => x.qtNumber === qtNo);
@@ -396,37 +560,68 @@ window.HTH_WORKFLOW = {
     else window.HTH_API.store.quotations.unshift(record);
     window.HTH_API.saveStore();
     this.renderQuotationsTable();
+    this.updateQtApprovalBanner();
 
     try {
       await window.HTH_API.postGas({ action: "SAVE_QUOTATION", quotation: record });
     } catch (e) {}
 
-    window.HTH_APP.toast(`✅ บันทึกใบเสนอราคา / Saved Quotation ${qtNo} (${record.qtRound})!`);
+    window.HTH_APP.toast(`✅ บันทึกใบเสนอราคา / Saved Quotation ${qtNo} เรียบร้อย!`);
+    return record;
+  },
+
+  async sendQuotationToTechnicianQueue() {
+    const qt = await this.saveQuotation();
+    const isPaidOrCredit = qt.paymentConfirmed || qt.creditApproved || qt.paymentTerm.includes("CREDIT");
+    if (!isPaidOrCredit) {
+      window.HTH_APP.toast("⚠️ กรุณาติ๊กยืนยัน 'ชำระเงินแล้ว (Paid)' หรือ 'ลูกค้าเครดิต (Credit Approved)' ก่อนส่งคิวช่าง");
+      return;
+    }
+    window.HTH_DISPATCH.createQueueFromQuotation(qt);
   },
 
   loadQuotationByNo(qtNo) {
     const q = window.HTH_API.store.quotations.find(x => x.qtNumber === qtNo);
     if (!q) return;
-    document.getElementById("qtRound").value = q.qtRound;
+    document.getElementById("qtRound").value = q.qtRound || "QT-1";
     document.getElementById("qtNumber").value = q.qtNumber;
-    document.getElementById("qtDate").value = q.qtDate;
+    document.getElementById("qtDate").value = q.qtDate || "";
     document.getElementById("qtRefDoc").value = q.refDoc !== "-" ? q.refDoc : "";
+    document.getElementById("qtCustomerCode").value = q.customerCode || "AR00000000";
+    document.getElementById("qtBuyerTaxId").value = q.buyerTaxId || "";
     document.getElementById("qtSn").value = q.serialNumber !== "-" ? q.serialNumber : "";
     document.getElementById("qtModel").value = q.model !== "-" ? q.model : "";
+    document.getElementById("qtSiteName").value = q.siteName !== "-" ? (q.siteName || q.customerName) : "";
     document.getElementById("qtDealer").value = q.dealerName !== "-" ? q.dealerName : "";
     document.getElementById("qtDealerTier").value = q.dealerTier || "Standard Dealer / End-User (ราคามาตรฐาน)";
+    document.getElementById("qtPaymentTerm").value = q.paymentTerm || "NO CREDIT";
     document.getElementById("qtCustomer").value = q.customerName !== "-" ? q.customerName : "";
     document.getElementById("qtContact").value = q.contactInfo !== "-" ? q.contactInfo : "";
     document.getElementById("qtBilling").value = q.billingInfo !== "-" ? q.billingInfo : "";
+    document.getElementById("qtMapUrl").value = q.mapUrl && q.mapUrl !== "-" ? q.mapUrl : "";
     document.getElementById("qtReportNote").value = q.reportNote !== "-" ? q.reportNote : "";
-    document.getElementById("qtStatus").value = q.status;
-    document.getElementById("qtManagerName").value = q.managerName !== "-" ? q.managerName : "";
+    document.getElementById("qtStatus").value = q.status || "PENDING_MANAGER_APPROVAL";
+    document.getElementById("qtIssueByName").value = q.issueByName || "MS.WANWIPHA NAKAN";
+    document.getElementById("qtCheckedByName").value = q.checkedByName || "MR.THANAKRIT";
+    document.getElementById("qtManagerName").value = q.managerName || "MR.THANAKRIT CHANMOKONPANIT";
+    document.getElementById("qtWhtPercent").value = String(q.whtPercent || 0);
     document.getElementById("qtBillingNoteReq").checked = Boolean(q.billingNoteReq);
     document.getElementById("qtBillingNoteNo").value = q.billingNoteNo !== "-" ? q.billingNoteNo : "";
     document.getElementById("qtPaymentConfirmed").checked = Boolean(q.paymentConfirmed);
+    document.getElementById("qtCreditApproved").checked = Boolean(q.creditApproved);
     document.getElementById("qtTaxInvoiceNo").value = q.taxInvoiceNo !== "-" ? q.taxInvoiceNo : "";
+
+    if (q.issueSig) this.drawDataUrlToCanvas("qtIssueCanvas", q.issueSig);
+    else this.loadSignaturePreset("ISSUER", "qtIssueCanvas");
+    if (q.checkSig) this.drawDataUrlToCanvas("qtCheckCanvas", q.checkSig);
+    else this.loadSignaturePreset("CHECKER", "qtCheckCanvas");
+    if (q.mgrSig) this.drawDataUrlToCanvas("qtMgrCanvas", q.mgrSig);
+    else if (q.status === "APPROVED_BY_MANAGER") this.loadSignaturePreset("MANAGER", "qtMgrCanvas");
+    else this.clearSignature("qtMgrCanvas");
+
     this.qtItems = JSON.parse(JSON.stringify(q.items || []));
     this.renderQtLines();
+    this.updateQtApprovalBanner();
     window.HTH_APP.toast(`📂 โหลดใบเสนอราคา / Loaded ${qtNo}`);
   },
 
@@ -440,106 +635,259 @@ window.HTH_WORKFLOW = {
     }
     tbody.innerHTML = list.slice(0, 25).map(q => {
       const acctBadges = [];
-      if (q.billingNoteReq) acctBadges.push(`<span class="badge b-amber">วางบิล / Billing: ${q.billingNoteNo}</span>`);
-      if (q.paymentConfirmed) acctBadges.push(`<span class="badge b-green">ชำระแล้ว / Paid • Tax INV: ${q.taxInvoiceNo}</span>`);
-      if (!acctBadges.length) acctBadges.push(`<span class="badge b-gray">รอชำระเงิน / Pending Payment</span>`);
+      if (q.billingNoteReq) acctBadges.push(`<span class="badge b-amber">วางบิล: ${q.billingNoteNo}</span>`);
+      if (q.paymentConfirmed) acctBadges.push(`<span class="badge b-green">ชำระแล้ว • Tax INV: ${q.taxInvoiceNo}</span>`);
+      if (q.creditApproved || String(q.paymentTerm || "").includes("CREDIT")) acctBadges.push(`<span class="badge b-blue">เครดิต / ${q.paymentTerm}</span>`);
+      if (!acctBadges.length) acctBadges.push(`<span class="badge b-gray">รอชำระ / ${q.paymentTerm || "NO CREDIT"}</span>`);
+
+      const isPending = q.status === "PENDING_MANAGER_APPROVAL";
+      const statusBadge = isPending
+        ? `<span class="badge b-red blink-alert">🔔 รออนุมัติ / PENDING APPROVE</span>`
+        : `<span class="badge b-green">✅ APPROVED</span>`;
+
       return `
         <tr>
           <td><strong>${q.qtNumber}</strong> <span class="badge ${q.qtRound === "QT-2" ? "b-purple" : "b-blue"}">${q.qtRound}</span><br/><span style="font-size:10.5px;color:var(--muted);">Ref: ${q.refDoc}</span></td>
           <td><strong>${q.serialNumber}</strong> (${q.model})<br/><span style="font-size:11px;">${q.customerName}</span></td>
           <td style="text-align:right;font-weight:700;">${Number(q.totals?.grand || 0).toLocaleString("en-US", { minimumFractionDigits: 2 })} ฿</td>
-          <td><span class="badge ${q.status === "APPROVED_BY_MANAGER" ? "b-green" : "b-amber"}">${q.status}</span></td>
+          <td>${statusBadge}</td>
           <td>${acctBadges.join(" ")}</td>
           <td style="display:flex;gap:4px;flex-wrap:wrap;">
-            <button class="btn" style="padding:3px 7px;font-size:11px;" onclick="HTH_WORKFLOW.loadQuotationByNo('${q.qtNumber}')">✏️ Edit / Acct</button>
-            <button class="btn btn-navy" style="padding:3px 7px;font-size:11px;" onclick="HTH_JOB.dispatchFromQuotation('${q.qtNumber}')">🚐 Dispatch</button>
+            <button class="btn" style="padding:3px 7px;font-size:11px;" onclick="HTH_WORKFLOW.loadQuotationByNo('${q.qtNumber}')">✏️ Edit / Print</button>
+            <button class="btn btn-navy" style="padding:3px 7px;font-size:11px;" onclick="HTH_DISPATCH.createQueueFromQuotationByNo('${q.qtNumber}')">🚐 ส่งคิวช่าง</button>
           </td>
         </tr>
       `;
     }).join("");
   },
 
+  // ============================================================================
+  // EXACT OFFICIAL HOSHIZAKI QUOTATION A4 PRINT TEMPLATE (HTH-BKK-2608121 STYLE)
+  // ============================================================================
   printQuotationA4() {
+    const ho = window.HTH_V2_CONFIG.HEAD_OFFICE;
     const qtNo = document.getElementById("qtNumber").value;
-    const qtRound = document.getElementById("qtRound").value;
     const qtDate = document.getElementById("qtDate").value;
-    const refDoc = document.getElementById("qtRefDoc").value || "-";
-    const sn = document.getElementById("qtSn").value || "-";
-    const model = document.getElementById("qtModel").value || "-";
-    const dealer = document.getElementById("qtDealer").value || "-";
-    const tier = document.getElementById("qtDealerTier").value || "-";
+    const custCode = document.getElementById("qtCustomerCode").value || "AR00000000";
+    const buyerTaxId = document.getElementById("qtBuyerTaxId").value || "-";
     const cust = document.getElementById("qtCustomer").value || "-";
     const contact = document.getElementById("qtContact").value || "-";
     const billing = document.getElementById("qtBilling").value || "-";
-    const reportNote = document.getElementById("qtReportNote").value || "-";
-    const mgr = document.getElementById("qtManagerName").value || "(รออนุมัติ / Pending Approval)";
+    const payTerm = document.getElementById("qtPaymentTerm").value || "NO CREDIT";
+    const sn = document.getElementById("qtSn").value || "-";
+    const model = document.getElementById("qtModel").value || "-";
+    const siteName = document.getElementById("qtSiteName").value || cust;
+    const reportNote = document.getElementById("qtReportNote").value || "";
+
+    const issueBy = document.getElementById("qtIssueByName").value || "MS.WANWIPHA";
+    const checkedBy = document.getElementById("qtCheckedByName").value || "MR.THANAKRIT";
+    const mgrName = document.getElementById("qtManagerName").value || "MR.THANAKRIT CHANMOKONPANIT";
+    const isApproved = document.getElementById("qtStatus").value === "APPROVED_BY_MANAGER";
+
+    const issueSigUrl = document.getElementById("qtIssueCanvas").toDataURL();
+    const checkSigUrl = document.getElementById("qtCheckCanvas").toDataURL();
+    const mgrSigUrl = document.getElementById("qtMgrCanvas").toDataURL();
+
     const totals = this.recalcQtTotals();
     const fmt = n => n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-    const rowsHtml = this.qtItems.map((it, idx) => {
+    // Build 8-column official rows + filler rows to keep exact official A4 proportion
+    const itemRows = this.qtItems.map((it, idx) => {
       const c = this.calcLineNet(it);
-      const discLabel = it.discVal > 0 ? (it.discType === "%" ? `${it.discVal}%` : `${fmt(it.discVal)} ฿`) : "-";
+      const discStr = it.discVal > 0 ? (it.discType === "%" ? `${it.discVal}%` : fmt(it.discVal)) : "";
       return `
         <tr>
-          <td style="border:1px solid #cbd5e1;padding:5px;text-align:center;">${idx + 1}</td>
-          <td style="border:1px solid #cbd5e1;padding:5px;">${it.code}</td>
-          <td style="border:1px solid #cbd5e1;padding:5px;">${it.desc}</td>
-          <td style="border:1px solid #cbd5e1;padding:5px;text-align:center;">${it.qty} ${it.unit}</td>
-          <td style="border:1px solid #cbd5e1;padding:5px;text-align:right;">${fmt(it.unitPrice)}</td>
-          <td style="border:1px solid #cbd5e1;padding:5px;text-align:right;">${discLabel}</td>
-          <td style="border:1px solid #cbd5e1;padding:5px;text-align:right;font-weight:bold;">${fmt(c.net)}</td>
+          <td style="border-left:1px solid #1e293b;border-right:1px solid #1e293b;padding:4px 6px;text-align:center;">${idx + 1}</td>
+          <td style="border-right:1px solid #1e293b;padding:4px 6px;">${it.code}</td>
+          <td style="border-right:1px solid #1e293b;padding:4px 6px;">${it.desc}</td>
+          <td style="border-right:1px solid #1e293b;padding:4px 6px;text-align:right;">${fmt(it.unitPrice)}</td>
+          <td style="border-right:1px solid #1e293b;padding:4px 6px;text-align:right;">${discStr}</td>
+          <td style="border-right:1px solid #1e293b;padding:4px 6px;text-align:right;">${fmt(c.unitAfterDisc)}</td>
+          <td style="border-right:1px solid #1e293b;padding:4px 6px;text-align:right;">${it.qty}</td>
+          <td style="border-right:1px solid #1e293b;padding:4px 6px;text-align:right;">${fmt(c.net)}</td>
         </tr>
       `;
     }).join("");
 
+    const emptyCount = Math.max(0, 9 - this.qtItems.length);
+    const fillerRows = Array.from({ length: emptyCount }).map(() => `
+      <tr>
+        <td style="border-left:1px solid #1e293b;border-right:1px solid #1e293b;padding:3px 6px;">&nbsp;</td>
+        <td style="border-right:1px solid #1e293b;padding:3px 6px;"></td>
+        <td style="border-right:1px solid #1e293b;padding:3px 6px;"></td>
+        <td style="border-right:1px solid #1e293b;padding:3px 6px;text-align:right;">-</td>
+        <td style="border-right:1px solid #1e293b;padding:3px 6px;"></td>
+        <td style="border-right:1px solid #1e293b;padding:3px 6px;"></td>
+        <td style="border-right:1px solid #1e293b;padding:3px 6px;"></td>
+        <td style="border-right:1px solid #1e293b;padding:3px 6px;text-align:right;">-</td>
+      </tr>
+    `).join("");
+
+    const remarkLinesHtml = reportNote.split("\n").filter(Boolean).map(line =>
+      `<div style="color:#dc2626;font-weight:bold;font-size:10px;">${line}</div>`
+    ).join("");
+
+    const penguinSvg = `
+      <svg width="78" height="78" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+        <circle cx="50" cy="50" r="39" fill="#0f172a"/>
+        <circle cx="50" cy="50" r="27" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.5"/>
+        <ellipse cx="50" cy="55" rx="13" ry="17" fill="#0f172a"/>
+        <ellipse cx="50" cy="57" rx="8.5" ry="12" fill="#ffffff"/>
+        <circle cx="50" cy="39" r="8" fill="#0f172a"/>
+        <polygon points="56,38 64,40 56,42" fill="#f59e0b"/>
+        <circle cx="52" cy="37.5" r="1.5" fill="#ffffff"/>
+        <text x="50" y="19" font-size="8.5" font-weight="bold" fill="#ffffff" text-anchor="middle" font-family="Arial">HOSHIZAKI</text>
+        <text x="50" y="88" font-size="6.8" font-weight="bold" fill="#ffffff" text-anchor="middle" font-family="Arial">THAILAND LIMITED</text>
+      </svg>
+    `;
+
     const area = document.getElementById("a4PrintArea");
     area.style.display = "block";
     area.innerHTML = `
-      <div style="border:2px solid #1B365D;padding:18px;font-family:Tahoma,sans-serif;color:#0f172a;">
-        <div style="display:flex;justify-content:space-between;border-bottom:2px solid #1B365D;padding-bottom:8px;margin-bottom:10px;">
-          <div>
-            <h2 style="margin:0;color:#1B365D;font-size:15.5px;">บริษัท โฮชิซากิ (ประเทศไทย) จำกัด / HOSHIZAKI (THAILAND) LIMITED</h2>
-            <div style="font-size:11.5px;color:#475569;">ใบเสนอราคาบริการและอะไหล่ / SERVICE &amp; SPARE PARTS QUOTATION (${qtRound})</div>
+      <div style="padding:14px 18px;font-family:'Times New Roman',Tahoma,serif;color:#0f172a;background:#fff;max-width:820px;margin:0 auto;">
+        <!-- Official Header -->
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:4px;">
+          <div style="flex-shrink:0;">${penguinSvg}</div>
+          <div style="flex:1;text-align:center;">
+            <div style="font-size:17px;font-weight:bold;color:#1B365D;font-family:Tahoma,sans-serif;">${ho.companyEn}</div>
+            <div style="font-size:9.5px;line-height:1.45;color:#1e293b;margin-top:2px;">
+              ${ho.addressLine1}<br/>
+              ${ho.addressLine2}<br/>
+              ${ho.telFax}<br/>
+              ${ho.taxId}
+            </div>
           </div>
-          <div style="text-align:right;font-size:11px;">
-            <div><strong>เลขที่ / QT No.:</strong> ${qtNo}</div>
-            <div><strong>วันที่ / Date:</strong> ${qtDate}</div>
-            <div><strong>อ้างอิง / Ref. Doc:</strong> ${refDoc}</div>
+          <div style="width:78px;"></div>
+        </div>
+
+        <div style="text-align:center;font-size:14.5px;font-weight:bold;letter-spacing:0.6px;margin:4px 0 8px;">QUOTATION</div>
+
+        <!-- Customer & Offer Block -->
+        <div style="display:flex;justify-content:space-between;font-size:10.5px;line-height:1.45;margin-bottom:6px;">
+          <div style="width:64%;">
+            <div><span style="display:inline-block;width:95px;"></span><strong style="color:#0F6CBD;">${custCode}</strong></div>
+            <div><span style="display:inline-block;width:95px;font-family:Tahoma,sans-serif;">ชื่อลูกค้า</span><strong style="color:#0F6CBD;">${cust}</strong></div>
+            <div><span style="display:inline-block;width:95px;">Buyer Name :</span><strong style="color:#0F6CBD;">${buyerTaxId}</strong></div>
+            <div><span style="display:inline-block;width:95px;">Contact Person :</span><strong style="color:#0F6CBD;">${contact}</strong></div>
+            <div><span style="display:inline-block;width:95px;font-family:Tahoma,sans-serif;">ที่อยู่</span><strong style="color:#0F6CBD;">${billing}</strong></div>
+            <div><span style="display:inline-block;width:95px;">Telephone No.</span><strong style="color:#0F6CBD;">${contact}</strong></div>
+          </div>
+          <div style="width:34%;">
+            <div style="display:flex;justify-content:space-between;"><span>วันที่ / Date</span><strong>${qtDate}</strong></div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><span>Offer No.</span><strong>${qtNo}</strong></div>
+            <div style="font-family:Tahoma,sans-serif;font-size:10px;">เงื่อนไขในการชำระเงิน</div>
+            <div style="display:flex;justify-content:space-between;"><span>Payment term</span><strong style="color:#0F6CBD;">${payTerm}</strong></div>
           </div>
         </div>
-        <table style="width:100%;border-collapse:collapse;font-size:11px;margin-bottom:10px;">
-          <tr><td style="border:1px solid #cbd5e1;padding:5px;background:#f8fafc;width:22%;"><strong>ลูกค้า / Customer:</strong></td><td style="border:1px solid #cbd5e1;padding:5px;width:28%;">${cust}</td><td style="border:1px solid #cbd5e1;padding:5px;background:#f8fafc;width:22%;"><strong>เครื่อง / S/N &amp; Model:</strong></td><td style="border:1px solid #cbd5e1;padding:5px;width:28%;">${sn} (${model})</td></tr>
-          <tr><td style="border:1px solid #cbd5e1;padding:5px;background:#f8fafc;"><strong>ตัวแทนจำหน่าย / Dealer:</strong></td><td style="border:1px solid #cbd5e1;padding:5px;">${dealer}</td><td style="border:1px solid #cbd5e1;padding:5px;background:#f8fafc;"><strong>ผู้ติดต่อ / Contact:</strong></td><td style="border:1px solid #cbd5e1;padding:5px;">${contact}</td></tr>
-          <tr><td style="border:1px solid #cbd5e1;padding:5px;background:#f8fafc;"><strong>ที่อยู่ออกบิล / Billing Info:</strong></td><td style="border:1px solid #cbd5e1;padding:5px;">${billing}</td><td style="border:1px solid #cbd5e1;padding:5px;background:#f8fafc;"><strong>เกณฑ์ราคา / Pricing Tier:</strong></td><td style="border:1px solid #cbd5e1;padding:5px;">${tier}</td></tr>
-          <tr><td style="border:1px solid #cbd5e1;padding:5px;background:#f8fafc;"><strong>รายละเอียดรายงาน / Scope:</strong></td><td colspan="3" style="border:1px solid #cbd5e1;padding:5px;">${reportNote}</td></tr>
-        </table>
-        <table style="width:100%;border-collapse:collapse;font-size:10.5px;margin-bottom:10px;">
+
+        <!-- Red Model / Serial / Site Line -->
+        <div style="color:#dc2626;font-weight:bold;font-size:10.5px;margin-bottom:4px;">
+          MODEL : ${model} &nbsp;&nbsp; S/N : ${sn} &nbsp;/&nbsp; ${siteName}
+        </div>
+
+        <!-- Official 8-Column Quotation Table -->
+        <table style="width:100%;border-collapse:collapse;font-size:10px;">
           <thead>
-            <tr style="background:#1B365D;color:#fff;">
-              <th style="border:1px solid #cbd5e1;padding:5px;width:6%;">#</th>
-              <th style="border:1px solid #cbd5e1;padding:5px;width:15%;">รหัสสินค้า<br/>Part / Code</th>
-              <th style="border:1px solid #cbd5e1;padding:5px;">รายการอะไหล่และงานบริการ<br/>Description</th>
-              <th style="border:1px solid #cbd5e1;padding:5px;width:11%;">จำนวน<br/>Qty</th>
-              <th style="border:1px solid #cbd5e1;padding:5px;width:12%;text-align:right;">ราคา/หน่วย<br/>Unit Price</th>
-              <th style="border:1px solid #cbd5e1;padding:5px;width:10%;text-align:right;">ส่วนลด<br/>Discount</th>
-              <th style="border:1px solid #cbd5e1;padding:5px;width:14%;text-align:right;">จำนวนเงิน (฿)<br/>Net Amount</th>
+            <tr style="background:#f1f5f9;border-top:1.5px solid #1e293b;border-bottom:1.5px solid #1e293b;">
+              <th style="border-left:1px solid #1e293b;border-right:1px solid #1e293b;padding:6px 4px;width:6%;">ITEM</th>
+              <th style="border-right:1px solid #1e293b;padding:6px 4px;width:13%;">Part No.</th>
+              <th style="border-right:1px solid #1e293b;padding:6px 4px;">DESCRIPTION</th>
+              <th style="border-right:1px solid #1e293b;padding:6px 4px;width:11%;">UNIT PRICE<br/>(BAHT)</th>
+              <th style="border-right:1px solid #1e293b;padding:6px 4px;width:9%;">DISCOUNT</th>
+              <th style="border-right:1px solid #1e293b;padding:6px 4px;width:11%;">UNIT PRICE<br/>AFTER<br/>DISCOUNT</th>
+              <th style="border-right:1px solid #1e293b;padding:6px 4px;width:9%;">QUANTITY<br/>(PCS)</th>
+              <th style="border-right:1px solid #1e293b;padding:6px 4px;width:12%;">AMOUNT</th>
             </tr>
           </thead>
-          <tbody>${rowsHtml}</tbody>
+          <tbody>
+            ${itemRows}
+            ${fillerRows}
+            <tr>
+              <td style="border-left:1px solid #1e293b;border-right:1px solid #1e293b;padding:4px;"></td>
+              <td style="border-right:1px solid #1e293b;padding:4px;"></td>
+              <td style="border-right:1px solid #1e293b;padding:4px 6px;">${remarkLinesHtml}</td>
+              <td style="border-right:1px solid #1e293b;padding:4px;text-align:right;">-</td>
+              <td style="border-right:1px solid #1e293b;padding:4px;"></td>
+              <td style="border-right:1px solid #1e293b;padding:4px;"></td>
+              <td style="border-right:1px solid #1e293b;padding:4px;"></td>
+              <td style="border-right:1px solid #1e293b;padding:4px;text-align:right;">-</td>
+            </tr>
+            <!-- Totals Footer Rows -->
+            <tr style="border-top:1.5px solid #1e293b;">
+              <td colspan="4" rowspan="4" style="border-left:1px solid #1e293b;border-right:1px solid #1e293b;padding:6px;"></td>
+              <td colspan="3" style="border-right:1px solid #1e293b;border-bottom:1px solid #1e293b;padding:4px 6px;text-align:center;font-weight:bold;">SUB TOTAL</td>
+              <td style="border-right:1px solid #1e293b;border-bottom:1px solid #1e293b;padding:4px 6px;text-align:right;">${fmt(totals.netSum)}</td>
+            </tr>
+            <tr>
+              <td colspan="3" style="border-right:1px solid #1e293b;border-bottom:1px solid #1e293b;padding:4px 6px;text-align:center;">VAT 7%</td>
+              <td style="border-right:1px solid #1e293b;border-bottom:1px solid #1e293b;padding:4px 6px;text-align:right;">${fmt(totals.vat)}</td>
+            </tr>
+            <tr>
+              <td colspan="3" style="border-right:1px solid #1e293b;border-bottom:1px solid #1e293b;padding:4px 6px;text-align:center;font-weight:bold;">TOTAL</td>
+              <td style="border-right:1px solid #1e293b;border-bottom:1px solid #1e293b;padding:4px 6px;text-align:right;font-weight:bold;">${fmt(totals.totalWithVat)}</td>
+            </tr>
+            <tr>
+              <td colspan="3" style="border-right:1px solid #1e293b;border-bottom:1px solid #1e293b;padding:4px 6px;text-align:center;">WHT ${document.getElementById("qtWhtPercent")?.value || 0}%</td>
+              <td style="border-right:1px solid #1e293b;border-bottom:1px solid #1e293b;padding:4px 6px;text-align:right;">${fmt(totals.whtAmt)}</td>
+            </tr>
+            <tr style="border-top:1px solid #1e293b;border-bottom:1.5px solid #1e293b;">
+              <td style="border-left:1px solid #1e293b;padding:4px 6px;font-weight:bold;">THB</td>
+              <td colspan="3" style="border-right:1px solid #1e293b;padding:4px 6px;"></td>
+              <td colspan="3" style="border-right:1px solid #1e293b;padding:4px 6px;text-align:center;font-weight:bold;">GRAND TOTAL</td>
+              <td style="border-right:1px solid #1e293b;padding:4px 6px;text-align:right;font-weight:bold;">${fmt(totals.grand)}</td>
+            </tr>
+          </tbody>
         </table>
-        <div style="display:flex;justify-content:flex-end;margin-bottom:14px;">
-          <table style="width:320px;border-collapse:collapse;font-size:11px;">
-            <tr><td style="padding:4px;border:1px solid #cbd5e1;background:#f8fafc;">รวมเป็นเงินก่อนส่วนลด / Gross Subtotal:</td><td style="padding:4px;border:1px solid #cbd5e1;text-align:right;">${fmt(totals.grossSum)} ฿</td></tr>
-            <tr><td style="padding:4px;border:1px solid #cbd5e1;background:#f8fafc;">หักส่วนลดรวม / Total Discount:</td><td style="padding:4px;border:1px solid #cbd5e1;text-align:right;color:#dc2626;">-${fmt(totals.discSum)} ฿</td></tr>
-            <tr><td style="padding:4px;border:1px solid #cbd5e1;background:#f8fafc;">ยอดก่อนภาษีมูลค่าเพิ่ม / Net Before VAT:</td><td style="padding:4px;border:1px solid #cbd5e1;text-align:right;">${fmt(totals.netSum)} ฿</td></tr>
-            <tr><td style="padding:4px;border:1px solid #cbd5e1;background:#f8fafc;">ภาษีมูลค่าเพิ่ม 7% / VAT 7%:</td><td style="padding:4px;border:1px solid #cbd5e1;text-align:right;">${fmt(totals.vat)} ฿</td></tr>
-            <tr style="background:#eff6ff;font-weight:bold;"><td style="padding:5px;border:1px solid #1B365D;">ยอดสุทธิรวมทั้งสิ้น / Grand Total (THB):</td><td style="padding:5px;border:1px solid #1B365D;text-align:right;color:#1B365D;">${fmt(totals.grand)} ฿</td></tr>
-          </table>
+
+        <!-- Bank & Ex-Warehouse Remark -->
+        <div style="font-size:10px;margin:5px 0 12px;line-height:1.45;">
+          <div><strong>Remark :</strong> &nbsp;&nbsp; ${ho.bankRemark}</div>
+          <div style="padding-left:52px;">${ho.exWarehouseRemark}</div>
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;text-align:center;font-size:10.5px;margin-top:20px;">
-          <div><div style="height:40px;border-bottom:1px solid #94a3b8;"></div>ผู้เสนอราคา / Proposed By<br/>(Service Admin)</div>
-          <div><div style="height:40px;border-bottom:1px solid #94a3b8;padding-top:16px;font-weight:bold;color:#15803d;">${mgr}</div>ผู้อนุมัติ / Approved By<br/>(Service Manager)</div>
-          <div><div style="height:40px;border-bottom:1px solid #94a3b8;"></div>ผู้อนุมัติสั่งซื้อ / Accepted By<br/>(Customer / Authorized Dealer)</div>
+
+        <!-- 3-Column Approval Sign-Off Box -->
+        <table style="width:100%;border-collapse:collapse;font-size:10px;text-align:center;margin-bottom:10px;">
+          <tr>
+            <td style="border:1px solid #1e293b;padding:4px;width:25%;">Issue By</td>
+            <td style="border:1px solid #1e293b;padding:4px;width:25%;">Checked By</td>
+            <td style="border:1px solid #1e293b;padding:4px;width:50%;">Approved By</td>
+          </tr>
+          <tr>
+            <td style="border-left:1px solid #1e293b;border-right:1px solid #1e293b;padding:4px;height:48px;">
+              <img src="${issueSigUrl}" style="max-height:42px;max-width:120px;" />
+            </td>
+            <td style="border-right:1px solid #1e293b;padding:4px;height:48px;">
+              <img src="${checkSigUrl}" style="max-height:42px;max-width:120px;" />
+            </td>
+            <td style="border-right:1px solid #1e293b;padding:4px;height:48px;">
+              ${isApproved ? `<img src="${mgrSigUrl}" style="max-height:42px;max-width:140px;" />` : `<span style="color:#dc2626;font-weight:bold;">[รออนุมัติ / PENDING APPROVAL]</span>`}
+            </td>
+          </tr>
+          <tr>
+            <td style="border-left:1px solid #1e293b;border-right:1px solid #1e293b;padding:2px;">${issueBy}</td>
+            <td style="border-right:1px solid #1e293b;padding:2px;">${checkedBy}</td>
+            <td style="border-right:1px solid #1e293b;padding:2px;">${mgrName}</td>
+          </tr>
+          <tr style="border-bottom:1px solid #1e293b;">
+            <td style="border-left:1px solid #1e293b;border-right:1px solid #1e293b;padding:3px;">${qtDate}</td>
+            <td style="border-right:1px solid #1e293b;padding:3px;">${qtDate}</td>
+            <td style="border-right:1px solid #1e293b;padding:3px;font-family:Tahoma,sans-serif;">ผู้มีอำนาจอนุมัติ / Authorized Signature</td>
+          </tr>
+        </table>
+
+        <!-- Bottom-Right Customer Confirmation Box -->
+        <div style="display:flex;justify-content:flex-end;">
+          <table style="width:50%;border-collapse:collapse;font-size:10px;text-align:center;">
+            <tr><td style="border:1px solid #1e293b;padding:4px;">Confirmed Purchase</td></tr>
+            <tr>
+              <td style="border-left:1px solid #1e293b;border-right:1px solid #1e293b;padding:22px 6px 4px;">
+                ...........................................................................<br/>
+                <span style="font-family:Tahoma,sans-serif;">ชื่อผู้สั่งซื้อ / Purchased Signature</span>
+              </td>
+            </tr>
+            <tr><td style="border:1px solid #1e293b;padding:4px;text-align:left;padding-left:28%;">Date : .......................................</td></tr>
+          </table>
         </div>
       </div>
     `;

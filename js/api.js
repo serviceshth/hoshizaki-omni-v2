@@ -1,5 +1,5 @@
 /**
- * HOSHIZAKI (THAILAND) — V2.2 API, Local JSON & Cross-Module Store
+ * HOSHIZAKI (THAILAND) — V2.4 API, Local JSON & Extensible Workflow Store
  */
 window.HTH_API = {
   cache: {
@@ -13,17 +13,75 @@ window.HTH_API = {
   },
 
   store: {
-    tickets: JSON.parse(localStorage.getItem("HTH_V2_TICKETS") || "[]"),
-    quotations: JSON.parse(localStorage.getItem("HTH_V2_QUOTATIONS") || "[]"),
-    jobReports: JSON.parse(localStorage.getItem("HTH_V2_JOB_REPORTS") || "[]"),
-    inspPmReports: JSON.parse(localStorage.getItem("HTH_V2_INSP_PM_REPORTS") || "[]")
+    tickets: [],
+    quotations: [],
+    dispatchQueue: [],
+    jobReports: [],
+    inspPmReports: []
+  },
+
+  initStore() {
+    const hasSaved = localStorage.getItem("HTH_V2_INITIALIZED_V24");
+    if (!hasSaved && window.HTH_SAMPLE_SEED) {
+      this.store.tickets = JSON.parse(JSON.stringify(window.HTH_SAMPLE_SEED.tickets || []));
+      this.store.quotations = JSON.parse(JSON.stringify(window.HTH_SAMPLE_SEED.quotations || []));
+      this.store.dispatchQueue = JSON.parse(JSON.stringify(window.HTH_SAMPLE_SEED.dispatchQueue || []));
+      this.store.jobReports = JSON.parse(JSON.stringify(window.HTH_SAMPLE_SEED.jobReports || []));
+      this.store.inspPmReports = JSON.parse(JSON.stringify(window.HTH_SAMPLE_SEED.inspPmReports || []));
+      this.saveStore();
+      localStorage.setItem("HTH_V2_INITIALIZED_V24", "1");
+    } else {
+      this.store.tickets = JSON.parse(localStorage.getItem("HTH_V2_TICKETS") || "[]");
+      this.store.quotations = JSON.parse(localStorage.getItem("HTH_V2_QUOTATIONS") || "[]");
+      this.store.dispatchQueue = JSON.parse(localStorage.getItem("HTH_V2_DISPATCH_QUEUE") || "[]");
+      this.store.jobReports = JSON.parse(localStorage.getItem("HTH_V2_JOB_REPORTS") || "[]");
+      this.store.inspPmReports = JSON.parse(localStorage.getItem("HTH_V2_INSP_PM_REPORTS") || "[]");
+    }
   },
 
   saveStore() {
     localStorage.setItem("HTH_V2_TICKETS", JSON.stringify(this.store.tickets));
     localStorage.setItem("HTH_V2_QUOTATIONS", JSON.stringify(this.store.quotations));
+    localStorage.setItem("HTH_V2_DISPATCH_QUEUE", JSON.stringify(this.store.dispatchQueue));
     localStorage.setItem("HTH_V2_JOB_REPORTS", JSON.stringify(this.store.jobReports));
     localStorage.setItem("HTH_V2_INSP_PM_REPORTS", JSON.stringify(this.store.inspPmReports));
+    if (window.HTH_APP && typeof window.HTH_APP.updateAlertBadges === "function") {
+      window.HTH_APP.updateAlertBadges();
+    }
+  },
+
+  resetToSampleData() {
+    if (!window.HTH_SAMPLE_SEED) return;
+    this.store.tickets = JSON.parse(JSON.stringify(window.HTH_SAMPLE_SEED.tickets || []));
+    this.store.quotations = JSON.parse(JSON.stringify(window.HTH_SAMPLE_SEED.quotations || []));
+    this.store.dispatchQueue = JSON.parse(JSON.stringify(window.HTH_SAMPLE_SEED.dispatchQueue || []));
+    this.store.jobReports = JSON.parse(JSON.stringify(window.HTH_SAMPLE_SEED.jobReports || []));
+    this.store.inspPmReports = JSON.parse(JSON.stringify(window.HTH_SAMPLE_SEED.inspPmReports || []));
+    this.saveStore();
+    window.HTH_WORKFLOW.renderTicketsTable();
+    window.HTH_WORKFLOW.renderQuotationsTable();
+    window.HTH_DISPATCH.renderDispatchBoard();
+    window.HTH_JOB.renderJobReportsHistory();
+    window.HTH_JOB.renderInspPmHistory();
+    window.HTH_APP.toast("🔄 รีเซ็ตและโหลดชุดข้อมูลตัวอย่าง 5 เคสครบวงจรเรียบร้อย!");
+  },
+
+  exportWorkflowJson() {
+    const data = {
+      exportedAt: new Date().toISOString(),
+      version: window.HTH_V2_CONFIG.APP_VERSION,
+      store: this.store
+    };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "Hoshizaki_Service_Workflow_Backup_" + new Date().toISOString().slice(0, 10) + ".json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    window.HTH_APP.toast("💾 ส่งออกไฟล์สำรอง Workflow JSON เรียบร้อย!");
   },
 
   getActiveGasUrl() {
