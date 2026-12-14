@@ -89,6 +89,43 @@ window.HTH_APP = {
     this.toast("✅ บันทึกการตั้งค่าการเชื่อมต่อ (" + mode + ") เรียบร้อย");
   },
 
+  async testGasConnection() {
+    const mode = document.getElementById("envModeSelect").value;
+    const url = mode === "LIVE"
+      ? document.getElementById("liveUrlInput").value.trim()
+      : document.getElementById("sandboxUrlInput").value.trim();
+    const box = document.getElementById("envHealthStatus");
+    if (!url) {
+      box.innerHTML = "❌ กรุณาระบุ Web App URL ก่อนทดสอบ";
+      return;
+    }
+    box.style.background = "#eff6ff";
+    box.style.color = "#1d4ed8";
+    box.innerHTML = "⏳ กำลังทดสอบเชื่อมต่อ Google Apps Script (" + mode + ")...";
+    try {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "HEALTH_CHECK" })
+      });
+      const data = await res.json();
+      if (data && data.status === "OK") {
+        box.style.background = "#ecfdf5";
+        box.style.borderColor = "#86efac";
+        box.style.color = "#15803d";
+        box.innerHTML = `✅ เชื่อมต่อสำเร็จ! Sheet: <strong>${data.sheetName || "Connected"}</strong> | Version: <strong>${data.version || "v1212.0"}</strong>`;
+        this.toast("✅ เชื่อมต่อ Google Sheet (" + (data.sheetName || mode) + ") สำเร็จ!");
+      } else {
+        throw new Error(data && data.message ? data.message : "INVALID_RESPONSE");
+      }
+    } catch (err) {
+      box.style.background = "#fef2f2";
+      box.style.borderColor = "#fecaca";
+      box.style.color = "#b91c1c";
+      box.innerHTML = `⚠️ เชื่อมต่อไม่สำเร็จ: ${err.message || err} (ตรวจสอบสิทธิ์ Deploy = Anyone และตั้งค่า SPREADSHEET_ID ใน Script Properties)`;
+    }
+  },
+
   async runServiceSnSearch(preset) {
     const input = document.getElementById("svcSnInput");
     const sn = (preset || input.value).trim().toUpperCase();

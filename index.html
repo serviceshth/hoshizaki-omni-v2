@@ -524,9 +524,15 @@
           <label class="field-lbl">GAS Web App URL (ชุดจริง LIVE):</label>
           <input type="text" id="liveUrlInput" />
         </div>
-        <div style="display:flex;justify-content:flex-end;gap:6px;">
-          <button class="btn" onclick="HTH_APP.closeModal('envModal')">ปิด</button>
-          <button class="btn btn-primary" onclick="HTH_APP.saveEnvSettings()">บันทึกการตั้งค่า</button>
+        <div id="envHealthStatus" style="font-size:11.5px;padding:6px 8px;border-radius:6px;background:#f8fafc;border:1px solid #cbd5e1;color:#334155;">
+          🟡 พร้อมเชื่อมต่อ V2 Sandbox Web App (กดปุ่ม "ทดสอบการเชื่อมต่อ" เพื่อเช็ก Google Sheet)
+        </div>
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+          <button class="btn btn-green" onclick="HTH_APP.testGasConnection()">🔌 ทดสอบการเชื่อมต่อ</button>
+          <div style="display:flex;gap:6px;">
+            <button class="btn" onclick="HTH_APP.closeModal('envModal')">ปิด</button>
+            <button class="btn btn-primary" onclick="HTH_APP.saveEnvSettings()">บันทึกการตั้งค่า</button>
+          </div>
         </div>
       </div>
     </div>

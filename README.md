@@ -17,3 +17,8 @@
 2. **สร้าง Google Sheet สำรองสำหรับทดสอบ:** เปิด Google Sheet เดิม -> กด **ไฟล์ -> ทำสำเนา (Make a copy)** ตั้งชื่อ `HOSHIZAKI_DB_V2_SANDBOX`
 3. **Deploy หลังบ้านชุดทดสอบ:** เปิด **ส่วนขยาย -> Apps Script** ใน Sheet ชุดใหม่ วางโค้ดจาก `gas_backend/Hoshizaki_GAS_v1212_0_ReleaseFinal.js` -> กด **Deploy -> New deployment -> Web app** (สิทธิ์ Anyone) แล้วนำ URL `/exec` มาใส่ในปุ่ม **⚙️ ตั้งค่า Sandbox / Live** บนหน้าเว็บ V2
 4. **เมื่อทดสอบเสร็จสมบูรณ์ (Cutover):** กดปุ่ม **⚙️ ตั้งค่า Sandbox / Live** บนหน้าเว็บ V2 แล้วสลับโหมดเป็น **`LIVE`** เพื่อเชื่อมต่อกับฐานข้อมูลจริงของบริษัทได้ทันที
+
+## URL หลังบ้านที่ผูกค่าเริ่มต้นไว้แล้วใน `js/config.js`
+- **V2 SANDBOX Web App URL:** `https://script.google.com/macros/s/AKfycbww7hHJcJatn05JZoouSE5XuKZL-GH2khvB-I8il1m2zF6Eqk-za7hbZrKnAVLa_0_i4g/exec`
+- **V1 LIVE Web App URL:** `https://script.google.com/macros/s/AKfycby_coDZUVdP0Cc5dwsY5SMuIHngvnPlRUddmsCsahTkgyKmBmpOIgB551ym8fu1W6Ix/exec`
+- **หน้าอัปโหลด Excel 1 คลิก (Auto-Scan Importer) ของชุด Sandbox:** `https://script.google.com/macros/s/AKfycbww7hHJcJatn05JZoouSE5XuKZL-GH2khvB-I8il1m2zF6Eqk-za7hbZrKnAVLa_0_i4g/exec?page=import`
