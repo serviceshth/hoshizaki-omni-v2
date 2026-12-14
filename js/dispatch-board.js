@@ -220,6 +220,7 @@ window.HTH_DISPATCH = {
           </div>
           <div style="color:#334155;">📍 <strong>พิกัดปัจจุบัน:</strong> ${t.currentPlace} <a href="${navUrl}" target="_blank" style="color:var(--primary);font-weight:700;">[ดูพิกัด ↗]</a></div>
           <div style="color:var(--muted);">
+            🧰 <strong>Van Stock:</strong> ${t.vanStockSummary || "พร้อมเบิกคลัง"}<br/>
             🎯 <strong>จุดหมายถัดไป:</strong> ${t.destLabel || "ไม่มีคิวค้าง (พร้อมรับงานแทรกทันที)"}
             ${t.etaFinishMin > 0 ? ` • ⏱️ คาดว่าเสร็จใน ~<strong>${t.etaFinishMin} นาที</strong>` : ""}
             • งานวันนี้: <strong>${t.todayJobCount} คิว</strong>
@@ -402,8 +403,10 @@ window.HTH_DISPATCH = {
       `• นำทาง Google Maps: https://www.google.com/maps/dir/?api=1&destination=${u.lat},${u.lng}`,
       `• ติดต่อหน้างาน: ${u.contact} (${u.phone})`
     ].join("\n");
-    if (navigator.clipboard) navigator.clipboard.writeText(alertMsg).catch(() => {});
-    window.HTH_APP.toast(`⚡ แทรกคิวงานด่วน ${dspId} ให้ ${techName} และคัดลอกข้อความแจ้งเตือนแล้ว!`);
+    window.HTH_API.sendBotAlert(alertMsg, urgentRecord).then(channels => {
+      const via = channels.length ? ` (ส่งเข้า ${channels.join(" + ")} อัตโนมัติแล้ว)` : " (คัดลอกข้อความส่ง LINE/TG แล้ว)";
+      window.HTH_APP.toast(`⚡ แทรกคิวงานด่วน ${dspId} ให้ ${techName}${via}!`);
+    });
   },
 
   // ============================================================================
@@ -420,8 +423,10 @@ window.HTH_DISPATCH = {
       d.techConfirmedQueue = true;
       d.queueStatus = "CONFIRMED_READY";
       const trackMsg = `🚐 [HOSHIZAKI LIVE TRACKING]\nช่างบริการ (${d.technician}) กำลังเดินทางไปยัง ${d.customerName}\n• เครื่อง: ${d.model} (S/N: ${d.serialNumber})\n• เวลานัดหมาย: ${d.scheduleTime}\n• ติดตามสถานะ: ${window.location.href.split("#")[0]}#track=${d.dispatchId}`;
-      if (navigator.clipboard) navigator.clipboard.writeText(trackMsg).catch(() => {});
-      window.HTH_APP.toast(`🚗 บันทึกสถานะ 'กำลังเดินทาง' (${nowTime}) และคัดลอกลิงก์ติดตามช่างให้ลูกค้าแล้ว!`);
+      window.HTH_API.sendBotAlert(trackMsg, d).then(channels => {
+        const via = channels.length ? ` • แจ้งเตือน ${channels.join(" + ")} แล้ว` : "";
+        window.HTH_APP.toast(`🚗 บันทึกสถานะ 'กำลังเดินทาง' (${nowTime}) + คัดลอกลิงก์ติดตามลูกค้าแล้ว${via}!`);
+      });
     } else if (actionType === "CHECK_IN") {
       d.workProgress = "ON_SITE_WORKING";
       d.checkInTime = nowFull;
@@ -435,10 +440,12 @@ window.HTH_DISPATCH = {
           this.renderRadarMap();
         }, () => {});
       }
+      window.HTH_API.sendBotAlert(`📍 [AUTO CHECK-IN] ช่าง ${d.technician} ถึงหน้างาน ${d.customerName} (${d.model} S/N: ${d.serialNumber}) เวลา ${nowFull}`, d);
       window.HTH_APP.toast(`📍 Auto Check-In ถึงหน้างานสำเร็จ! เวลาเข้างาน: ${nowFull}`);
     } else if (actionType === "CHECK_OUT") {
       d.workProgress = "COMPLETED";
       d.checkOutTime = nowFull;
+      window.HTH_API.sendBotAlert(`🏁 [AUTO CHECK-OUT] ช่าง ${d.technician} ปฏิบัติงานเสร็จสิ้นที่ ${d.customerName} (${d.model} S/N: ${d.serialNumber}) เวลา ${nowFull} (ปิดลิงก์ติดตามลูกค้าอัตโนมัติ)`, d);
       window.HTH_APP.toast(`🏁 Auto Check-Out เสร็จงานสำเร็จ! เวลาออกหน้างาน: ${nowFull}`);
     }
 
@@ -603,8 +610,10 @@ window.HTH_DISPATCH = {
       `👉 กรุณากดคอนเฟิร์มรับทราบคิวงานและยืนยันการรับอะไหล่ในบอร์ดกลางครับ`
     ].filter(Boolean).join("\n");
 
-    if (navigator.clipboard) navigator.clipboard.writeText(alertMsg).catch(() => {});
-    window.HTH_APP.toast(`✅ บันทึกคิวงาน ${dspId} และคัดลอกข้อความแจ้งเตือนช่าง/ลูกค้าเรียบร้อย!`);
+    window.HTH_API.sendBotAlert(alertMsg, record).then(channels => {
+      const via = channels.length ? ` (ส่งเข้า ${channels.join(" + ")} อัตโนมัติแล้ว)` : " (คัดลอกข้อความแล้ว)";
+      window.HTH_APP.toast(`✅ บันทึกคิวงาน ${dspId}${via}!`);
+    });
   },
 
   confirmTechQueue(dspId) {
@@ -662,8 +671,10 @@ window.HTH_DISPATCH = {
       ...list.map(d => `• [${d.dispatchId}] ${d.scheduleDate || "รอระบุวัน"} ${d.scheduleTime || ""} | ${d.model} (S/N: ${d.serialNumber}) | ช่าง: ${d.technician || "ยังไม่ระบุ"} | Check-In: ${d.checkInTime || "-"} | อะไหล่: ${d.partsCount} รายการ (${d.techConfirmedParts ? "รับแล้ว" : "รอยืนยัน"})`)
     ];
     const msg = lines.join("\n");
-    if (navigator.clipboard) navigator.clipboard.writeText(msg).catch(() => {});
-    window.HTH_APP.toast(`📢 คัดลอกสรุปแจ้งเตือนความพร้อมคิวช่างประจำวัน (${list.length} คิว) เข้าส่วนกลาง/LINE/Telegram แล้ว!`);
+    window.HTH_API.sendBotAlert(msg, null).then(channels => {
+      const via = channels.length ? `ไปยัง ${channels.join(" + ")} อัตโนมัติแล้ว` : "คัดลอกข้อความเข้าส่วนกลาง/LINE/TG แล้ว";
+      window.HTH_APP.toast(`📢 ส่งสรุปความพร้อมคิวช่างประจำวัน (${list.length} คิว) ${via}!`);
+    });
   },
 
   renderDispatchBoard() {
@@ -739,6 +750,7 @@ window.HTH_DISPATCH = {
                 <button class="btn btn-primary" style="padding:4px 8px;font-size:11px;" onclick="HTH_DISPATCH.triggerTechStatusAction('${d.dispatchId}','EN_ROUTE')">🚗 เริ่มเดินทาง</button>
                 <button class="btn btn-amber" style="padding:4px 8px;font-size:11px;" onclick="HTH_DISPATCH.triggerTechStatusAction('${d.dispatchId}','CHECK_IN')">📍 Check-In</button>
                 <button class="btn btn-green" style="padding:4px 8px;font-size:11px;" onclick="HTH_DISPATCH.triggerTechStatusAction('${d.dispatchId}','CHECK_OUT')">🏁 Check-Out</button>
+                <button class="btn" style="padding:4px 8px;font-size:11px;border-color:#0F6CBD;color:#0F6CBD;" onclick="HTH_DISPATCH.openCustomerTrackingModal('${d.dispatchId}')">👁️ ลิงก์ติดตามลูกค้า</button>
                 <button class="btn btn-navy" style="padding:4px 8px;font-size:11px;" onclick="HTH_DISPATCH.openJobReportFromDispatch('${d.dispatchId}')">📋 เปิด Job Report</button>
               </div>
             </div>
@@ -746,5 +758,51 @@ window.HTH_DISPATCH = {
         }).join("");
       }
     }
+  }
+,
+
+  openCustomerTrackingModal(dspId) {
+    const d = window.HTH_API.store.dispatchQueue.find(x => x.dispatchId === dspId);
+    const body = document.getElementById("custTrackModalBody");
+    if (!body) return;
+    if (!d) {
+      body.innerHTML = `<div style="padding:12px;color:#b91c1c;">ไม่พบข้อมูลคิวงานหรือลิงก์ติดตามหมดอายุแล้ว</div>`;
+      window.HTH_APP.openModal("custTrackModal");
+      return;
+    }
+
+    const isExpired = d.workProgress === "COMPLETED";
+    const shareUrl = `${window.location.href.split("#")[0]}#track=${d.dispatchId}`;
+    const stateDesc = isExpired
+      ? "✅ ดำเนินการเสร็จสมบูรณ์แล้ว (ลิงก์ติดตามชั่วคราวหมดอายุอัตโนมัติเพื่อความเป็นส่วนตัวของช่าง)"
+      : (d.workProgress === "ON_SITE_WORKING"
+        ? `🟠 ช่างบริการถึงหน้างานแล้ว (Check-In: ${d.checkInTime}) และกำลังตรวจเช็ก/ซ่อมบำรุงเครื่อง`
+        : (d.workProgress === "EN_ROUTE"
+          ? "🚗 ช่างบริการกำลังเดินทางไปยังสถานที่ของท่าน (คาดว่าจะถึงตามเวลานัดหมาย)"
+          : "📅 ยืนยันตารางนัดหมายเรียบร้อย รอช่างออกเดินทาง"));
+
+    body.innerHTML = `
+      <div style="border:2px solid #1B365D;border-radius:10px;padding:12px 14px;background:#f8fafc;">
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid #cbd5e1;padding-bottom:6px;margin-bottom:8px;">
+          <strong style="color:#1B365D;font-size:13.5px;">❄️ HOSHIZAKI (THAILAND) — Live Service Tracker</strong>
+          <span class="badge ${isExpired ? "b-gray" : "b-green"}">${isExpired ? "Link Expired (Completed)" : "LIVE STATUS"}</span>
+        </div>
+        <div style="background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:9px;margin-bottom:8px;font-size:12px;line-height:1.55;">
+          <div><strong>สถานะปัจจุบัน / Status:</strong> <span style="color:#0F6CBD;font-weight:700;">${stateDesc}</span></div>
+          <div><strong>ช่างผู้ดูแล / Assigned Technician:</strong> ${d.technician || "กำลังจัดสรรช่าง"}</div>
+          <div><strong>วัน-เวลานัดหมาย / Appointment:</strong> ${d.scheduleDate} (${d.scheduleTime})</div>
+          <div><strong>เครื่องจักร / Machine:</strong> ${d.model} (S/N: ${d.serialNumber})</div>
+          <div><strong>สถานที่ / Site:</strong> ${d.customerName} — ${d.locationText}</div>
+        </div>
+        <div style="font-size:11px;color:#475569;margin-bottom:8px;">
+          ลิงก์สำหรับส่งให้ลูกค้า: <code style="background:#e2e8f0;padding:2px 5px;border-radius:4px;">${shareUrl}</code>
+          <button class="btn" style="padding:2px 7px;font-size:11px;margin-left:4px;" onclick="navigator.clipboard&&navigator.clipboard.writeText('${shareUrl}');HTH_APP.toast('📋 คัดลอกลิงก์ติดตามลูกค้าแล้ว!')">คัดลอกลิงก์</button>
+        </div>
+        <div style="font-size:11px;color:#1B365D;font-weight:600;">
+          ศูนย์บริการลูกค้า Hoshizaki Thailand: โทร 02-005-9980-83 | LINE OA: @hoshizakithailand
+        </div>
+      </div>
+    `;
+    window.HTH_APP.openModal("custTrackModal");
   }
 };

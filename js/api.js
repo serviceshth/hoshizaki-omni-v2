@@ -156,6 +156,44 @@ window.HTH_API = {
     });
   },
 
+  async sendBotAlert(alertText, dispatchRecord) {
+    if (navigator.clipboard && alertText) {
+      navigator.clipboard.writeText(alertText).catch(() => {});
+    }
+    let deliveredVia = [];
+    // 1. Push via Google Apps Script (triggers both LINE Messaging API & Telegram Bot)
+    try {
+      const res = await this.postGas({
+        action: "SEND_DISPATCH_ALERT",
+        alertText: alertText,
+        dispatch: dispatchRecord || null
+      });
+      if (res && res.status === "OK") {
+        if (res.pushedLine) deliveredVia.push("LINE OA Group");
+        if (res.pushedTelegram) deliveredVia.push("Telegram Bot");
+        if (!deliveredVia.length) deliveredVia.push("Google Sheet Sync");
+      }
+    } catch (e) {}
+
+    // 2. Optional direct Telegram Bot push if configured in Browser Settings
+    const directTgToken = localStorage.getItem("HTH_V2_DIRECT_TG_TOKEN") || "";
+    const directTgChat = localStorage.getItem("HTH_V2_DIRECT_TG_CHAT") || "";
+    if (directTgToken && directTgChat && alertText) {
+      try {
+        const tgRes = await fetch(`https://api.telegram.org/bot${encodeURIComponent(directTgToken)}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: directTgChat, text: alertText })
+        });
+        if (tgRes.ok && !deliveredVia.includes("Telegram Bot")) {
+          deliveredVia.push("Telegram Direct");
+        }
+      } catch (e) {}
+    }
+
+    return deliveredVia;
+  },
+
   exportSanitizedCsv(filename, headers, rows) {
     const esc = v => '"' + String(v === undefined || v === null ? "" : v).replace(/"/g, '""') + '"';
     const csv = "\uFEFF" + [headers.map(esc).join(",")].concat(rows.map(r => r.map(esc).join(","))).join("\n");

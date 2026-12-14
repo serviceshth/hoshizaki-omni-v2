@@ -227,7 +227,16 @@ window.HTH_JOB = {
       const note = (r.damageHoldNotes && r.damageHoldNotes.join(" ; ")) || r.warehouseRemark;
       alertBox.innerHTML = `<div style="background:#fef2f2;border:1.5px solid #dc2626;color:#991b1b;padding:7px 9px;border-radius:6px;font-weight:700;">🚨 แจ้งเตือนเครื่องติดสถานะ HOLD / DAMAGE ALERT: ${note}</div>`;
     } else {
-      alertBox.innerHTML = `<div style="background:#ecfdf5;border:1px solid #86efac;color:#15803d;padding:6px 9px;border-radius:6px;font-weight:600;">✅ ดึงข้อมูลสำเร็จ / Loaded: ${r.serialNumber} (${r.model}) | Dealer: ${r.dealerName}</div>`;
+      const priorJobs = (window.HTH_API.store.jobReports || []).filter(j => j.serialNumber === sn && j.jobId !== document.getElementById("jrId").value);
+      const isOutOfWarranty = String(r.status || "").toLowerCase().includes("out") || String(r.warrantyEnd || "").startsWith("2024") || String(r.warrantyEnd || "").startsWith("2025");
+      let extraAlerts = "";
+      if (priorJobs.length > 0) {
+        extraAlerts += `<div style="margin-top:4px;color:#b45309;font-weight:700;">⚠️ แจ้งเตือนซ่อมซ้ำ (Repeat Call Guard): พบประวัติเปิดใบงานล่าสุด ${priorJobs[0].jobId} (${priorJobs[0].jobDate}) — กรุณาตรวจสอบสาเหตุซ้ำและสิทธิ์รับประกันงานซ่อม</div>`;
+      }
+      if (isOutOfWarranty) {
+        extraAlerts += `<div style="margin-top:4px;color:#1d4ed8;font-weight:600;">💡 เครื่องหมดประกันแล้ว — แนะนำเสนอแพ็กเกจ PM / Big Cleaning รายไตรมาสให้ลูกค้า</div>`;
+      }
+      alertBox.innerHTML = `<div style="background:#ecfdf5;border:1px solid #86efac;color:#15803d;padding:6px 9px;border-radius:6px;font-weight:600;">✅ ดึงข้อมูลสำเร็จ / Loaded: ${r.serialNumber} (${r.model}) | Dealer: ${r.dealerName}${extraAlerts}</div>`;
     }
     this.validateTelemetry();
   },

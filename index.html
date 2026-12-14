@@ -1066,6 +1066,14 @@
           <label class="field-lbl">GAS Web App URL (LIVE):</label>
           <input type="text" id="liveUrlInput" />
         </div>
+        <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;padding:7px 9px;">
+          <div style="font-size:11px;font-weight:700;color:var(--navy);margin-bottom:4px;">🤖 การแจ้งเตือนบอทอัตโนมัติ (Auto LINE OA &amp; Telegram Push):</div>
+          <div style="font-size:10.5px;color:var(--muted);margin-bottom:5px;">ระบบจะส่งแจ้งเตือนเข้ากลุ่ม LINE OA และ Telegram ผ่าน GAS Web App อัตโนมัติ (หรือกรอก Telegram Token ด้านล่างเพื่อยิงตรงเสริมได้)</div>
+          <div class="form-grid">
+            <div><label class="field-lbl">Telegram Bot Token (Optional):</label><input type="password" id="directTgTokenInput" placeholder="123456:ABC-DEF..." /></div>
+            <div><label class="field-lbl">Telegram Chat ID (Optional):</label><input type="text" id="directTgChatInput" placeholder="-100xxxxxxxxxx" /></div>
+          </div>
+        </div>
         <div id="envHealthStatus" style="font-size:11.5px;padding:6px 8px;border-radius:6px;background:#f8fafc;border:1px solid #cbd5e1;color:#334155;">
           🟡 พร้อมเชื่อมต่อ V2 Sandbox Web App (กดปุ่ม "ทดสอบการเชื่อมต่อ / Test Connection")
         </div>
@@ -1077,6 +1085,17 @@
           </div>
         </div>
       </div>
+    </div>
+  </div>
+
+    <!-- MODAL: CUSTOMER LIVE TRACKING VIEW -->
+  <div class="modal-bg" id="custTrackModal">
+    <div class="modal-box">
+      <div class="card-hdr">
+        <span class="card-title">🚐 สถานะการเดินทางช่างบริการ / Customer Live Technician Tracker</span>
+        <button class="btn" onclick="HTH_APP.closeModal('custTrackModal')">✕</button>
+      </div>
+      <div id="custTrackModalBody"></div>
     </div>
   </div>
 

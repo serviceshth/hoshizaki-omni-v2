@@ -138,6 +138,10 @@ window.HTH_APP = {
     localStorage.setItem("HTH_V2_ENV_MODE", mode);
     localStorage.setItem("HTH_V2_GAS_SANDBOX", window.HTH_V2_CONFIG.GAS_URLS.SANDBOX);
     localStorage.setItem("HTH_V2_GAS_LIVE", window.HTH_V2_CONFIG.GAS_URLS.LIVE);
+    const tgTok = document.getElementById("directTgTokenInput")?.value.trim() || "";
+    const tgChat = document.getElementById("directTgChatInput")?.value.trim() || "";
+    localStorage.setItem("HTH_V2_DIRECT_TG_TOKEN", tgTok);
+    localStorage.setItem("HTH_V2_DIRECT_TG_CHAT", tgChat);
     this.applyRoleUi();
     this.closeModal("envModal");
     this.toast("✅ บันทึกการตั้งค่าการเชื่อมต่อ (" + mode + ") เรียบร้อย");
@@ -365,8 +369,17 @@ window.addEventListener("load", async () => {
   window.HTH_DISPATCH.init();
   window.HTH_JOB.init();
   window.HTH_APP.renderSalesAndWarehouseTables();
+  if (document.getElementById("directTgTokenInput")) {
+    document.getElementById("directTgTokenInput").value = localStorage.getItem("HTH_V2_DIRECT_TG_TOKEN") || "";
+    document.getElementById("directTgChatInput").value = localStorage.getItem("HTH_V2_DIRECT_TG_CHAT") || "";
+  }
   window.HTH_APP.runServiceSnSearch("R01962A");
   window.HTH_APP.updateAlertBadges();
+
+  if (window.location.hash && window.location.hash.startsWith("#track=")) {
+    const trackId = decodeURIComponent(window.location.hash.replace("#track=", "")).trim();
+    if (trackId) window.HTH_DISPATCH.openCustomerTrackingModal(trackId);
+  }
 
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});

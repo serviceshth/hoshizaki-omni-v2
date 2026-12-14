@@ -11,7 +11,7 @@
   }
 
   window.HTH_V2_CONFIG = {
-    APP_VERSION: "v2.6.0-LIVE-TECH-RADAR-AI-OCR",
+    APP_VERSION: "v2.7.0-OMNI-BOT-DISPATCH-AND-RADAR",
     ENV_MODE: localStorage.getItem("HTH_V2_ENV_MODE") || "SANDBOX",
     GAS_URLS: {
       SANDBOX: savedSb,
@@ -57,7 +57,8 @@
         currentLng: 100.5347,
         currentPlace: "สยามสแควร์ ซอย 5 (ปทุมวัน กทม.)",
         workState: "ON_SITE_WORKING",
-        etaFinishMin: 25
+        etaFinishMin: 25,
+        vanStockSummary: "Van Stock พร้อม: PMP-301A, VAL-220B, SNS-088, FLT-201A"
       },
       {
         techName: "[T02] Mr.Noparin Homhoul (Phuket)",
@@ -68,7 +69,8 @@
         currentLng: 98.3345,
         currentPlace: "ถ.พระบารมี กะทู้ (มุ่งหน้าหาดป่าตอง ภูเก็ต)",
         workState: "EN_ROUTE",
-        etaFinishMin: 45
+        etaFinishMin: 45,
+        vanStockSummary: "Van Stock พร้อม: FLT-201A, GSK-201W, VAL-220B, PCB-105X"
       },
       {
         techName: "[T03] ช่างบริการ ภาคกลาง / Central Tech",
@@ -79,7 +81,8 @@
         currentLng: 100.5562,
         currentPlace: "ศูนย์บริการหลักสี่ CP Tower North Park (ว่างพร้อมรับงานด่วน)",
         workState: "AVAILABLE",
-        etaFinishMin: 0
+        etaFinishMin: 0,
+        vanStockSummary: "เบิกอะไหล่จากคลังหลักสี่ CP Tower ได้ทันที (Ready)"
       },
       {
         techName: "[T04] ช่างบริการ ภาคใต้ / South Tech",
@@ -90,7 +93,8 @@
         currentLng: 98.3912,
         currentPlace: "อ.เมืองภูเก็ต (เสร็จงานรอบเช้า ว่างพร้อมรับงาน)",
         workState: "AVAILABLE",
-        etaFinishMin: 0
+        etaFinishMin: 0,
+        vanStockSummary: "Van Stock พร้อม: PMP-301A, SNS-088, GSK-201W"
       }
     ],
     ROLES: {
