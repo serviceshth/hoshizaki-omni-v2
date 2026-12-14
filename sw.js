@@ -1,9 +1,10 @@
-const CACHE_NAME = 'hth-omni-v2-official-qt-dispatch-v2.4';
+const CACHE_NAME = 'hth-omni-v2-live-radar-ai-ocr-v2.6';
 const ASSETS = [
   './',
   './index.html',
   './css/theme.css',
   './js/config.js',
+  './js/official-assets.js',
   './js/sample-data.js',
   './js/api.js',
   './js/service-workflow.js',

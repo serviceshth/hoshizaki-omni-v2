@@ -10,6 +10,12 @@ window.HTH_WORKFLOW = {
       document.getElementById("tkId").value = "TK-" + today.replace(/-/g, "") + "-" + Math.floor(100 + Math.random() * 899);
     }
 
+    if (window.HTH_OFFICIAL_ASSETS) {
+      if (!localStorage.getItem("HTH_SAVED_SIG_ISSUER")) localStorage.setItem("HTH_SAVED_SIG_ISSUER", window.HTH_OFFICIAL_ASSETS.SIG_WANWIPHA);
+      if (!localStorage.getItem("HTH_SAVED_SIG_CHECKER")) localStorage.setItem("HTH_SAVED_SIG_CHECKER", window.HTH_OFFICIAL_ASSETS.SIG_THANAKRIT);
+      if (!localStorage.getItem("HTH_SAVED_SIG_MANAGER")) localStorage.setItem("HTH_SAVED_SIG_MANAGER", window.HTH_OFFICIAL_ASSETS.SIG_THANAKRIT);
+    }
+
     // Initialize 3 official signature canvases (Issue By, Checked By, Approved By Manager)
     this.initSignatureCanvas("qtIssueCanvas");
     this.initSignatureCanvas("qtCheckCanvas");
@@ -419,22 +425,26 @@ window.HTH_WORKFLOW = {
   },
 
   recalcQtTotals() {
-    let grossSum = 0, discSum = 0, netSum = 0;
+    let grossSum = 0, discSum = 0, netSum = 0, serviceChargeSum = 0;
     this.qtItems.forEach((it, idx) => {
       const c = this.calcLineNet(it);
       grossSum += c.gross;
       discSum += c.discAmt;
       netSum += c.net;
+      if (String(it.code || "").trim().toUpperCase() === "SERVICE CHARGE") {
+        serviceChargeSum += c.net;
+      }
       const cell = document.getElementById("qtLineNet_" + idx);
       if (cell) cell.textContent = c.net.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       const uCell = document.getElementById("qtUnitAfter_" + idx);
       if (uCell) uCell.textContent = c.unitAfterDisc.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     });
-    const vat = netSum * 0.07;
-    const totalWithVat = netSum + vat;
-    const whtPct = Number(document.getElementById("qtWhtPercent")?.value || 0);
-    const whtAmt = netSum * (whtPct / 100);
-    const grand = totalWithVat - whtAmt;
+    const vat = Number((netSum * 0.07).toFixed(2));
+    const totalWithVat = Number((netSum + vat).toFixed(2));
+    const whtPct = Number(document.getElementById("qtWhtPercent")?.value || 3);
+    // Exact Hoshizaki Excel rule: =IF(J36>999, J36*0.03, 0)*-1 (WHT 3% applies ONLY to SERVICE CHARGE > 999 THB)
+    const whtAmt = (whtPct > 0 && serviceChargeSum > 999) ? Number((serviceChargeSum * (whtPct / 100)).toFixed(2)) : 0;
+    const grand = Number((totalWithVat - whtAmt).toFixed(2));
 
     const fmt = n => n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " ฿";
     document.getElementById("qtGrossSum").textContent = fmt(grossSum);
@@ -727,20 +737,9 @@ window.HTH_WORKFLOW = {
       `<div style="color:#dc2626;font-weight:bold;font-size:10px;">${line}</div>`
     ).join("");
 
-    const penguinSvg = `
-      <svg width="78" height="78" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
-        <circle cx="50" cy="50" r="39" fill="#0f172a"/>
-        <circle cx="50" cy="50" r="27" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.5"/>
-        <ellipse cx="50" cy="55" rx="13" ry="17" fill="#0f172a"/>
-        <ellipse cx="50" cy="57" rx="8.5" ry="12" fill="#ffffff"/>
-        <circle cx="50" cy="39" r="8" fill="#0f172a"/>
-        <polygon points="56,38 64,40 56,42" fill="#f59e0b"/>
-        <circle cx="52" cy="37.5" r="1.5" fill="#ffffff"/>
-        <text x="50" y="19" font-size="8.5" font-weight="bold" fill="#ffffff" text-anchor="middle" font-family="Arial">HOSHIZAKI</text>
-        <text x="50" y="88" font-size="6.8" font-weight="bold" fill="#ffffff" text-anchor="middle" font-family="Arial">THAILAND LIMITED</text>
-      </svg>
-    `;
+    const penguinSvg = window.HTH_OFFICIAL_ASSETS
+      ? `<img src="${window.HTH_OFFICIAL_ASSETS.LOGO_URI}" style="width:78px;height:78px;" />`
+      : ``;
 
     const area = document.getElementById("a4PrintArea");
     area.style.display = "block";
@@ -893,5 +892,13 @@ window.HTH_WORKFLOW = {
     `;
     window.print();
     setTimeout(() => { area.style.display = "none"; }, 500);
+  }
+,
+
+  async exportCurrentQtToExcel() {
+    const rec = await this.saveQuotation();
+    if (window.HTH_OFFICIAL_ASSETS) {
+      window.HTH_OFFICIAL_ASSETS.exportQuotationExcel(rec);
+    }
   }
 };

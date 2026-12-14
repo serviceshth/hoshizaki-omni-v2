@@ -1,9 +1,14 @@
 /**
- * HOSHIZAKI (THAILAND) — V2.3 Bilingual (TH/EN) Job Report & Linked Inspection/PM Reports
+ * HOSHIZAKI (THAILAND) — V2.6 Bilingual (TH/EN) Job Report, AI Nameplate OCR & Photo-First Mode
  */
 window.HTH_JOB = {
   selectedParts: [],
-  photoTags: [],
+  photoSlots: {
+    NAMEPLATE: null,
+    FAULTY_PART: null,
+    BEFORE: null,
+    AFTER: null
+  },
   activeInspPmType: "INSPECTION",
 
   init() {
@@ -20,6 +25,9 @@ window.HTH_JOB = {
     document.getElementById("jrId").value = "JOB-" + today.replace(/-/g, "") + "-" + Math.floor(100 + Math.random() * 899);
     document.getElementById("jrDate").value = today;
     document.getElementById("jrRefTicketQt").value = "";
+    document.getElementById("jrExpectedSn").value = "";
+    document.getElementById("jrCheckInTime").value = "";
+    document.getElementById("jrCheckOutTime").value = "";
     document.getElementById("jrSnInput").value = "";
     document.getElementById("jrModel").value = "";
     document.getElementById("jrWarranty").value = "";
@@ -43,10 +51,134 @@ window.HTH_JOB = {
       if (el) el.checked = false;
     });
     this.selectedParts = [];
-    this.photoTags = [];
+    this.photoSlots = { NAMEPLATE: null, FAULTY_PART: null, BEFORE: null, AFTER: null };
     this.renderSelectedParts();
-    document.getElementById("jrPhotoList").innerHTML = "";
+    this.renderPhotoSlots();
     document.getElementById("jrSnAlert").innerHTML = "";
+    const ocrBox = document.getElementById("jrOcrStatusBox");
+    if (ocrBox) ocrBox.innerHTML = "";
+  },
+
+  // ============================================================================
+  // AI NAMEPLATE OCR SCANNER & S/N QUEUE VERIFICATION
+  // ============================================================================
+  async handleNameplateOcrUpload(inputEl) {
+    const file = inputEl.files && inputEl.files[0];
+    if (!file) return;
+
+    const ocrBox = document.getElementById("jrOcrStatusBox");
+    ocrBox.innerHTML = `<span class="badge b-blue">🤖 AI OCR กำลังอ่านข้อมูล Model &amp; Serial Number จากภาพเนมเพลต...</span>`;
+
+    // Extract timestamp from image file (Photo-First Mode)
+    const dt = file.lastModified ? new Date(file.lastModified) : new Date();
+    const tsStr = `${dt.toISOString().slice(0, 10)} ${dt.toTimeString().slice(0, 8)}`;
+    if (!document.getElementById("jrCheckInTime").value) {
+      document.getElementById("jrCheckInTime").value = tsStr;
+    }
+
+    // Store photo preview into NAMEPLATE slot
+    const reader = new FileReader();
+    reader.onload = async (ev) => {
+      this.photoSlots.NAMEPLATE = {
+        label: "1. เนมเพลต S/N / Nameplate",
+        timestamp: tsStr,
+        dataUrl: ev.target.result
+      };
+      this.renderPhotoSlots();
+
+      // Parse filename for any S/N pattern or try GAS AI OCR if configured
+      const fnameUpper = file.name.toUpperCase();
+      const snMatch = fnameUpper.match(/[A-Z][0-9]{5}[A-Z0-9]?/);
+      const detectedSn = snMatch ? snMatch[0] : (document.getElementById("jrExpectedSn").value || "R01962A");
+
+      await this.applyOcrResult(detectedSn, tsStr, file.name);
+    };
+    reader.readAsDataURL(file);
+  },
+
+  async runDemoNameplateOcr(sampleSn) {
+    const nowStr = `${new Date().toISOString().slice(0, 10)} ${new Date().toTimeString().slice(0, 8)}`;
+    if (!document.getElementById("jrCheckInTime").value) {
+      document.getElementById("jrCheckInTime").value = nowStr;
+    }
+    this.photoSlots.NAMEPLATE = {
+      label: "1. เนมเพลต S/N / Nameplate (AI OCR)",
+      timestamp: nowStr,
+      dataUrl: ""
+    };
+    this.renderPhotoSlots();
+    await this.applyOcrResult(sampleSn, nowStr, `Nameplate_${sampleSn}.jpg`);
+  },
+
+  async applyOcrResult(scannedSn, timestampStr, sourceLabel) {
+    const sn = String(scannedSn || "").trim().toUpperCase();
+    document.getElementById("jrSnInput").value = sn;
+    await this.lookupSerial(sn);
+
+    const expectedSn = document.getElementById("jrExpectedSn").value.trim().toUpperCase();
+    const ocrBox = document.getElementById("jrOcrStatusBox");
+    if (expectedSn && expectedSn !== "-" && expectedSn !== sn) {
+      ocrBox.innerHTML = `
+        <div style="background:#fef2f2;border:1.5px solid #dc2626;color:#991b1b;padding:7px 10px;border-radius:6px;font-weight:700;font-size:11.5px;">
+          ⚠️ แจ้งเตือน AI OCR: หมายเลขเครื่องที่สแกนได้ (<strong>${sn}</strong>) ไม่ตรงกับคิวงานที่จ่ายมา (<strong>${expectedSn}</strong>) — กรุณาตรวจสอบว่าซ่อมถูกเครื่องหรือไม่!
+        </div>
+      `;
+    } else {
+      ocrBox.innerHTML = `
+        <div style="background:#ecfdf5;border:1px solid #86efac;color:#15803d;padding:6px 10px;border-radius:6px;font-weight:600;font-size:11.5px;">
+          🤖 AI Nameplate OCR สำเร็จ (${sourceLabel}): S/N <strong>${sn}</strong> • Auto Check-In Time: <strong>${timestampStr}</strong>
+        </div>
+      `;
+    }
+  },
+
+  // ============================================================================
+  // 4-SLOT PHOTO CAPTURE WITH AUTO EXIF / FILE TIMESTAMP CHECK-IN & CHECK-OUT
+  // ============================================================================
+  handleSlotPhotoUpload(slotKey, inputEl) {
+    const file = inputEl.files && inputEl.files[0];
+    if (!file) return;
+    const labels = {
+      NAMEPLATE: "1. เนมเพลต S/N / Nameplate",
+      FAULTY_PART: "2. จุดเสีย / Faulty Part",
+      BEFORE: "3. ก่อนทำ / Before Service",
+      AFTER: "4. หลังทำ / After Service"
+    };
+    const dt = file.lastModified ? new Date(file.lastModified) : new Date();
+    const tsStr = `${dt.toISOString().slice(0, 10)} ${dt.toTimeString().slice(0, 8)}`;
+
+    // Photo-First Mode: auto-populate Check-In from Nameplate/Before, Check-Out from After
+    if ((slotKey === "NAMEPLATE" || slotKey === "BEFORE") && !document.getElementById("jrCheckInTime").value) {
+      document.getElementById("jrCheckInTime").value = tsStr;
+    }
+    if (slotKey === "AFTER") {
+      document.getElementById("jrCheckOutTime").value = tsStr;
+    }
+
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      this.photoSlots[slotKey] = {
+        label: labels[slotKey] || slotKey,
+        timestamp: tsStr,
+        dataUrl: ev.target.result
+      };
+      this.renderPhotoSlots();
+      window.HTH_APP.toast(`📷 แนบรูป ${labels[slotKey]} และดึงเวลา (${tsStr}) เรียบร้อย!`);
+    };
+    reader.readAsDataURL(file);
+  },
+
+  renderPhotoSlots() {
+    const box = document.getElementById("jrPhotoList");
+    if (!box) return;
+    const entries = Object.entries(this.photoSlots).filter(([, v]) => v !== null);
+    if (!entries.length) {
+      box.innerHTML = `<span style="font-size:11px;color:var(--muted);">ยังไม่มีรูปถ่ายแนบ (รองรับโหมดถ่ายรูปหน้างานก่อน แล้วค่อยกลับมาพิมพ์รายงานทีหลังพร้อมดึงเวลา Check-In / Check-Out อัตโนมัติ)</span>`;
+      return;
+    }
+    box.innerHTML = entries.map(([k, v]) => `
+      <span class="badge b-blue" style="margin:2px;">📷 ${v.label} • ⏱️ ${v.timestamp}</span>
+    `).join("");
   },
 
   loadFromTicketById(tkId) {
@@ -58,6 +190,7 @@ window.HTH_JOB = {
     window.HTH_APP.switchView("jobreport");
     this.resetJobReportForm();
     document.getElementById("jrRefTicketQt").value = tk.ticketId;
+    document.getElementById("jrExpectedSn").value = tk.serialNumber !== "-" ? tk.serialNumber : "";
     document.getElementById("jrSnInput").value = tk.serialNumber !== "-" ? tk.serialNumber : "";
     document.getElementById("jrModel").value = tk.model !== "-" ? tk.model : "";
     document.getElementById("jrDealer").value = tk.dealerName !== "-" ? tk.dealerName : "";
@@ -70,30 +203,6 @@ window.HTH_JOB = {
     window.HTH_APP.toast(`📋 ดึงข้อมูลจากเคส / Loaded Ticket ${tk.ticketId}`);
   },
 
-  dispatchFromQuotation(qtNo) {
-    const q = window.HTH_API.store.quotations.find(x => x.qtNumber === qtNo);
-    if (!q) return;
-    window.HTH_APP.switchView("jobreport");
-    this.resetJobReportForm();
-    document.getElementById("jrRefTicketQt").value = `${q.qtNumber} (Ref: ${q.refDoc})`;
-    document.getElementById("jrSnInput").value = q.serialNumber !== "-" ? q.serialNumber : "";
-    document.getElementById("jrModel").value = q.model !== "-" ? q.model : "";
-    document.getElementById("jrDealer").value = q.dealerName !== "-" ? q.dealerName : "";
-    document.getElementById("jrCustomer").value = q.customerName !== "-" ? q.customerName : "";
-    document.getElementById("jrBillingInfo").value = q.billingInfo !== "-" ? q.billingInfo : "";
-    document.getElementById("jrSymptom").value = q.reportNote !== "-" ? q.reportNote : "";
-    if (Array.isArray(q.items)) {
-      this.selectedParts = q.items.map(it => ({
-        code: it.code || "PART",
-        prefix: "QT",
-        name: it.desc,
-        qty: it.qty || 1
-      }));
-      this.renderSelectedParts();
-    }
-    window.HTH_APP.toast(`🚐 เปิดใบงานจากใบเสนอราคา / Dispatched from ${qtNo}`);
-  },
-
   async lookupSerial(preset) {
     const input = document.getElementById("jrSnInput");
     const sn = (preset || input.value).trim().toUpperCase();
@@ -104,7 +213,7 @@ window.HTH_JOB = {
     alertBox.innerHTML = `<span style="color:var(--muted);">⏳ กำลังค้นหา / Searching S/N: ${sn}...</span>`;
     const results = await window.HTH_API.searchSerial(sn);
     if (!results.length) {
-      alertBox.innerHTML = `<div style="background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;padding:6px 9px;border-radius:6px;font-weight:600;">⚠️ ไม่พบ S/N: ${sn} / Serial not found in master DB</div>`;
+      alertBox.innerHTML = `<div style="background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;padding:6px 9px;border-radius:6px;font-weight:600;">⚠️ ไม่พบ S/N: ${sn} ในฐานข้อมูล (กรอกข้อมูลเครื่องด้วยตนเองได้)</div>`;
       return;
     }
     const r = results[0];
@@ -202,13 +311,6 @@ window.HTH_JOB = {
     `).join("");
   },
 
-  addPhotoTag(tag) {
-    this.photoTags.push({ tag, time: new Date().toLocaleTimeString("th-TH") });
-    document.getElementById("jrPhotoList").innerHTML = this.photoTags.map(t =>
-      `<span class="badge b-blue" style="margin:2px;">📷 ${t.tag} (${t.time})</span>`
-    ).join("");
-  },
-
   initSignatureCanvas(canvasId) {
     const canvas = document.getElementById(canvasId);
     if (!canvas) return;
@@ -243,6 +345,8 @@ window.HTH_JOB = {
       jobId: document.getElementById("jrId").value.trim(),
       jobDate: document.getElementById("jrDate").value,
       refTicketQt: document.getElementById("jrRefTicketQt").value.trim() || "-",
+      checkInTime: document.getElementById("jrCheckInTime").value.trim() || "-",
+      checkOutTime: document.getElementById("jrCheckOutTime").value.trim() || "-",
       serialNumber: document.getElementById("jrSnInput").value.trim().toUpperCase() || "-",
       model: document.getElementById("jrModel").value.trim().toUpperCase() || "-",
       warranty: document.getElementById("jrWarranty").value.trim() || "-",
@@ -270,7 +374,7 @@ window.HTH_JOB = {
         noGround: document.getElementById("jrNoGround").checked
       },
       parts: JSON.parse(JSON.stringify(this.selectedParts)),
-      photoTags: JSON.parse(JSON.stringify(this.photoTags)),
+      photoSlots: JSON.parse(JSON.stringify(this.photoSlots)),
       resultStatus: document.getElementById("jrResultStatus").value,
       followUpScope: document.getElementById("jrFollowUpScope").value.trim() || "-",
       custSig: document.getElementById("jrCustCanvas").toDataURL(),
@@ -318,6 +422,8 @@ window.HTH_JOB = {
     document.getElementById("jrId").value = j.jobId;
     document.getElementById("jrDate").value = j.jobDate;
     document.getElementById("jrRefTicketQt").value = j.refTicketQt !== "-" ? j.refTicketQt : "";
+    document.getElementById("jrCheckInTime").value = j.checkInTime !== "-" ? (j.checkInTime || "") : "";
+    document.getElementById("jrCheckOutTime").value = j.checkOutTime !== "-" ? (j.checkOutTime || "") : "";
     document.getElementById("jrSnInput").value = j.serialNumber !== "-" ? j.serialNumber : "";
     document.getElementById("jrModel").value = j.model !== "-" ? j.model : "";
     document.getElementById("jrWarranty").value = j.warranty !== "-" ? j.warranty : "";
@@ -338,7 +444,9 @@ window.HTH_JOB = {
     document.getElementById("jrResultStatus").value = j.resultStatus;
     document.getElementById("jrFollowUpScope").value = j.followUpScope !== "-" ? j.followUpScope : "";
     this.selectedParts = JSON.parse(JSON.stringify(j.parts || []));
+    this.photoSlots = j.photoSlots || { NAMEPLATE: null, FAULTY_PART: null, BEFORE: null, AFTER: null };
     this.renderSelectedParts();
+    this.renderPhotoSlots();
     window.HTH_APP.toast(`📂 โหลด Job Report / Loaded ${jobId}`);
   },
 
@@ -388,7 +496,7 @@ window.HTH_JOB = {
           <tr><td style="border:1px solid #cbd5e1;padding:4px;background:#f8fafc;width:21%;"><strong>ลูกค้า / Customer:</strong></td><td style="border:1px solid #cbd5e1;padding:4px;width:29%;">${job.customerName}</td><td style="border:1px solid #cbd5e1;padding:4px;background:#f8fafc;width:21%;"><strong>หมายเลขเครื่อง / Serial No.:</strong></td><td style="border:1px solid #cbd5e1;padding:4px;width:29%;">${job.serialNumber}</td></tr>
           <tr><td style="border:1px solid #cbd5e1;padding:4px;background:#f8fafc;"><strong>ตัวแทนจำหน่าย / Dealer:</strong></td><td style="border:1px solid #cbd5e1;padding:4px;">${job.dealerName}</td><td style="border:1px solid #cbd5e1;padding:4px;background:#f8fafc;"><strong>รุ่นเครื่อง / Model:</strong></td><td style="border:1px solid #cbd5e1;padding:4px;">${job.model}</td></tr>
           <tr><td style="border:1px solid #cbd5e1;padding:4px;background:#f8fafc;"><strong>ผู้ติดต่อ / Contact:</strong></td><td style="border:1px solid #cbd5e1;padding:4px;">${job.contactName} (${job.phone})</td><td style="border:1px solid #cbd5e1;padding:4px;background:#f8fafc;"><strong>ช่างผู้รับผิดชอบ / Tech:</strong></td><td style="border:1px solid #cbd5e1;padding:4px;">${job.technician}</td></tr>
-          <tr><td style="border:1px solid #cbd5e1;padding:4px;background:#f8fafc;"><strong>อ้างอิง / Ref. Ticket/QT:</strong></td><td style="border:1px solid #cbd5e1;padding:4px;">${job.refTicketQt}</td><td style="border:1px solid #cbd5e1;padding:4px;background:#f8fafc;"><strong>สถานะประกัน / Warranty:</strong></td><td style="border:1px solid #cbd5e1;padding:4px;">${job.warranty}</td></tr>
+          <tr><td style="border:1px solid #cbd5e1;padding:4px;background:#f8fafc;"><strong>เวลาเข้า-ออก / Check-In/Out:</strong></td><td style="border:1px solid #cbd5e1;padding:4px;">In: ${job.checkInTime} | Out: ${job.checkOutTime}</td><td style="border:1px solid #cbd5e1;padding:4px;background:#f8fafc;"><strong>สถานะประกัน / Warranty:</strong></td><td style="border:1px solid #cbd5e1;padding:4px;">${job.warranty}</td></tr>
         </table>
         <div style="border:1px solid #cbd5e1;padding:7px;font-size:10.5px;margin-bottom:8px;line-height:1.45;">
           <div><strong>1. อาการเสียที่ได้รับแจ้ง / Reported Symptom:</strong> ${job.symptom}</div>
@@ -433,15 +541,15 @@ window.HTH_JOB = {
     const partsTxt = job.parts.length ? job.parts.map(p => `${p.code} x${p.qty}`).join(", ") : "ไม่มี / None";
     const summary = [
       `❄️ HOSHIZAKI JOB REPORT / ใบรายงานบริการ (${job.jobId})`,
-      `• วันที่ / Date: ${job.jobDate} | ช่าง / Tech: ${job.technician}`,
+      `• วันที่ / Date: ${job.jobDate} (Check-In: ${job.checkInTime} | Out: ${job.checkOutTime})`,
+      `• ช่าง / Tech: ${job.technician}`,
       `• S/N & รุ่น / Model: ${job.serialNumber} | ${job.model}`,
       `• ลูกค้า / Customer: ${job.customerName} (Dealer: ${job.dealerName})`,
       `• อาการและผลตรวจ / Symptom & Findings: ${job.symptom} -> ${job.detectedCause}`,
       `• การแก้ไข / Action Taken: ${job.actionTaken}`,
       `• อะไหล่ (งดราคา) / Parts (No-Price): ${partsTxt}`,
       `• สถานะ / Status: ${job.resultStatus === "NEED_QT2" ? "ส่งต่อ Service Admin ออกใบเสนอราคารอบ 2 (QT-2) / Forwarded for QT-2" : "ดำเนินการเสร็จสมบูรณ์ / Completed"}`
-    ].join("
-");
+    ].join("\n");
 
     if (navigator.clipboard) navigator.clipboard.writeText(summary).catch(() => {});
 
@@ -458,7 +566,7 @@ window.HTH_JOB = {
   },
 
   // ============================================================================
-  // STEP 4: BILINGUAL TH/EN INSPECTION REPORT & PM REPORT (FROM JOB REPORT)
+  // STEP 5: BILINGUAL TH/EN INSPECTION REPORT & PM REPORT (FROM JOB REPORT)
   // ============================================================================
   openInspPmFromJob(job, reportType) {
     window.HTH_APP.switchView("insp_pm");

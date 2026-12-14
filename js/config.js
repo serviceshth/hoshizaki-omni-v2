@@ -1,5 +1,5 @@
 /**
- * HOSHIZAKI (THAILAND) — V2.4 Official Quotation, Blinking Alerts & Dispatch Config
+ * HOSHIZAKI (THAILAND) — V2.6 Live Tech Radar, Urgent Dispatch & AI OCR Config
  */
 (function() {
   const DEFAULT_SANDBOX = "https://script.google.com/macros/s/AKfycbww7hHJcJatn05JZoouSE5XuKZL-GH2khvB-I8il1m2zF6Eqk-za7hbZrKnAVLa_0_i4g/exec";
@@ -11,7 +11,7 @@
   }
 
   window.HTH_V2_CONFIG = {
-    APP_VERSION: "v2.4.0-OFFICIAL-QT-DISPATCH",
+    APP_VERSION: "v2.6.0-LIVE-TECH-RADAR-AI-OCR",
     ENV_MODE: localStorage.getItem("HTH_V2_ENV_MODE") || "SANDBOX",
     GAS_URLS: {
       SANDBOX: savedSb,
@@ -47,6 +47,52 @@
         "[T04] ช่างบริการ ภาคใต้ / South Tech"
       ]
     },
+    TECH_FLEET_PROFILES: [
+      {
+        techName: "[T01] ช่างบริการ กทม. 01 / BKK Tech 01",
+        shortName: "T01 กทม. 01",
+        region: "BKK",
+        phone: "081-901-1101",
+        currentLat: 13.7462,
+        currentLng: 100.5347,
+        currentPlace: "สยามสแควร์ ซอย 5 (ปทุมวัน กทม.)",
+        workState: "ON_SITE_WORKING",
+        etaFinishMin: 25
+      },
+      {
+        techName: "[T02] Mr.Noparin Homhoul (Phuket)",
+        shortName: "T02 ภูเก็ต",
+        region: "SOUTH",
+        phone: "081-902-2202",
+        currentLat: 7.9012,
+        currentLng: 98.3345,
+        currentPlace: "ถ.พระบารมี กะทู้ (มุ่งหน้าหาดป่าตอง ภูเก็ต)",
+        workState: "EN_ROUTE",
+        etaFinishMin: 45
+      },
+      {
+        techName: "[T03] ช่างบริการ ภาคกลาง / Central Tech",
+        shortName: "T03 ภาคกลาง",
+        region: "BKK",
+        phone: "081-903-3303",
+        currentLat: 13.8548,
+        currentLng: 100.5562,
+        currentPlace: "ศูนย์บริการหลักสี่ CP Tower North Park (ว่างพร้อมรับงานด่วน)",
+        workState: "AVAILABLE",
+        etaFinishMin: 0
+      },
+      {
+        techName: "[T04] ช่างบริการ ภาคใต้ / South Tech",
+        shortName: "T04 ภาคใต้",
+        region: "SOUTH",
+        phone: "081-904-4404",
+        currentLat: 7.8845,
+        currentLng: 98.3912,
+        currentPlace: "อ.เมืองภูเก็ต (เสร็จงานรอบเช้า ว่างพร้อมรับงาน)",
+        workState: "AVAILABLE",
+        etaFinishMin: 0
+      }
+    ],
     ROLES: {
       ADMIN:      { label: "👑 ผู้จัดการ / Service Manager", views: ["hub", "intake", "quotation", "dispatch", "jobreport", "insp_pm", "service", "sales", "warehouse"], pin: "9999" },
       SERVICE:    { label: "🛠️ แผนกบริการ / Service Admin & Tech", views: ["hub", "intake", "quotation", "dispatch", "jobreport", "insp_pm", "service"], pin: "1111" },

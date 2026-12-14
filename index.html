@@ -392,8 +392,8 @@
                   <div>
                     <label class="field-lbl">หักภาษี ณ ที่จ่าย / WHT %:</label>
                     <select id="qtWhtPercent" onchange="HTH_WORKFLOW.recalcQtTotals()">
-                      <option value="0">0% (ซื้ออะไหล่ / ไม่หัก ณ ที่จ่าย)</option>
-                      <option value="3">3% (งานบริการ / Service &amp; Maintenance)</option>
+                      <option value="3">3% Auto (หัก 3% เฉพาะ SERVICE CHARGE &gt; 999 ฿)</option>
+                      <option value="0">0% (ไม่หักภาษี ณ ที่จ่าย / Exempt)</option>
                     </select>
                   </div>
                 </div>
@@ -476,6 +476,7 @@
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <button class="btn btn-navy" onclick="HTH_WORKFLOW.printQuotationA4()">🖨️ พิมพ์ A4 / แชร์ PDF</button>
+                <button class="btn btn-green" onclick="HTH_WORKFLOW.exportCurrentQtToExcel()">📊 ส่งออก Excel (.xls)</button>
                 <button class="btn btn-purple" onclick="HTH_WORKFLOW.sendQuotationToTechnicianQueue()">🚐 ส่งคิวขอคอนเฟิร์มคิวช่าง</button>
               </div>
             </div>
@@ -493,16 +494,75 @@
         </section>
 
         <!-- =============================================================== -->
-        <!-- VIEW 4: STEP 3 — CENTRAL TECHNICIAN DISPATCH & READINESS BOARD  -->
+        <!-- VIEW 4: STEP 3 — LIVE TECH RADAR, URGENT JOB MATCHER & DISPATCH BOARD -->
         <!-- =============================================================== -->
         <section id="view-dispatch" class="view-panel">
           <!-- Daily Readiness & Parts Alert Banner -->
           <div id="dspDailyAlertBanner" class="blink-banner"></div>
 
+          <!-- REAL-TIME TECHNICIAN RADAR & URGENT JOB ROUTE MATCHER -->
+          <div class="card">
+            <div class="card-hdr">
+              <span class="card-title">📡 เรดาร์ติดตามตำแหน่งช่างเรียลไทม์ &amp; ระบบแทรกงานด่วนตามเส้นทาง / Live Tech Radar &amp; Urgent Job Insertion</span>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                <button class="btn btn-primary active" id="radarRegBkkBtn" onclick="HTH_DISPATCH.setRadarRegion('BKK')">🏙️ กทม. &amp; ปริมณฑล (BKK)</button>
+                <button class="btn" id="radarRegSouthBtn" onclick="HTH_DISPATCH.setRadarRegion('SOUTH')">🏝️ ภูเก็ต &amp; ภาคใต้ (South)</button>
+              </div>
+            </div>
+
+            <!-- Interactive SVG Live Radar -->
+            <div style="width:100%;overflow-x:auto;margin-bottom:10px;">
+              <svg id="liveTechRadarSvg" viewBox="0 0 800 320" style="width:100%;min-width:560px;height:270px;border-radius:10px;display:block;"></svg>
+            </div>
+
+            <!-- Technician Live Status Cards -->
+            <div id="liveTechFleetCards" class="grid-2" style="margin-bottom:12px;"></div>
+
+            <!-- Urgent Job Insertion & Route-Fit Analyzer -->
+            <div style="background:#fef2f2;border:1.5px solid #fca5a5;border-radius:9px;padding:10px 12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+                <strong style="color:#991b1b;font-size:12.5px;">🚨 แทรกงานด่วนเข้าเส้นทางช่าง / Urgent Job Route-Fit Analyzer (ค้นหาช่างที่ใกล้ที่สุดและตรงเส้นทาง)</strong>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  <button class="btn" style="padding:3px 7px;font-size:11px;" onclick="HTH_DISPATCH.loadPresetUrgentJob('BKK_LADPRAO')">ทดสอบงานด่วน: ลาดพร้าว</button>
+                  <button class="btn" style="padding:3px 7px;font-size:11px;" onclick="HTH_DISPATCH.loadPresetUrgentJob('BKK_SUKHUMVIT')">ทดสอบงานด่วน: ทองหล่อ</button>
+                  <button class="btn" style="padding:3px 7px;font-size:11px;" onclick="HTH_DISPATCH.loadPresetUrgentJob('PHUKET_HOSPITAL')">ทดสอบงานด่วน: รพ.ภูเก็ต</button>
+                </div>
+              </div>
+
+              <div class="form-grid-4" style="margin-bottom:6px;">
+                <div><label class="field-lbl">ชื่อลูกค้างานด่วน / Customer:</label><input type="text" id="urgCustomer" placeholder="ชื่อร้าน / โรงแรม / โรงพยาบาล" /></div>
+                <div><label class="field-lbl">รุ่นเครื่อง / Model:</label><input type="text" id="urgModel" placeholder="e.g. IM-240ANE" /></div>
+                <div><label class="field-lbl">Serial No. (S/N):</label><input type="text" id="urgSn" placeholder="S/N" /></div>
+                <div>
+                  <label class="field-lbl">โซนพื้นที่ / Region:</label>
+                  <select id="urgRegion">
+                    <option value="BKK">กทม. &amp; ปริมณฑล (BKK)</option>
+                    <option value="SOUTH">ภูเก็ต &amp; ภาคใต้ (South)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-grid-4" style="margin-bottom:8px;">
+                <div><label class="field-lbl">สถานที่หน้างาน / Location:</label><input type="text" id="urgLocation" placeholder="เขต / ถนน / จังหวัด" /></div>
+                <div><label class="field-lbl">Latitude (พิกัดเหนือ):</label><input type="number" step="0.0001" id="urgLat" placeholder="13.8165" /></div>
+                <div><label class="field-lbl">Longitude (พิกัดตะวันออก):</label><input type="number" step="0.0001" id="urgLng" placeholder="100.5612" /></div>
+                <div><label class="field-lbl">ผู้ติดต่อ &amp; โทร / Contact:</label><input type="text" id="urgContact" placeholder="ชื่อผู้ติดต่อหน้างาน" /></div>
+              </div>
+
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+                <input type="text" id="urgPhone" placeholder="เบอร์โทรติดต่อหน้างาน..." style="width:180px;" />
+                <input type="text" id="urgSymptom" placeholder="อาการเสียด่วน (เช่น เครื่องหยุดผลิตน้ำแข็ง / น้ำรั่ว)..." style="flex:1;min-width:220px;" />
+                <button class="btn btn-red" onclick="HTH_DISPATCH.analyzeUrgentJobFit()">🔍 คำนวณระยะทาง &amp; หาช่างที่เหมาะสมที่สุด</button>
+              </div>
+
+              <div id="urgTechRecommendations"></div>
+            </div>
+          </div>
+
           <!-- Central Schedule Board Cards -->
           <div class="card">
             <div class="card-hdr">
-              <span class="card-title">📅 บอร์ดคิวงานช่างส่วนกลาง &amp; คอนเฟิร์มความพร้อมประจำวัน / Central Technician Dispatch Board</span>
+              <span class="card-title">📅 บอร์ดคิวงานช่างส่วนกลาง &amp; Auto Time-Stamp Check-In / Check-Out</span>
               <div style="display:flex;gap:6px;align-items:center;">
                 <select id="dspFilterTech" style="width:220px;" onchange="HTH_DISPATCH.renderDispatchBoard()">
                   <option value="">แสดงช่างทุกคน / All Technicians</option>
@@ -596,13 +656,26 @@
             </div>
 
             <div class="classic-sheet">
-              <div class="sheet-sec-hdr"><span>ส่วนที่ 1: ข้อมูลใบงาน เครื่องจักร และลูกค้า / Section 1: Job, Machine &amp; Customer Information</span><span>HOSHIZAKI (THAILAND)</span></div>
-              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
-                <input type="text" id="jrSnInput" placeholder="สแกนหรือพิมพ์ Serial No. / Scan or enter S/N (e.g. R01962A, L01245G, N00262A)..." style="flex:1;min-width:220px;" onkeydown="if(event.key==='Enter') HTH_JOB.lookupSerial()" />
-                <button class="btn btn-primary" onclick="HTH_JOB.lookupSerial()">🔍 ดึงประวัติ / Lookup S/N</button>
-                <button class="btn" onclick="HTH_JOB.lookupSerial('R01962A')">Test R01962A</button>
+              <div class="sheet-sec-hdr"><span>ส่วนที่ 1: ข้อมูลใบงาน AI Nameplate OCR &amp; Auto Check-In/Out / Section 1: Job &amp; AI OCR</span><span>HOSHIZAKI (THAILAND)</span></div>
+              <input type="hidden" id="jrExpectedSn" />
+              <div style="background:#eff6ff;border:1px solid #93c5fd;border-radius:7px;padding:8px 10px;margin-bottom:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                <strong style="font-size:11.5px;color:var(--navy);">🤖 AI กล้องสแกนเนมเพลต (Nameplate OCR):</strong>
+                <label class="btn btn-primary" style="cursor:pointer;margin:0;">
+                  📷 ถ่ายรูป / เลือกภาพเนมเพลต
+                  <input type="file" accept="image/*" capture="environment" style="display:none;" onchange="HTH_JOB.handleNameplateOcrUpload(this)" />
+                </label>
+                <button class="btn" style="font-size:11px;" onclick="HTH_JOB.runDemoNameplateOcr('R01962A')">ทดสอบ OCR (R01962A)</button>
+                <button class="btn" style="font-size:11px;" onclick="HTH_JOB.runDemoNameplateOcr('N00262A')">ทดสอบ OCR เครื่องไม่ตรงคิว</button>
+                <input type="text" id="jrSnInput" placeholder="หรือพิมพ์ Serial No. (เช่น R01962A, L01245G)..." style="flex:1;min-width:190px;" onkeydown="if(event.key==='Enter') HTH_JOB.lookupSerial()" />
+                <button class="btn btn-navy" onclick="HTH_JOB.lookupSerial()">🔍 ดึงประวัติ S/N</button>
               </div>
+              <div id="jrOcrStatusBox" style="margin-bottom:6px;"></div>
               <div id="jrSnAlert" style="margin-bottom:8px;"></div>
+
+              <div class="form-grid" style="margin-bottom:8px;">
+                <div><label class="field-lbl">⏱️ Auto Time-Stamp Check-In (เวลาเข้าหน้างาน):</label><input type="text" id="jrCheckInTime" placeholder="ดึงอัตโนมัติจากจุดเช็กอินหรือภาพถ่ายแรก" /></div>
+                <div><label class="field-lbl">🏁 Auto Time-Stamp Check-Out (เวลาเสร็จงาน):</label><input type="text" id="jrCheckOutTime" placeholder="ดึงอัตโนมัติจากจุดเช็กเอาต์หรือภาพหลังทำ" /></div>
+              </div>
 
               <div class="form-grid-4" style="margin-bottom:8px;">
                 <div><label class="field-lbl">เลขที่ใบงาน / Job No.:</label><input type="text" id="jrId" /></div>
@@ -704,13 +777,15 @@
                 </div>
               </div>
 
-              <div style="margin-bottom:8px;">
-                <span class="field-lbl" style="display:inline-block;margin-right:6px;">📷 แท็กหลักฐานรูปถ่าย / Photo Evidence Tags:</span>
-                <button class="btn" style="padding:3px 8px;font-size:11px;" onclick="HTH_JOB.addPhotoTag('เนมเพลต S/N / Nameplate')">+ Nameplate</button>
-                <button class="btn" style="padding:3px 8px;font-size:11px;" onclick="HTH_JOB.addPhotoTag('จุดเสีย / Faulty Part')">+ Faulty Part</button>
-                <button class="btn" style="padding:3px 8px;font-size:11px;" onclick="HTH_JOB.addPhotoTag('ก่อนทำ / Before Service')">+ Before</button>
-                <button class="btn" style="padding:3px 8px;font-size:11px;" onclick="HTH_JOB.addPhotoTag('หลังทำ / After Service')">+ After</button>
-                <span id="jrPhotoList" style="margin-left:6px;"></span>
+              <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:7px;padding:8px 10px;margin-bottom:8px;">
+                <div class="field-lbl" style="margin-bottom:5px;">📷 แนบรูปถ่ายปฏิบัติงาน 4 หมวด (โหมดถ่ายรูปหน้างานก่อน ทำรายงานทีหลัง — ดึงเวลา Check-In / Check-Out จากรูปอัตโนมัติ):</div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:5px;">
+                  <label class="btn" style="cursor:pointer;font-size:11px;">📷 1. เนมเพลต S/N <input type="file" accept="image/*" style="display:none;" onchange="HTH_JOB.handleSlotPhotoUpload('NAMEPLATE',this)" /></label>
+                  <label class="btn" style="cursor:pointer;font-size:11px;">📷 2. จุดเสีย / อะไหล่ <input type="file" accept="image/*" style="display:none;" onchange="HTH_JOB.handleSlotPhotoUpload('FAULTY_PART',this)" /></label>
+                  <label class="btn" style="cursor:pointer;font-size:11px;">📷 3. ก่อนทำ (Before) <input type="file" accept="image/*" style="display:none;" onchange="HTH_JOB.handleSlotPhotoUpload('BEFORE',this)" /></label>
+                  <label class="btn" style="cursor:pointer;font-size:11px;">📷 4. หลังทำ (After) <input type="file" accept="image/*" style="display:none;" onchange="HTH_JOB.handleSlotPhotoUpload('AFTER',this)" /></label>
+                </div>
+                <div id="jrPhotoList"></div>
               </div>
 
               <div class="sheet-sec-hdr"><span>ส่วนที่ 4: ลายเซ็นรับรองเอกสาร / Section 4: Digital Signatures (Original Admin Copy + Customer Copy)</span></div>
@@ -1009,6 +1084,7 @@
   <div class="toast" id="toastBox"></div>
 
   <script src="./js/config.js"></script>
+  <script src="./js/official-assets.js"></script>
   <script src="./js/sample-data.js"></script>
   <script src="./js/api.js"></script>
   <script src="./js/service-workflow.js"></script>
