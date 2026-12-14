@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hth-omni-v2-live-radar-ai-ocr-v2.12';
+const CACHE_NAME = 'hth-omni-v2-live-radar-ai-ocr-v2.13';
 const ASSETS = [
   './',
   './index.html',

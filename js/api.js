@@ -147,37 +147,320 @@ window.HTH_API = {
   },
 
   async searchSerial(snInput) {
+    const full = await this.searchSerialFull360(snInput);
+    return full.machines;
+  },
+
+  async searchSerialFull360(snInput) {
     const q = String(snInput || "").trim().toUpperCase();
-    if (!q) return [];
+    if (!q) return { query: "", machines: [], remoteHistory: [], timeline: [] };
+
+    let remoteMachines = [];
+    let remoteHistory = [];
+
+    // 1. Query Active GAS Backend (SANDBOX or LIVE)
     try {
       const res = await this.postGas({ action: "SEARCH_SERIAL", serialNumber: q });
-      if (res && res.status === "OK" && Array.isArray(res.results) && res.results.length > 0) {
-        return res.results;
+      if (res && res.status === "OK") {
+        if (Array.isArray(res.results)) remoteMachines = res.results;
+        if (Array.isArray(res.historyEvents)) remoteHistory = res.historyEvents;
       }
     } catch (e) {}
 
-    const localMatches = this.cache.serials.filter(r => String(r.Serial_Number || "").trim().toUpperCase() === q);
-    return localMatches.map(r => {
-      const dmg = this.cache.damageHold
-        .filter(d => String(d.Serial_Number || "").trim().toUpperCase() === q)
-        .map(d => `[${d.Model}] ${d.Condition_Remark}`);
-      return {
-        serialNumber: r.Serial_Number,
-        model: r.Model,
-        dealerName: r.Dealer_Name,
-        customerName: r.Customer_Name,
-        qtNumber: r.QT_Number || "-",
-        poNumber: r.PO_Number || "-",
-        installDate: r.Install_Date || "-",
-        warrantyEnd: r.Warranty_End || "-",
-        status: r.Status || "Active",
-        salesperson: r.Salesperson || "-",
-        blanketOrder: r.Blanket_Order || "-",
-        factoryPo: r.Factory_PO || "-",
-        warehouseRemark: r.Warehouse_Remark || "-",
-        damageHoldNotes: dmg
-      };
+    // 2. If in SANDBOX mode and no machine found in Sandbox Sheet, also query LIVE Production Sheet (28,111 S/N Master)
+    const cfg = window.HTH_V2_CONFIG;
+    if (!remoteMachines.length && cfg.ENV_MODE === "SANDBOX" && cfg.GAS_URLS.LIVE && cfg.GAS_URLS.LIVE !== this.getActiveGasUrl()) {
+      try {
+        const liveRes = await fetch(cfg.GAS_URLS.LIVE, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "SEARCH_SERIAL", serialNumber: q })
+        });
+        if (liveRes.ok) {
+          const liveJson = await liveRes.json();
+          if (liveJson && liveJson.status === "OK") {
+            if (Array.isArray(liveJson.results)) remoteMachines = liveJson.results;
+            if (Array.isArray(liveJson.historyEvents) && liveJson.historyEvents.length) {
+              remoteHistory = remoteHistory.concat(liveJson.historyEvents);
+            }
+          }
+        }
+      } catch (e) {}
+    }
+
+    // 3. Search Local Cached Datasets (serials_sample + damage_hold_616)
+    const localSerialMatches = (this.cache.serials || []).filter(r => {
+      const sn = String(r.Serial_Number || "").trim().toUpperCase();
+      return sn === q || (q.length >= 6 && sn.includes(q));
     });
+
+    const localDmgMatches = (this.cache.damageHold || []).filter(d => {
+      const sn = String(d.Serial_Number || "").trim().toUpperCase();
+      return sn && sn !== "(NO-SN-INSPECTION)" && (sn === q || (q.length >= 6 && sn.includes(q)));
+    });
+
+    // Merge machine records without duplicates
+    const machineMap = new Map();
+    remoteMachines.forEach(m => {
+      const key = `${String(m.serialNumber || "").toUpperCase()}|${String(m.model || "").toUpperCase()}|${String(m.qtNumber || "")}`;
+      machineMap.set(key, m);
+    });
+
+    localSerialMatches.forEach(r => {
+      const sn = String(r.Serial_Number || "").trim().toUpperCase();
+      const key = `${sn}|${String(r.Model || "").toUpperCase()}|${String(r.QT_Number || "-")}`;
+      if (!machineMap.has(key)) {
+        const dmg = localDmgMatches
+          .filter(d => String(d.Serial_Number || "").trim().toUpperCase() === sn)
+          .map(d => `[${d.Model}] ${d.Condition_Remark}`);
+        machineMap.set(key, {
+          serialNumber: sn,
+          model: r.Model || "-",
+          dealerName: r.Dealer_Name || "-",
+          customerName: r.Customer_Name || "-",
+          phone: r.Phone || "-",
+          qtNumber: r.QT_Number || "-",
+          poNumber: r.PO_Number || "-",
+          installDate: r.Install_Date || "-",
+          warrantyEnd: r.Warranty_End || "-",
+          status: r.Status || "Active",
+          salesperson: r.Salesperson || "-",
+          blanketOrder: r.Blanket_Order || "-",
+          factoryPo: r.Factory_PO || "-",
+          warehouseRemark: r.Warehouse_Remark || "-",
+          damageHoldNotes: dmg
+        });
+      }
+    });
+
+    // If S/N exists in Damage_Hold_Inspection (616 list) even when not in Serial_Dealer_Master
+    localDmgMatches.forEach(d => {
+      const sn = String(d.Serial_Number || "").trim().toUpperCase();
+      const alreadyHasSn = Array.from(machineMap.values()).some(m => String(m.serialNumber || "").toUpperCase() === sn);
+      if (!alreadyHasSn) {
+        const key = `${sn}|${String(d.Model || "HOSHIZAKI").toUpperCase()}|HOLD`;
+        machineMap.set(key, {
+          serialNumber: sn,
+          model: d.Model || "HOSHIZAKI",
+          dealerName: "HOSHIZAKI STOCK (HOLD / QC)",
+          customerName: "Service / Warehouse Inspection Hold",
+          phone: "-",
+          qtNumber: "-",
+          poNumber: "-",
+          installDate: "-",
+          warrantyEnd: "-",
+          status: "Hold/Damage",
+          salesperson: "-",
+          blanketOrder: "-",
+          factoryPo: "-",
+          warehouseRemark: d.Condition_Remark || "Hold/Inspection",
+          damageHoldNotes: [`[${d.Model || "HOSHIZAKI"}] ${d.Condition_Remark || "Hold/Inspection"}`]
+        });
+      }
+    });
+
+    const machines = Array.from(machineMap.values());
+
+    // 4. Build Unified Chronological History Timeline (Sorted Newest -> Oldest)
+    const parseDateScore = (dateStr) => {
+      if (!dateStr || dateStr === "-") return 0;
+      const s = String(dateStr).trim();
+      // Handle DD/MM/YYYY or DD-MM-YYYY
+      const dmy = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+      if (dmy) {
+        const dt = new Date(Number(dmy[3]), Number(dmy[2]) - 1, Number(dmy[1]), Number(dmy[4] || 0), Number(dmy[5] || 0), Number(dmy[6] || 0));
+        return isNaN(dt.getTime()) ? 0 : dt.getTime();
+      }
+      const parsed = Date.parse(s.replace(" ", "T"));
+      return isNaN(parsed) ? 0 : parsed;
+    };
+
+    const timeline = [];
+    const seenEventKeys = new Set();
+    const pushEvent = (ev) => {
+      const ek = `${ev.category}|${ev.docNo}|${ev.date}|${ev.title}`;
+      if (seenEventKeys.has(ek)) return;
+      seenEventKeys.add(ek);
+      ev.sortTs = parseDateScore(ev.date);
+      timeline.push(ev);
+    };
+
+    // 4A. Purchase & Delivery History from Machine Master records
+    machines.forEach((m, idx) => {
+      const hasPurchaseInfo = (m.installDate && m.installDate !== "-") || (m.qtNumber && m.qtNumber !== "-") || (m.poNumber && m.poNumber !== "-");
+      if (hasPurchaseInfo || machines.length > 0) {
+        pushEvent({
+          category: "PURCHASE",
+          badgeText: "🛒 ประวัติการซื้อ & ส่งมอบ / Purchase",
+          badgeClass: "b-green",
+          date: (m.installDate && m.installDate !== "-") ? m.installDate : "ข้อมูลทะเบียนเครื่อง",
+          docNo: `${m.qtNumber !== "-" ? m.qtNumber : ""} ${m.poNumber !== "-" ? "(PO: " + m.poNumber + ")" : ""}`.trim() || m.serialNumber,
+          title: `รุ่น ${m.model} — ตัวแทนจำหน่าย: ${m.dealerName} | ลูกค้า: ${m.customerName}`,
+          detail: `วันติดตั้ง: ${m.installDate || "-"} | สิ้นสุดรับประกัน: ${m.warrantyEnd || "-"} | สถานะ: ${m.status || "-"} | Sales PIC: ${m.salesperson || "-"} | Factory PO: ${m.factoryPo || "-"}`,
+          contactName: "",
+          phone: m.phone !== "-" ? m.phone : "",
+          email: "",
+          mapUrl: "",
+          billingInfo: m.customerName !== "-" ? m.customerName : "",
+          dealerName: m.dealerName !== "-" ? m.dealerName : "",
+          customerName: m.customerName !== "-" ? m.customerName : "",
+          model: m.model !== "-" ? m.model : ""
+        });
+      }
+      if (m.damageHoldNotes && m.damageHoldNotes.length > 0) {
+        pushEvent({
+          category: "PURCHASE",
+          badgeText: "🚨 แจ้งเตือน Hold / QC",
+          badgeClass: "b-red",
+          date: (m.installDate && m.installDate !== "-") ? m.installDate : "QC / Hold Record",
+          docNo: m.serialNumber,
+          title: `บันทึกตรวจสอบสภาพ / Hold Alert (${m.model})`,
+          detail: m.damageHoldNotes.join(" ; "),
+          dealerName: m.dealerName !== "-" ? m.dealerName : "",
+          customerName: m.customerName !== "-" ? m.customerName : "",
+          model: m.model !== "-" ? m.model : ""
+        });
+      }
+    });
+
+    // 4B. Quotations & Spare Parts Orders (store.quotations)
+    (this.store.quotations || []).forEach(qt => {
+      const sn = String(qt.serialNumber || "").trim().toUpperCase();
+      if (sn === q || (q.length >= 6 && sn.includes(q))) {
+        const itemsSummary = (qt.items || []).map(it => `[${it.code}] ${it.desc} x${it.qty}`).join(" | ") || "-";
+        const hasParts = (qt.items || []).some(it => String(it.code || "").toUpperCase() !== "SERVICE CHARGE");
+        pushEvent({
+          category: "QUOTATION",
+          badgeText: hasParts ? "💰 ใบเสนอราคา & ออเดอร์อะไหล่ / QT" : "💰 ใบเสนอราคาบริการ / QT",
+          badgeClass: qt.qtRound === "QT-2" ? "b-purple" : "b-amber",
+          date: qt.qtDate || "-",
+          docNo: `${qt.qtNumber} (${qt.qtRound || "QT-1"})`,
+          title: `${qt.customerName || "-"} — ยอดรวม ${Number(qt.totals?.grand || 0).toLocaleString("en-US", { minimumFractionDigits: 2 })} ฿ (${qt.status})`,
+          detail: `รายการ: ${itemsSummary} | เงื่อนไข: ${qt.paymentTerm || "-"} | วางบิล: ${qt.billingNoteNo || "-"} | ใบกำกับฯ: ${qt.taxInvoiceNo || "-"}`,
+          contactName: (qt.contactInfo || "").split("|")[0]?.trim() || "",
+          phone: (qt.contactInfo || "").split("|")[1]?.trim() || "",
+          email: (qt.contactInfo || "").split("|")[2]?.trim() || "",
+          mapUrl: qt.mapUrl && qt.mapUrl !== "-" ? qt.mapUrl : "",
+          billingInfo: qt.billingInfo && qt.billingInfo !== "-" ? qt.billingInfo : "",
+          dealerName: qt.dealerName !== "-" ? qt.dealerName : "",
+          customerName: qt.customerName !== "-" ? qt.customerName : "",
+          model: qt.model !== "-" ? qt.model : ""
+        });
+      }
+    });
+
+    // 4C. Field Service Job Reports (store.jobReports)
+    (this.store.jobReports || []).forEach(j => {
+      const sn = String(j.serialNumber || "").trim().toUpperCase();
+      if (sn === q || (q.length >= 6 && sn.includes(q))) {
+        const partsUsed = (j.parts || []).map(p => `${p.code} (${p.name} x${p.qty})`).join(", ") || "ไม่มีอะไหล่เปลี่ยน";
+        pushEvent({
+          category: "REPAIR",
+          badgeText: "🛠️ ใบงานซ่อม / Job Report",
+          badgeClass: "b-navy",
+          date: j.jobDate || "-",
+          docNo: j.jobId,
+          title: `ช่าง: ${j.technician || "-"} — อาการ: ${j.symptom || "-"}`,
+          detail: `สาเหตุ: ${j.detectedCause || "-"} | การแก้ไข: ${j.actionTaken || "-"} | อะไหล่: ${partsUsed} | สถานะ: ${j.resultStatus || "-"}`,
+          contactName: j.contactName !== "-" ? j.contactName : "",
+          phone: j.phone !== "-" ? j.phone : "",
+          email: "",
+          mapUrl: "",
+          billingInfo: j.billingInfo !== "-" ? j.billingInfo : "",
+          dealerName: j.dealerName !== "-" ? j.dealerName : "",
+          customerName: j.customerName !== "-" ? j.customerName : "",
+          model: j.model !== "-" ? j.model : ""
+        });
+      }
+    });
+
+    // 4D. Inspection & PM Reports (store.inspPmReports)
+    (this.store.inspPmReports || []).forEach(r => {
+      const sn = String(r.serialNumber || "").trim().toUpperCase();
+      if (sn === q || (q.length >= 6 && sn.includes(q))) {
+        pushEvent({
+          category: "INSP_PM",
+          badgeText: r.reportType === "PM" ? "✨ รายงานล้าง PM / PM Report" : "📑 ใบตรวจเช็ก / Inspection",
+          badgeClass: "b-blue",
+          date: r.docDate || "-",
+          docNo: r.docId,
+          title: `${r.customerName || "-"} — ช่าง: ${r.technician || "-"}`,
+          detail: `${r.findings || "-"} | ผลประเมิน: ${r.inspCondition || "-"} | นัด PM ถัดไป: ${r.pmChecklist?.nextPmDate || "-"}`,
+          dealerName: r.dealerName !== "-" ? r.dealerName : "",
+          customerName: r.customerName !== "-" ? r.customerName : "",
+          model: r.model !== "-" ? r.model : ""
+        });
+      }
+    });
+
+    // 4E. Inbound Tickets & Dispatch Queue (store.tickets & store.dispatchQueue)
+    (this.store.tickets || []).forEach(t => {
+      const sn = String(t.serialNumber || "").trim().toUpperCase();
+      if (sn === q || (q.length >= 6 && sn.includes(q))) {
+        pushEvent({
+          category: "TICKET",
+          badgeText: "📞 ประวัติรับเรื่อง / Ticket",
+          badgeClass: "b-gray",
+          date: t.createdAt || "-",
+          docNo: t.ticketId,
+          title: `${t.serviceType || "-"} (${t.channel || "-"})`,
+          detail: `อาการ: ${t.symptom || "-"} | ผู้ติดต่อ: ${t.contactName || "-"} (${t.phone || "-"}) | สถานะ: ${t.outcome || "-"}`,
+          contactName: t.contactName !== "-" ? t.contactName : "",
+          phone: t.phone !== "-" ? t.phone : "",
+          email: t.email !== "-" ? t.email : "",
+          mapUrl: t.mapUrl !== "-" ? t.mapUrl : "",
+          billingInfo: t.billingInfo !== "-" ? t.billingInfo : "",
+          dealerName: t.dealerName !== "-" ? t.dealerName : "",
+          customerName: t.companyName !== "-" ? t.companyName : "",
+          model: t.model !== "-" ? t.model : ""
+        });
+      }
+    });
+
+    (this.store.dispatchQueue || []).forEach(d => {
+      const sn = String(d.serialNumber || "").trim().toUpperCase();
+      if (sn === q || (q.length >= 6 && sn.includes(q))) {
+        pushEvent({
+          category: "TICKET",
+          badgeText: "🚐 คิวงานช่าง / Dispatch",
+          badgeClass: "b-blue",
+          date: d.scheduleDate || "-",
+          docNo: d.dispatchId,
+          title: `นัดหมาย ${d.scheduleDate || "-"} (${d.scheduleTime || "-"}) — ช่าง: ${d.technician || "รอระบุ"}`,
+          detail: `สถานที่: ${d.locationText || "-"} | อะไหล่: ${d.partsListSummary || "-"} | สถานะ: ${d.workProgress || d.queueStatus || "-"}`,
+          contactName: d.contactPerson !== "-" ? d.contactPerson : "",
+          phone: d.contactPhone !== "-" ? d.contactPhone : "",
+          mapUrl: d.mapUrl || "",
+          customerName: d.customerName !== "-" ? d.customerName : "",
+          model: d.model !== "-" ? d.model : ""
+        });
+      }
+    });
+
+    // 4F. Merge remote history events returned by Google Apps Script
+    remoteHistory.forEach(ev => {
+      pushEvent({
+        category: ev.category || "TICKET",
+        badgeText: ev.badgeText || "☁️ ประวัติจาก Google Sheet",
+        badgeClass: ev.badgeClass || "b-blue",
+        date: ev.date || "-",
+        docNo: ev.docNo || "-",
+        title: ev.title || "-",
+        detail: ev.detail || "-"
+      });
+    });
+
+    // Sort strictly Newest -> Oldest (เรียงจากใหม่ไปเก่า)
+    timeline.sort((a, b) => {
+      if (b.sortTs !== a.sortTs) return b.sortTs - a.sortTs;
+      return String(b.docNo || "").localeCompare(String(a.docNo || ""));
+    });
+
+    return {
+      query: q,
+      machines: machines,
+      timeline: timeline
+    };
   },
 
   async sendBotAlert(alertText, dispatchRecord) {

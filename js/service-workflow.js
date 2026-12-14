@@ -33,26 +33,201 @@ window.HTH_WORKFLOW = {
   },
 
   // ============================================================================
-  // STEP 1: INBOUND INTAKE, REMOTE TRIAGE & DEALER HANDOVER
+  // STEP 1: INBOUND INTAKE, FULL 360° S/N HISTORY (NEWEST -> OLDEST) & HANDOVER
   // ============================================================================
+  _intakeSnTimer: null,
+  _lastIntake360: null,
+  _intakeHistoryFilter: "ALL",
+
+  onInputSerialIntake() {
+    clearTimeout(this._intakeSnTimer);
+    const val = (document.getElementById("tkSnInput")?.value || "").trim();
+    if (!val) {
+      const panel = document.getElementById("tkSnHistoryPanel");
+      if (panel) panel.innerHTML = "";
+      return;
+    }
+    if (val.length >= 4) {
+      this._intakeSnTimer = setTimeout(() => {
+        this.lookupSerialForIntake();
+      }, 420);
+    }
+  },
+
+  setIntakeHistoryFilter(cat) {
+    this._intakeHistoryFilter = cat || "ALL";
+    if (this._lastIntake360) {
+      this.renderIntakeSnHistoryPanel(this._lastIntake360);
+    }
+  },
+
+  fillLatestContactFromHistory() {
+    const data = this._lastIntake360;
+    if (!data || !data.timeline || !data.timeline.length) return;
+    // Timeline is already sorted Newest -> Oldest; pick first non-empty field for each contact/billing attribute
+    const pickFirst = (key) => {
+      const found = data.timeline.find(ev => ev[key] && ev[key] !== "-" && ev[key] !== "undefined");
+      return found ? found[key] : "";
+    };
+    const cName = pickFirst("contactName");
+    const phone = pickFirst("phone");
+    const email = pickFirst("email");
+    const mapUrl = pickFirst("mapUrl");
+    const billing = pickFirst("billingInfo");
+    const company = pickFirst("customerName");
+    const dealer = pickFirst("dealerName");
+    const model = pickFirst("model");
+
+    if (model) document.getElementById("tkModel").value = model;
+    if (dealer) document.getElementById("tkDealer").value = dealer;
+    if (company) document.getElementById("tkCompany").value = company;
+    if (cName) document.getElementById("tkContactName").value = cName;
+    if (phone) document.getElementById("tkPhone").value = phone;
+    if (email) document.getElementById("tkEmail").value = email;
+    if (mapUrl) document.getElementById("tkMapUrl").value = mapUrl;
+    if (billing) document.getElementById("tkBillingInfo").value = billing;
+    window.HTH_APP.toast("📥 ดึงข้อมูลผู้ติดต่อ พิกัด และที่อยู่ออกใบกำกับภาษีล่าสุดลงฟอร์มเรียบร้อย!");
+  },
+
+  renderIntakeSnHistoryPanel(data) {
+    const panel = document.getElementById("tkSnHistoryPanel");
+    if (!panel) return;
+    const { query, machines, timeline } = data;
+
+    if (!machines.length && !timeline.length) {
+      panel.innerHTML = `
+        <div style="background:#fffbeb;border:1.5px solid #f59e0b;border-radius:8px;padding:10px 12px;margin-bottom:10px;font-size:12px;">
+          <div style="font-weight:700;color:#b45309;">ℹ️ ยังไม่พบข้อมูล S/N: <strong>${query}</strong> ในฐานข้อมูลเครื่องจักรหรือประวัติย้อนหลัง</div>
+          <div style="color:#475569;margin-top:3px;">สามารถกรอกรุ่นเครื่องและข้อมูลลูกค้าด้วยตนเองเพื่อเปิดเคสรับเรื่องใหม่ได้ทันที (หรือตรวจสอบว่าซิงก์ฐานข้อมูล 28,111 เครื่องใน Google Sheet แล้ว)</div>
+        </div>
+      `;
+      return;
+    }
+
+    const activeCat = this._intakeHistoryFilter || "ALL";
+    const filteredEvents = timeline.filter(ev => activeCat === "ALL" || ev.category === activeCat);
+
+    const catCounts = {
+      ALL: timeline.length,
+      PURCHASE: timeline.filter(e => e.category === "PURCHASE").length,
+      QUOTATION: timeline.filter(e => e.category === "QUOTATION").length,
+      REPAIR: timeline.filter(e => e.category === "REPAIR").length,
+      INSP_PM: timeline.filter(e => e.category === "INSP_PM").length,
+      TICKET: timeline.filter(e => e.category === "TICKET").length
+    };
+
+    const machineCardsHtml = machines.map((m, idx) => {
+      const isHold = String(m.status || "").toUpperCase().includes("HOLD") || (m.damageHoldNotes && m.damageHoldNotes.length > 0);
+      const wEnd = String(m.warrantyEnd || "-");
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const isOutOfWarranty = wEnd !== "-" && wEnd < todayIso && !wEnd.includes("/");
+      const wBadge = isHold
+        ? `<span class="badge b-red blink-alert">🚨 HOLD / DAMAGE ALERT</span>`
+        : (isOutOfWarranty
+          ? `<span class="badge b-amber">หมดประกัน (${wEnd})</span>`
+          : `<span class="badge b-green">รับประกันถึง: ${wEnd} (${m.status || "Active"})</span>`);
+
+      return `
+        <div style="background:#ffffff;border:1.5px solid ${isHold ? "#dc2626" : "#93c5fd"};border-radius:8px;padding:9px 11px;margin-bottom:8px;">
+          ${machines.length > 1 ? `<div class="badge b-purple" style="margin-bottom:4px;">พบเครื่อง S/N ซ้ำข้ามรุ่น (${idx + 1}/${machines.length})</div>` : ""}
+          ${isHold ? `<div style="background:#fef2f2;border:1px solid #fca5a5;color:#991b1b;padding:5px 8px;border-radius:6px;font-weight:700;font-size:11.5px;margin-bottom:6px;">🚨 แจ้งเตือนเครื่องติดสถานะ HOLD / QC: ${(m.damageHoldNotes && m.damageHoldNotes.join(" ; ")) || m.warehouseRemark}</div>` : ""}
+          <div class="sn-grid">
+            <div class="sn-cell"><div class="sn-k">Serial Number</div><div class="sn-v" style="color:var(--primary);">${m.serialNumber}</div></div>
+            <div class="sn-cell"><div class="sn-k">รุ่นเครื่อง (Model)</div><div class="sn-v">${m.model}</div></div>
+            <div class="sn-cell"><div class="sn-k">ตัวแทนจำหน่าย (Dealer)</div><div class="sn-v">${m.dealerName}</div></div>
+            <div class="sn-cell"><div class="sn-k">ลูกค้า / หน้างาน (Customer)</div><div class="sn-v">${m.customerName}</div></div>
+            <div class="sn-cell"><div class="sn-k">วันติดตั้ง / สิ้นสุดประกัน</div><div class="sn-v">${m.installDate || "-"} → ${wBadge}</div></div>
+            <div class="sn-cell"><div class="sn-k">เอกสารซื้อขาย (QT/DO • PO)</div><div class="sn-v">${m.qtNumber || "-"} • PO: ${m.poNumber || "-"}</div></div>
+            <div class="sn-cell"><div class="sn-k">Blanket / Factory PO</div><div class="sn-v">${m.blanketOrder || "-"} / ${m.factoryPo || "-"}</div></div>
+            <div class="sn-cell"><div class="sn-k">พนักงานขาย (Sales PIC)</div><div class="sn-v">${m.salesperson || "-"}</div></div>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    const filterBtn = (key, label) => {
+      const active = activeCat === key;
+      return `<button class="btn ${active ? "btn-primary" : ""}" style="padding:3px 8px;font-size:11px;" onclick="HTH_WORKFLOW.setIntakeHistoryFilter('${key}')">${label} (${catCounts[key] || 0})</button>`;
+    };
+
+    const timelineRowsHtml = filteredEvents.length
+      ? filteredEvents.map((ev, i) => `
+          <div style="background:#fff;border:1px solid #e2e8f0;border-left:4px solid var(--primary);border-radius:7px;padding:8px 10px;margin-bottom:6px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;margin-bottom:3px;">
+              <div>
+                <span class="badge ${ev.badgeClass || "b-blue"}">${ev.badgeText}</span>
+                <strong style="color:var(--navy);margin-left:5px;">${ev.docNo}</strong>
+              </div>
+              <span style="font-size:11px;font-weight:700;color:#475569;">🗓️ ${ev.date} ${i === 0 && activeCat === "ALL" ? '<span class="badge b-amber" style="margin-left:4px;">ล่าสุด / Latest</span>' : ""}</span>
+            </div>
+            <div style="font-size:12px;font-weight:700;color:#0f172a;">${ev.title}</div>
+            <div style="font-size:11.5px;color:#475569;margin-top:2px;line-height:1.45;">${ev.detail}</div>
+          </div>
+        `).join("")
+      : `<div style="color:var(--muted);font-size:11.5px;padding:8px;">ไม่มีรายการในหมวดหมู่ตัวกรองนี้</div>`;
+
+    panel.innerHTML = `
+      <div style="background:#f0f9ff;border:1.5px solid #38bdf8;border-radius:9px;padding:10px 12px;margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+          <strong style="color:var(--navy);font-size:12.5px;">🔎 ผลตรวจสอบประวัติ 360° ของ S/N: <span style="color:var(--primary);">${query}</span> (พบทั้งหมด ${timeline.length} รายการ • เรียงจากใหม่ไปเก่า)</strong>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <button class="btn btn-green" style="padding:3px 9px;font-size:11px;" onclick="HTH_WORKFLOW.fillLatestContactFromHistory()">📥 ดึงผู้ติดต่อ &amp; ที่อยู่บิลล่าสุดลงฟอร์ม</button>
+            <button class="btn" style="padding:3px 8px;font-size:11px;" onclick="document.getElementById('tkSnHistoryPanel').innerHTML=''">✕ ปิดแถบประวัติ</button>
+          </div>
+        </div>
+
+        ${machineCardsHtml}
+
+        <div style="display:flex;gap:4px;flex-wrap:wrap;margin:6px 0 8px;">
+          ${filterBtn("ALL", "ทั้งหมด")}
+          ${filterBtn("PURCHASE", "🛒 การซื้อ/ส่งมอบ")}
+          ${filterBtn("QUOTATION", "💰 ใบเสนอราคา/สั่งอะไหล่")}
+          ${filterBtn("REPAIR", "🛠️ งานซ่อม/Job")}
+          ${filterBtn("INSP_PM", "📑 ตรวจเช็ก/PM")}
+          ${filterBtn("TICKET", "📞 รับเรื่อง/คิวช่าง")}
+        </div>
+
+        <div style="max-height:300px;overflow-y:auto;padding-right:2px;">
+          ${timelineRowsHtml}
+        </div>
+      </div>
+    `;
+  },
+
   async lookupSerialForIntake(preset) {
     const input = document.getElementById("tkSnInput");
     const sn = (preset || input.value).trim().toUpperCase();
     if (!sn) return;
     input.value = sn;
 
-    const results = await window.HTH_API.searchSerial(sn);
-    if (!results.length) {
-      window.HTH_APP.toast(`ℹ️ ไม่พบ S/N: ${sn} ในฐานข้อมูล / Serial not found (Manual entry allowed)`);
-      return;
+    const panel = document.getElementById("tkSnHistoryPanel");
+    if (panel) {
+      panel.innerHTML = `<div style="padding:8px 10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:7px;margin-bottom:8px;font-size:12px;color:var(--primary);">⏳ กำลังดึงประวัติการซื้อ ใบเสนอราคา ออเดอร์อะไหล่ งานซ่อม และ PM ทั้งหมดของ S/N: <strong>${sn}</strong> (เรียงจากใหม่ไปเก่า)...</div>`;
     }
-    const r = results[0];
-    document.getElementById("tkModel").value = r.model || "";
-    document.getElementById("tkDealer").value = r.dealerName || "";
-    if (!document.getElementById("tkCompany").value) {
-      document.getElementById("tkCompany").value = r.customerName || "";
+
+    const fullData = await window.HTH_API.searchSerialFull360(sn);
+    this._lastIntake360 = fullData;
+    this._intakeHistoryFilter = "ALL";
+
+    if (fullData.machines.length > 0) {
+      const r = fullData.machines[0];
+      document.getElementById("tkModel").value = r.model !== "-" ? r.model : "";
+      document.getElementById("tkDealer").value = r.dealerName !== "-" ? r.dealerName : "";
+      document.getElementById("tkCompany").value = r.customerName !== "-" ? r.customerName : "";
+    } else if (fullData.timeline.length > 0) {
+      const latest = fullData.timeline[0];
+      if (latest.model) document.getElementById("tkModel").value = latest.model;
+      if (latest.dealerName) document.getElementById("tkDealer").value = latest.dealerName;
+      if (latest.customerName) document.getElementById("tkCompany").value = latest.customerName;
     }
-    window.HTH_APP.toast(`✅ ดึงข้อมูลเครื่อง / Loaded: ${sn} (${r.model}) | Dealer: ${r.dealerName}`);
+
+    this.renderIntakeSnHistoryPanel(fullData);
+
+    if (fullData.machines.length || fullData.timeline.length) {
+      window.HTH_APP.toast(`✅ พบประวัติ S/N: ${sn} ทั้งหมด ${fullData.timeline.length} รายการ (เรียงจากใหม่ไปเก่า)`);
+    } else {
+      window.HTH_APP.toast(`ℹ️ ไม่พบ S/N: ${sn} ในฐานข้อมูล / Serial not found (กรอกข้อมูลด้วยตนเองได้)`);
+    }
   },
 
   buildDealerHandoverText() {

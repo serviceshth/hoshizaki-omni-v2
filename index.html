@@ -14,7 +14,7 @@
     <aside class="sidebar" id="sidebar">
       <div class="sb-brand">
         <div class="sb-brand-title">❄️ HOSHIZAKI</div>
-        <div class="sb-brand-sub">Omni Suite V2.12 • TH / EN</div>
+        <div class="sb-brand-sub">Omni Suite V2.13 • TH / EN</div>
       </div>
 
       <nav class="sb-nav">
@@ -247,10 +247,15 @@
               </div>
             </div>
 
-            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
-              <input type="text" id="tkSnInput" placeholder="ระบุ S/N เครื่องเพื่อดึงรุ่นและตัวแทนจำหน่าย / Enter Serial No. (e.g. N17654F, R01962A, L01245G)..." style="flex:1;min-width:240px;" onkeydown="if(event.key==='Enter') HTH_WORKFLOW.lookupSerialForIntake()" />
-              <button class="btn btn-primary" onclick="HTH_WORKFLOW.lookupSerialForIntake()">🔍 ตรวจสอบ / Lookup S/N</button>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
+              <input type="text" id="tkSnInput" placeholder="พิมพ์หรือวาง Serial No. เพื่อดูประวัติการซื้อ ใบเสนอราคา ออเดอร์อะไหล่ งานซ่อม และ PM ทั้งหมด (เรียงจากใหม่ไปเก่า)..." style="flex:1;min-width:260px;" oninput="HTH_WORKFLOW.onInputSerialIntake()" onchange="HTH_WORKFLOW.lookupSerialForIntake()" onkeydown="if(event.key==='Enter') HTH_WORKFLOW.lookupSerialForIntake()" />
+              <button class="btn btn-primary" onclick="HTH_WORKFLOW.lookupSerialForIntake()">🔍 ตรวจสอบประวัติ S/N</button>
+              <button class="btn" style="padding:4px 7px;font-size:11px;" onclick="HTH_WORKFLOW.lookupSerialForIntake('R01962A')">R01962A</button>
+              <button class="btn" style="padding:4px 7px;font-size:11px;" onclick="HTH_WORKFLOW.lookupSerialForIntake('N17654F')">N17654F</button>
+              <button class="btn" style="padding:4px 7px;font-size:11px;" onclick="HTH_WORKFLOW.lookupSerialForIntake('30747220800008')">30747220800008</button>
+              <button class="btn" style="padding:4px 7px;font-size:11px;" onclick="HTH_WORKFLOW.lookupSerialForIntake('L01245G')">L01245G</button>
             </div>
+            <div id="tkSnHistoryPanel"></div>
 
             <div class="form-grid-3" style="margin-bottom:10px;">
               <div><label class="field-lbl">รุ่นเครื่อง / Model:</label><input type="text" id="tkModel" placeholder="e.g. RT-188MA-S" /></div>
