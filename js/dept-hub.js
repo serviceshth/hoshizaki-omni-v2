@@ -1,5 +1,5 @@
 /**
- * HOSHIZAKI (THAILAND) — V2 Unified 4-Department Hub & Views Controller
+ * HOSHIZAKI (THAILAND) — V2.2 Unified 4-Department Hub & Cross-Dept 360° Controller
  */
 window.HTH_APP = {
   activeRole: localStorage.getItem("HTH_V2_ROLE") || "ADMIN",
@@ -10,7 +10,7 @@ window.HTH_APP = {
     el.textContent = msg;
     el.style.display = "block";
     clearTimeout(window._v2Toast);
-    window._v2Toast = setTimeout(() => { el.style.display = "none"; }, 3400);
+    window._v2Toast = setTimeout(() => { el.style.display = "none"; }, 3600);
   },
 
   openModal(id) { document.getElementById(id).classList.add("open"); },
@@ -50,13 +50,20 @@ window.HTH_APP = {
     document.getElementById("view-" + viewName).classList.add("active");
 
     const titles = {
-      hub: "หน้าหลักรวม 4 แผนก (Unified 4-Department Operations Hub)",
-      wizard: "ฟอร์มปฏิบัติงานช่าง 4 ขั้นตอน (Service / PM / Inspection Report)",
-      service: "แผนกบริการ Service : ค้นหา S/N 360° (14 คอลัมน์) & ผู้ช่วยวิเคราะห์ Error Code",
-      sales: "แผนกขาย Sales : ติดตามต่อประกัน 60 วัน, ทะเบียนดีลเลอร์ 243 บริษัท & PO ต่างประเทศ",
-      warehouse: "คลังสินค้า & จัดซื้อ GIT : สแกนจับคู่ S/N (1,355) & ตรวจสภาพ QC Hold (616)"
+      hub: "หน้าหลักรวม 4 แผนก & ผังขั้นตอนงานบริการ (Unified Operations Hub)",
+      intake: "1. รับเรื่อง & คัดแยกเคส (Inbound Triage, 5 ข้อมูลลูกค้า & ส่งต่อดีลเลอร์)",
+      quotation: "2. สร้างใบเสนอราคา QT-1 / QT-2 (ส่วนลดอิสระรายบรรทัด, อนุมัติ & เชื่อมบัญชี)",
+      jobreport: "3. Job Report รูปแบบเดิม (ต้นฉบับ + สำเนาลูกค้า, เซ็นชื่อ, แชร์ PDF & ส่งต่อ QT-2)",
+      insp_pm: "4. Inspection Report & PM Report (ดึงข้อมูลอัตโนมัติจาก Job Report)",
+      service: "🔍 ค้นหา S/N 360° ข้ามแผนก (Service • บัญชี • Sales & Marketing)",
+      sales: "💼 แผนกขาย & ประสานงานดีลเลอร์ (243 คู่ค้า & 165 ล็อต PO)",
+      warehouse: "📦 คลังสินค้า & จัดซื้อ GIT (582 รุ่น 3-Tier, 1,355 รอ S/N, 616 QC Hold)"
     };
     document.getElementById("pageHeading").textContent = titles[viewName] || titles.hub;
+
+    if (viewName === "insp_pm") window.HTH_JOB.renderInspPmHistory();
+    if (viewName === "quotation") window.HTH_WORKFLOW.renderQuotationsTable();
+    if (viewName === "jobreport") window.HTH_JOB.renderJobReportsHistory();
   },
 
   verifyRolePin() {
@@ -122,7 +129,7 @@ window.HTH_APP = {
       box.style.background = "#fef2f2";
       box.style.borderColor = "#fecaca";
       box.style.color = "#b91c1c";
-      box.innerHTML = `⚠️ เชื่อมต่อไม่สำเร็จ: ${err.message || err} (ตรวจสอบสิทธิ์ Deploy = Anyone และตั้งค่า SPREADSHEET_ID ใน Script Properties)`;
+      box.innerHTML = `⚠️ เชื่อมต่อไม่สำเร็จ: ${err.message || err}`;
     }
   },
 
@@ -133,10 +140,51 @@ window.HTH_APP = {
     input.value = sn;
 
     const box = document.getElementById("svcSnResult");
-    box.innerHTML = `<div style="color:var(--muted);">⏳ กำลังค้นหา S/N: <strong>${sn}</strong>...</div>`;
+    box.innerHTML = `<div style="color:var(--muted);">⏳ กำลังดึงข้อมูล 360° ข้ามแผนกสำหรับ S/N: <strong>${sn}</strong>...</div>`;
     const records = await window.HTH_API.searchSerial(sn);
+
+    // Linked documents from store (for Service, Accounting & Sales/Marketing cross-reference)
+    const linkedTks = window.HTH_API.store.tickets.filter(t => t.serialNumber === sn);
+    const linkedQts = window.HTH_API.store.quotations.filter(q => q.serialNumber === sn);
+    const linkedJobs = window.HTH_API.store.jobReports.filter(j => j.serialNumber === sn);
+    const linkedIp = window.HTH_API.store.inspPmReports.filter(r => r.serialNumber === sn);
+
+    const linkedHtml = `
+      <div class="card" style="background:#f8fafc;margin-top:10px;">
+        <div class="card-hdr">
+          <span class="card-title">🔗 เอกสารเชื่อมโยงข้ามแผนก (Service • บัญชี • Sales &amp; Marketing) สำหรับ S/N: ${sn}</span>
+          <span class="badge b-blue">Tickets: ${linkedTks.length} | QT: ${linkedQts.length} | Job: ${linkedJobs.length} | Insp/PM: ${linkedIp.length}</span>
+        </div>
+        <div class="grid-3">
+          <div>
+            <strong>📞 ประวัติรับเรื่อง (Tickets):</strong>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:4px;">
+              ${linkedTks.length ? linkedTks.map(t => `• <strong>${t.ticketId}</strong>: ${t.serviceType} (${t.outcome})`).join("<br/>") : "ยังไม่มีประวัติรับเรื่องใหม่"}
+            </div>
+          </div>
+          <div>
+            <strong>💰 ใบเสนอราคา &amp; สถานะบัญชี:</strong>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:4px;">
+              ${linkedQts.length ? linkedQts.map(q => `• <strong>${q.qtNumber}</strong> (${q.qtRound}): ${q.status} | วางบิล: ${q.billingNoteNo} | ใบกำกับฯ: ${q.taxInvoiceNo}`).join("<br/>") : "ยังไม่มีใบเสนอราคาที่ผูกกับ S/N นี้"}
+            </div>
+          </div>
+          <div>
+            <strong>📋 Job / Inspection / PM Reports:</strong>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:4px;">
+              ${(linkedJobs.length || linkedIp.length)
+                ? [
+                    ...linkedJobs.map(j => `• <strong>${j.jobId}</strong> (${j.jobDate}): ${j.detectedCause}`),
+                    ...linkedIp.map(r => `• <strong>${r.docId}</strong> (${r.reportType} อ้างอิง ${r.refJobId})`)
+                  ].join("<br/>")
+                : "ยังไม่มีบันทึกใบงานซ่อม/PM"}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
     if (!records.length) {
-      box.innerHTML = `<div style="background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;padding:8px 10px;border-radius:8px;">⚠️ ไม่พบหมายเลขเครื่อง S/N: <strong>${sn}</strong></div>`;
+      box.innerHTML = `<div style="background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;padding:8px 10px;border-radius:8px;">⚠️ ไม่พบหมายเลขเครื่อง S/N: <strong>${sn}</strong> ในฐานข้อมูลหลัก</div>` + linkedHtml;
       return;
     }
 
@@ -164,24 +212,16 @@ window.HTH_APP = {
             <div class="sn-cell"><div class="sn-k">12. หมายเหตุคลัง</div><div class="sn-v">${r.warehouseRemark}</div></div>
           </div>
           <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;">
-            <button class="btn btn-navy" onclick="HTH_APP.openWizardWithSn('${r.serialNumber}','SERVICE')">🛠️ เปิด Service Report</button>
-            <button class="btn btn-green" onclick="HTH_APP.openWizardWithSn('${r.serialNumber}','PM')">✨ เปิด PM Report</button>
-            <button class="btn btn-primary" onclick="HTH_APP.openWizardWithSn('${r.serialNumber}','INSPECTION')">📋 เปิด Inspection Report</button>
+            <button class="btn btn-primary" onclick="HTH_APP.switchView('intake');document.getElementById('tkSnInput').value='${r.serialNumber}';HTH_WORKFLOW.lookupSerialForIntake('${r.serialNumber}')">📞 เปิดเคสรับเรื่อง</button>
+            <button class="btn btn-navy" onclick="HTH_APP.switchView('jobreport');HTH_JOB.resetJobReportForm();HTH_JOB.lookupSerial('${r.serialNumber}')">📋 เปิด Job Report</button>
+            <button class="btn btn-amber" onclick="HTH_APP.switchView('quotation');HTH_WORKFLOW.resetQuotationForm('QT-1');document.getElementById('qtSn').value='${r.serialNumber}';document.getElementById('qtModel').value='${r.model}';document.getElementById('qtDealer').value='${r.dealerName}';document.getElementById('qtCustomer').value='${r.customerName}'">💰 สร้างใบเสนอราคา</button>
           </div>
         </div>
       `;
-    }).join("");
-  },
-
-  openWizardWithSn(sn, mode) {
-    this.switchView("wizard");
-    window.HTH_WIZARD.setReportMode(mode);
-    window.HTH_WIZARD.goStep(1);
-    window.HTH_WIZARD.lookupSerialForWizard(sn);
+    }).join("") + linkedHtml;
   },
 
   renderSalesAndWarehouseTables() {
-    // Dealers (243)
     const dKw = (document.getElementById("salesDealerSearch")?.value || "").trim().toUpperCase();
     const dealers = (window.HTH_API.cache.dealers || []).filter(d =>
       !dKw || `${d.Customer_Code} ${d.Company_Name} ${d.Sales_PIC}`.toUpperCase().includes(dKw)
@@ -198,7 +238,6 @@ window.HTH_APP = {
       `).join("");
     }
 
-    // Foreign PO Tracking (165 lots)
     const pKw = (document.getElementById("salesPoSearch")?.value || "").trim().toUpperCase();
     const pos = (window.HTH_API.cache.pos || []).filter(p =>
       !pKw || `${p.PO_Number} ${p.Model_Items} ${p.Delivery_Status}`.toUpperCase().includes(pKw)
@@ -216,7 +255,6 @@ window.HTH_APP = {
       `).join("");
     }
 
-    // 3-Tier Catalog (582 models - Strict No-Price)
     const cKw = (document.getElementById("whCatalogSearch")?.value || "").trim().toUpperCase();
     const cats = (window.HTH_API.cache.catalog || []).filter(c =>
       !cKw || `${c.Model} ${c.Category}`.toUpperCase().includes(cKw)
@@ -237,7 +275,6 @@ window.HTH_APP = {
       }).join("");
     }
 
-    // Pending S/N (1,355) & QC Hold (616)
     const pendBody = document.getElementById("whPendingBody");
     if (pendBody) {
       pendBody.innerHTML = (window.HTH_API.cache.pendingSn || []).slice(0, 35).map(p => `
@@ -271,8 +308,8 @@ window.addEventListener("load", async () => {
   document.getElementById("liveUrlInput").value = window.HTH_V2_CONFIG.GAS_URLS.LIVE;
 
   await window.HTH_API.loadLocalDatasets();
-  window.HTH_WIZARD.init();
-  window.HTH_WIZARD.searchPartsForWizard();
+  window.HTH_WORKFLOW.init();
+  window.HTH_JOB.init();
   window.HTH_APP.renderSalesAndWarehouseTables();
   window.HTH_APP.runServiceSnSearch("R01962A");
 

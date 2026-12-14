@@ -1,24 +1,21 @@
-# HOSHIZAKI (THAILAND) — Enterprise Omni Suite V2 (Clean-Slate Architecture)
+# HOSHIZAKI (THAILAND) — Enterprise Omni Suite V2.2 (End-to-End Service Workflow)
 
-ชุดโครงสร้างระบบหน้าเว็บ **V2 Clean-Slate** ที่แยกออกจากระบบเดิม (`V1`) อย่างสมบูรณ์ เพื่อแก้ปัญหาหน้าจอล้น 80% และจัดระเบียบฟอร์มปฏิบัติงานช่างให้ใช้งานง่ายบนทุกขนาดหน้าจอ
+ระบบพอร์ทัลปฏิบัติงานแผนกบริการและเชื่อมโยงทุกแผนก **V2.2** ออกแบบตามขั้นตอนการทำงานจริงของ **HOSHIZAKI (THAILAND)**:
 
-## โครงสร้างโฟลเดอร์ใน Repository ใหม่ (`serviceshth/hoshizaki-omni-v2`)
-- `index.html` — โครงสร้างหลักของแอป (Left Sidebar `215px` + Fluid Main Workspace พอดีจอ 100%)
-- `css/theme.css` — ธีมสี Hoshizaki และรูปแบบการพิมพ์ใบงาน A4
-- `js/config.js` — จุดตั้งค่า URL หลังบ้าน (`SANDBOX` / `LIVE`), สิทธิ์แผนก และเกณฑ์ค่ามาตรฐาน Telemetry
-- `js/api.js` — ตัวเชื่อมต่อ Google Apps Script API และไฟล์ฐานข้อมูล JSON สำรอง
-- `js/wizard-service.js` — ฟอร์มปฏิบัติงานช่าง 4 ขั้นตอน (`Service` / `PM` / `Inspection Report`)
-- `js/dept-hub.js` — หน้าหลักรวม 4 แผนก (`Hub`, `S/N 360°`, `Sales`, `Warehouse & GIT`)
-- `data/*.json` — ฐานข้อมูลสำรองของทั้ง 7 ตารางหลัก (พร้อมใช้งานทันทีแม้ยังไม่ได้เชื่อม GAS)
-- `gas_backend/Hoshizaki_GAS_v1212_0_ReleaseFinal.js` — โค้ด Google Apps Script สำหรับนำไป Deploy ในชุด Sandbox
-
-## ขั้นตอนการขึ้นระบบ V2 Sandbox (ไม่กระทบ V1 เดิม 100%)
-1. **สร้าง Repository ใหม่บน GitHub:** ตั้งชื่อ `hoshizaki-omni-v2` แล้วอัปโหลดไฟล์ทั้งหมดในโฟลเดอร์นี้ขึ้นไป จากนั้นเปิดใช้งาน **Settings -> Pages -> Branch: main**
-2. **สร้าง Google Sheet สำรองสำหรับทดสอบ:** เปิด Google Sheet เดิม -> กด **ไฟล์ -> ทำสำเนา (Make a copy)** ตั้งชื่อ `HOSHIZAKI_DB_V2_SANDBOX`
-3. **Deploy หลังบ้านชุดทดสอบ:** เปิด **ส่วนขยาย -> Apps Script** ใน Sheet ชุดใหม่ วางโค้ดจาก `gas_backend/Hoshizaki_GAS_v1212_0_ReleaseFinal.js` -> กด **Deploy -> New deployment -> Web app** (สิทธิ์ Anyone) แล้วนำ URL `/exec` มาใส่ในปุ่ม **⚙️ ตั้งค่า Sandbox / Live** บนหน้าเว็บ V2
-4. **เมื่อทดสอบเสร็จสมบูรณ์ (Cutover):** กดปุ่ม **⚙️ ตั้งค่า Sandbox / Live** บนหน้าเว็บ V2 แล้วสลับโหมดเป็น **`LIVE`** เพื่อเชื่อมต่อกับฐานข้อมูลจริงของบริษัทได้ทันที
-
-## URL หลังบ้านที่ผูกค่าเริ่มต้นไว้แล้วใน `js/config.js`
-- **V2 SANDBOX Web App URL:** `https://script.google.com/macros/s/AKfycbww7hHJcJatn05JZoouSE5XuKZL-GH2khvB-I8il1m2zF6Eqk-za7hbZrKnAVLa_0_i4g/exec`
-- **V1 LIVE Web App URL:** `https://script.google.com/macros/s/AKfycby_coDZUVdP0Cc5dwsY5SMuIHngvnPlRUddmsCsahTkgyKmBmpOIgB551ym8fu1W6Ix/exec`
-- **หน้าอัปโหลด Excel 1 คลิก (Auto-Scan Importer) ของชุด Sandbox:** `https://script.google.com/macros/s/AKfycbww7hHJcJatn05JZoouSE5XuKZL-GH2khvB-I8il1m2zF6Eqk-za7hbZrKnAVLa_0_i4g/exec?page=import`
+## 5 ขั้นตอนการทำงานหลักในระบบ (End-to-End Service Workflow)
+1. **รับเรื่อง & คัดแยกเคส (`1. รับเรื่อง & คัดแยกเคส`):**
+   - รับเรื่องจากโทรศัพท์ (`020059980`), LINE OA (`@hoshizakithailand`), Email (`info@hoshizaki.co.th`)
+   - แนะนำแก้ไขเบื้องต้น (หากหายปิดเคสบันทึกประวัติทันที)
+   - เก็บข้อมูลบังคับ 5 รายการ (ชื่อผู้ติดต่อ, เบอร์โทร, อีเมล, Location Google Map, ข้อมูลออกใบเสนอราคา) พร้อมปุ่มคัดลอกข้อความส่งต่อตัวแทนจำหน่ายและช่องทางติดต่อ Hoshizaki Thailand
+2. **สร้างใบเสนอราคารอบที่ 1 และรอบที่ 2 (`2. สร้างใบเสนอราคา QT-1/2`):**
+   - ออก `QT-1` (สั่งซื้ออะไหล่ / งาน PM / ค่าบริการตรวจเช็กเครื่อง Service Fee)
+   - ออก `QT-2` ที่ **ลิงก์ข้อมูลมาจาก Job Report เดิม** โดยเพิ่มรายการอะไหล่ 1, 2, 3, **ส่วนลดอิสระรายบรรทัด (`%` หรือ `฿`)**, งานระบบทำความเย็น / `Hotwork` และงาน `Big Cleaning`
+   - รองรับ **Service Manager Approve** และส่งสถานะ **ขอใบวางบิล / ออกใบเสร็จรับเงิน-ใบกำกับภาษี** ไปยังฝ่ายบัญชี
+3. **หน้า Job Report รูปแบบเดิม (`3. Job Report (รูปแบบเดิม)`):**
+   - ฟอร์มหน้าเดียวจบสำหรับช่างหน้างาน พร้อมลายเซ็นลูกค้าและช่าง
+   - พิมพ์เป็น **ต้นฉบับ (สำหรับ Service Admin) + สำเนา (สำหรับลูกค้าเก็บไว้)** ในไฟล์ `.pdf` เดียว และกดแชร์เข้า **LINE, Email, Telegram**
+   - ปุ่มส่งต่อข้อมูลจาก Job Report ไปออก **QT-2** ได้ทันที
+4. **Inspection Report & PM Report (`4. Inspection & PM Report`):**
+   - ดึงข้อมูลจาก **Job Report** มาสร้างเป็น **Inspection Report** หรือ **PM Report (Before/After)** ตามลำดับ
+5. **เชื่อมโยงข้อมูล 360° ข้ามทุกแผนก (`🔍 ค้นหา S/N 360°`):**
+   - ค้นหาด้วย `Serial Number` และ `Model` เพื่อดูประวัติเครื่อง 14 คอลัมน์ ใบเสนอราคา งานซ่อม และสถานะบัญชีร่วมกันทั้งแผนก Service, บัญชี และ Sales & Marketing

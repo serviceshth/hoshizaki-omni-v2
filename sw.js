@@ -1,11 +1,12 @@
-const CACHE_NAME = 'hth-omni-v2-clean-slate-v1';
+const CACHE_NAME = 'hth-omni-v2-workflow-v2.2';
 const ASSETS = [
   './',
   './index.html',
   './css/theme.css',
   './js/config.js',
   './js/api.js',
-  './js/wizard-service.js',
+  './js/service-workflow.js',
+  './js/job-report.js',
   './js/dept-hub.js',
   './manifest.json'
 ];

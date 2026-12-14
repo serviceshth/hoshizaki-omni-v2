@@ -1,6 +1,5 @@
 /**
- * HOSHIZAKI (THAILAND) — V2 API & Local JSON Data Bridge
- * Enforces CORS-safe text/plain POST and Strict No-Price CSV exports.
+ * HOSHIZAKI (THAILAND) — V2.2 API, Local JSON & Cross-Module Store
  */
 window.HTH_API = {
   cache: {
@@ -11,6 +10,20 @@ window.HTH_API = {
     pos: [],
     pendingSn: [],
     damageHold: []
+  },
+
+  store: {
+    tickets: JSON.parse(localStorage.getItem("HTH_V2_TICKETS") || "[]"),
+    quotations: JSON.parse(localStorage.getItem("HTH_V2_QUOTATIONS") || "[]"),
+    jobReports: JSON.parse(localStorage.getItem("HTH_V2_JOB_REPORTS") || "[]"),
+    inspPmReports: JSON.parse(localStorage.getItem("HTH_V2_INSP_PM_REPORTS") || "[]")
+  },
+
+  saveStore() {
+    localStorage.setItem("HTH_V2_TICKETS", JSON.stringify(this.store.tickets));
+    localStorage.setItem("HTH_V2_QUOTATIONS", JSON.stringify(this.store.quotations));
+    localStorage.setItem("HTH_V2_JOB_REPORTS", JSON.stringify(this.store.jobReports));
+    localStorage.setItem("HTH_V2_INSP_PM_REPORTS", JSON.stringify(this.store.inspPmReports));
   },
 
   getActiveGasUrl() {
@@ -54,7 +67,6 @@ window.HTH_API = {
   async searchSerial(snInput) {
     const q = String(snInput || "").trim().toUpperCase();
     if (!q) return [];
-    // 1. Try Live/Sandbox GAS API first
     try {
       const res = await this.postGas({ action: "SEARCH_SERIAL", serialNumber: q });
       if (res && res.status === "OK" && Array.isArray(res.results) && res.results.length > 0) {
@@ -62,7 +74,6 @@ window.HTH_API = {
       }
     } catch (e) {}
 
-    // 2. Fallback to local JSON snapshot
     const localMatches = this.cache.serials.filter(r => String(r.Serial_Number || "").trim().toUpperCase() === q);
     return localMatches.map(r => {
       const dmg = this.cache.damageHold
